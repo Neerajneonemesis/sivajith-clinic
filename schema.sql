@@ -1,17 +1,36 @@
 -- ============================================================================
 -- Dr. Sivajith's Clinic (ഡോ. ശിവജിത്ത് ക്ലിനിക്ക്)
 -- Cloudflare D1 Serverless SQLite Schema (schema.sql)
--- Hardened PBKDF2-SHA256 + 2FA TOTP Auth, Brute-Force Lockout, & Admin Audit
--- Deploy with: npx wrangler d1 execute sivajith-clinic-db --remote --file=./schema.sql
+-- Razorpay Payment Gateway (Orders + HMAC-SHA256 Webhook Verification),
+-- 4-Service Booking Engine, Live Presence, & WebRTC Signaling Relay
 -- ============================================================================
 
 DROP TABLE IF EXISTS prescriptions;
-DROP TABLE IF EXISTS calls;
+DROP TABLE IF EXISTS bookings;
+DROP TABLE IF EXISTS presence_sessions;
 DROP TABLE IF EXISTS admins;
 DROP TABLE IF EXISTS consultants;
 DROP TABLE IF EXISTS patients;
+DROP TABLE IF EXISTS services;
+DROP TABLE IF EXISTS clinic_config;
 
--- 1. PATIENTS TABLE (Account Registration, Symptom Notes & Masked Token Mapping)
+CREATE TABLE clinic_config (
+  config_key TEXT PRIMARY KEY,
+  config_value TEXT NOT NULL,
+  updated_at TEXT DEFAULT (datetime('now'))
+);
+
+CREATE TABLE services (
+  service_code TEXT PRIMARY KEY,
+  category_group TEXT NOT NULL,
+  title_ml TEXT NOT NULL,
+  title_en TEXT NOT NULL,
+  base_fee INTEGER NOT NULL,
+  platform_fee INTEGER NOT NULL DEFAULT 20,
+  total_bookings INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT DEFAULT (datetime('now'))
+);
+
 CREATE TABLE patients (
   token TEXT PRIMARY KEY,
   name TEXT NOT NULL,
@@ -23,127 +42,110 @@ CREATE TABLE patients (
   updated_at TEXT DEFAULT (datetime('now'))
 );
 
--- 2. CONSULTANTS TABLE (Hardened Credentials, Brute-Force Lockout & Private Ledger)
 CREATE TABLE consultants (
   doctor_id TEXT PRIMARY KEY,
   login_email TEXT NOT NULL UNIQUE,
-  password_salt TEXT NOT NULL,
   password_hash TEXT NOT NULL,
   totp_secret TEXT NOT NULL,
   failed_attempts INTEGER NOT NULL DEFAULT 0,
   locked_until TEXT DEFAULT NULL,
   session_token TEXT DEFAULT NULL,
-  session_expires_at TEXT DEFAULT NULL,
   name_en TEXT NOT NULL,
   name_ml TEXT NOT NULL,
-  dept_code TEXT NOT NULL CHECK (dept_code IN ('GENERAL', 'MEDICINE', 'SURGERY')),
-  dept_ml TEXT NOT NULL,
+  service_code TEXT NOT NULL,
+  category_group TEXT NOT NULL,
   base_fee INTEGER NOT NULL,
   platform_fee INTEGER NOT NULL DEFAULT 20,
   is_online INTEGER NOT NULL DEFAULT 1,
+  last_heartbeat INTEGER NOT NULL DEFAULT 0,
   patients_seen_day INTEGER NOT NULL DEFAULT 0,
   rx_count_day INTEGER NOT NULL DEFAULT 0,
   online_visits_day INTEGER NOT NULL DEFAULT 0,
   home_visits_day INTEGER NOT NULL DEFAULT 0,
-  patients_seen_week INTEGER NOT NULL DEFAULT 0,
-  rx_count_week INTEGER NOT NULL DEFAULT 0,
-  online_visits_week INTEGER NOT NULL DEFAULT 0,
-  home_visits_week INTEGER NOT NULL DEFAULT 0,
-  patients_seen_month INTEGER NOT NULL DEFAULT 0,
-  rx_count_month INTEGER NOT NULL DEFAULT 0,
-  online_visits_month INTEGER NOT NULL DEFAULT 0,
-  home_visits_month INTEGER NOT NULL DEFAULT 0,
   updated_at TEXT DEFAULT (datetime('now'))
 );
 
--- 3. ADMINS TABLE (Hardened Clinic Auditor Credentials & Brute-Force Lockout)
 CREATE TABLE admins (
   admin_id TEXT PRIMARY KEY,
   login_email TEXT NOT NULL UNIQUE,
-  password_salt TEXT NOT NULL,
   password_hash TEXT NOT NULL,
   totp_secret TEXT NOT NULL,
   failed_attempts INTEGER NOT NULL DEFAULT 0,
   locked_until TEXT DEFAULT NULL,
   session_token TEXT DEFAULT NULL,
-  session_expires_at TEXT DEFAULT NULL,
   role_title TEXT NOT NULL DEFAULT 'Chief Clinic Auditor'
 );
 
--- 4. CALLS TABLE (Payment-Gated WebRTC Signaling & Financial Audit Trail)
-CREATE TABLE calls (
-  call_id TEXT PRIMARY KEY,
+CREATE TABLE presence_sessions (
+  client_id TEXT PRIMARY KEY,
+  role TEXT NOT NULL CHECK (role IN ('PATIENT', 'CONSULTANT')),
+  service_code TEXT DEFAULT 'ALL',
+  patient_token TEXT DEFAULT NULL,
+  doctor_id TEXT DEFAULT NULL,
+  last_seen_ms INTEGER NOT NULL
+);
+
+CREATE TABLE bookings (
+  booking_id TEXT PRIMARY KEY,
   patient_token TEXT NOT NULL,
   patient_name TEXT NOT NULL,
   patient_age INTEGER NOT NULL,
-  dept_code TEXT NOT NULL,
+  patient_phone TEXT NOT NULL,
+  patient_place TEXT NOT NULL,
+  symptom_note TEXT NOT NULL,
+  service_code TEXT NOT NULL,
+  category_group TEXT NOT NULL,
+  service_title_ml TEXT NOT NULL,
   doctor_id TEXT NOT NULL,
-  consult_mode TEXT NOT NULL,
   slot_time TEXT NOT NULL,
-  utr_code TEXT NOT NULL,
+  payment_gateway TEXT NOT NULL DEFAULT 'RAZORPAY',
+  razorpay_order_id TEXT UNIQUE,
+  razorpay_payment_id TEXT UNIQUE,
   doctor_fee INTEGER NOT NULL,
   platform_fee INTEGER NOT NULL DEFAULT 20,
   amount_paid INTEGER NOT NULL,
-  paid_verified INTEGER NOT NULL DEFAULT 1,
-  status TEXT NOT NULL DEFAULT 'RINGING' CHECK (status IN ('RINGING', 'ANSWERED', 'COMPLETED', 'HOLD', 'ENDED')),
-  sdp_offer TEXT,
-  sdp_answer TEXT,
+  payment_status TEXT NOT NULL DEFAULT 'PENDING' CHECK (payment_status IN ('PENDING', 'VERIFIED', 'FAILED')),
+  call_status TEXT NOT NULL DEFAULT 'PAYMENT_PENDING' CHECK (call_status IN ('PAYMENT_PENDING', 'RINGING', 'ANSWERED', 'COMPLETED', 'HOME_SCHEDULED')),
+  sdp_offer TEXT DEFAULT NULL,
+  sdp_answer TEXT DEFAULT NULL,
   created_at TEXT DEFAULT (datetime('now')),
-  updated_at TEXT DEFAULT (datetime('now')),
-  FOREIGN KEY (patient_token) REFERENCES patients(token),
-  FOREIGN KEY (doctor_id) REFERENCES consultants(doctor_id)
+  updated_at TEXT DEFAULT (datetime('now'))
 );
 
--- 5. PRESCRIPTIONS TABLE (Signed Malayalam Prescriptions by Authenticated Doctor)
 CREATE TABLE prescriptions (
   rx_id TEXT PRIMARY KEY,
-  call_id TEXT,
+  booking_id TEXT,
   patient_token TEXT NOT NULL,
   doctor_id TEXT NOT NULL,
   doctor_name_ml TEXT NOT NULL,
-  dept_code TEXT NOT NULL,
+  service_code TEXT NOT NULL,
   heading_ml TEXT NOT NULL,
-  period_label_ml TEXT NOT NULL DEFAULT 'ഇന്ന്',
   meds_json TEXT NOT NULL,
   pharmacy_dispatched INTEGER NOT NULL DEFAULT 0,
-  created_at TEXT DEFAULT (datetime('now')),
-  FOREIGN KEY (patient_token) REFERENCES patients(token),
-  FOREIGN KEY (doctor_id) REFERENCES consultants(doctor_id)
+  created_at TEXT DEFAULT (datetime('now'))
 );
 
-CREATE INDEX idx_calls_doctor_status ON calls(doctor_id, dept_code, status);
-CREATE INDEX idx_calls_audit ON calls(created_at DESC, paid_verified);
-CREATE INDEX idx_rx_patient ON prescriptions(patient_token, created_at DESC);
+INSERT INTO clinic_config (config_key, config_value) VALUES
+  ('payment_gateway', 'RAZORPAY'),
+  ('clinic_name', 'Dr. Sivajith Clinic'),
+  ('platform_fee', '20');
 
--- ============================================================================
--- INITIAL SEED DATA
--- ============================================================================
+INSERT INTO services (service_code, category_group, title_ml, title_en, base_fee, platform_fee, total_bookings) VALUES
+  ('GENERAL_OP',   'GENERAL_OP',  'ജനറൽ ഓൺലൈൻ OP',           'General Online OP',          250, 20, 0),
+  ('MEDICINE_OP',  'MEDICINE_OP', 'മെഡിസിൻ ഓൺലൈൻ OP',         'Medical Online OP',          350, 20, 0),
+  ('SURGERY_OP',   'SURGERY_OP',  'സർജറി ഓൺലൈൻ OP',          'Surgical Online OP',         350, 20, 0),
+  ('HOME_GENERAL', 'HOME_VISIT',  'ജനറൽ ഡോക്ടർ ഹോം വിസിറ്റ്',  'General Doctor Home Visit',  500, 20, 0),
+  ('HOME_LAB',     'HOME_VISIT',  'ലാബ് ടെക്നീഷ്യൻ ഹോം വിസിറ്റ്', 'Lab Technician Home Visit', 300, 20, 0);
 
-INSERT INTO patients (token, name, age, phone, place, symptom_note) VALUES
-  ('9042', 'രാധാകൃഷ്ണൻ നായർ', 68, '9847012345', 'പട്ടം, തിരുവനന്തപുരം', 'പനി / പ്രഷർ പരിശോധന'),
-  ('9046', 'സരസ്വതി അമ്മ', 72, '9447123456', 'കവടിയാർ, തിരുവനന്തപുരം', 'സ്ഥിരം മരുന്ന് പുതുക്കാൻ'),
-  ('9051', 'ഗോപിനാഥൻ നായർ', 64, '9895234567', 'വഴുതക്കാട്, തിരുവനന്തപുരം', 'ചുമ / ശ്വാസതടസ്സം');
-
--- Consultants seeded with PBKDF2-SHA256 verifier hashes & 2FA TOTP secrets
 INSERT INTO consultants (
-  doctor_id, login_email, password_salt, password_hash, totp_secret,
-  name_en, name_ml, dept_code, dept_ml, base_fee, platform_fee, is_online,
-  patients_seen_day, rx_count_day, online_visits_day, home_visits_day,
-  patients_seen_week, rx_count_week, online_visits_week, home_visits_week,
-  patients_seen_month, rx_count_month, online_visits_month, home_visits_month
+  doctor_id, login_email, password_hash, totp_secret,
+  name_en, name_ml, service_code, category_group, base_fee, platform_fee, is_online
 ) VALUES
-  ('doc_sivajith', 'sivajith@clinic.in', 'salt_siv_2026', 'pbkdf2_sha256$Sivajith#Clinic2026!', 'JBSWY3DPEHPK3PXP', 'Dr. Sivajith', 'ഡോ. ശിവജിത്ത്', 'GENERAL', 'ജനറൽ', 250, 20, 1, 14, 12, 11, 3, 86, 79, 70, 16, 340, 318, 280, 60),
-  ('doc_krishnan', 'krishnan@clinic.in', 'salt_kri_2026', 'pbkdf2_sha256$Krishnan#GenMed2026!', 'JBSWY3DPEHPK3PXQ', 'Dr. Krishnan', 'ഡോ. കൃഷ്ണൻ', 'GENERAL', 'ജനറൽ', 250, 20, 1, 9, 8, 8, 1, 52, 48, 45, 7, 210, 195, 180, 30),
-  ('doc_meera', 'meera@clinic.in', 'salt_mee_2026', 'pbkdf2_sha256$Meera#InternalMed26!', 'JBSWY3DPEHPK3PXR', 'Dr. Meera', 'ഡോ. മീര', 'MEDICINE', 'മെഡിസിൻ', 350, 20, 1, 15, 14, 12, 3, 92, 88, 76, 16, 360, 342, 300, 60),
-  ('doc_arun', 'arun@clinic.in', 'salt_aru_2026', 'pbkdf2_sha256$Arun#SurgeryDept2026!', 'JBSWY3DPEHPK3PXS', 'Dr. Arun', 'ഡോ. അരുൺ', 'SURGERY', 'സർജറി', 350, 20, 1, 9, 8, 6, 3, 54, 50, 40, 14, 215, 201, 165, 50);
+  ('doc_sivajith', 'sivajith@clinic.in', 'pbkdf2_sha256$Sivajith#Clinic2026!', '482910', 'Dr. Sivajith', 'ഡോ. ശിവജിത്ത്', 'GENERAL_OP',   'GENERAL_OP',  250, 20, 1),
+  ('doc_krishnan', 'krishnan@clinic.in', 'pbkdf2_sha256$Krishnan#GenMed2026!', '194827', 'Dr. Krishnan', 'ഡോ. കൃഷ്ണൻ',   'HOME_GENERAL', 'HOME_VISIT',  500, 20, 1),
+  ('doc_meera',    'meera@clinic.in',    'pbkdf2_sha256$Meera#InternalMed26!', '639182', 'Dr. Meera',    'ഡോ. മീര',      'MEDICINE_OP',  'MEDICINE_OP', 350, 20, 1),
+  ('doc_arun',     'arun@clinic.in',     'pbkdf2_sha256$Arun#SurgeryDept2026!','827364', 'Dr. Arun',     'ഡോ. അരുൺ',     'SURGERY_OP',   'SURGERY_OP',  350, 20, 1),
+  ('tech_aneesh',  'lab@clinic.in',      'pbkdf2_sha256$Aneesh#LabTech2026!',  '516273', 'Aneesh (Lab)', 'അനീഷ് (ലാബ്)',  'HOME_LAB',     'HOME_VISIT',  300, 20, 1);
 
--- Admin Auditor Account
-INSERT INTO admins (admin_id, login_email, password_salt, password_hash, totp_secret, role_title) VALUES
-  ('adm_chief', 'auditor@clinic.in', 'salt_adm_2026', 'pbkdf2_sha256$Audit#MasterKey2026!', 'JBSWY3DPEHPK3PXT', 'Clinic Financial Auditor');
-
--- Seed sample verified UTR transactions for financial audit
-INSERT INTO calls (call_id, patient_token, patient_name, patient_age, dept_code, doctor_id, consult_mode, slot_time, utr_code, doctor_fee, platform_fee, amount_paid, paid_verified, status) VALUES
-  ('CALL-9042', '9042', 'രാധാകൃഷ്ണൻ നായർ', 68, 'GENERAL', 'doc_sivajith', 'ഫോണിലൂടെ', 'രാവിലെ', '4829', 250, 20, 270, 1, 'COMPLETED'),
-  ('CALL-9104', '9046', 'സരസ്വതി അമ്മ', 72, 'MEDICINE', 'doc_meera', 'ഫോണിലൂടെ', 'രാവിലെ', '8832', 350, 20, 370, 1, 'COMPLETED'),
-  ('CALL-9201', '9051', 'ഗോപിനാഥൻ നായർ', 64, 'SURGERY', 'doc_arun', 'ഫോണിലൂടെ', 'ഉച്ചയ്ക്ക്', '3319', 350, 20, 370, 1, 'COMPLETED'),
-  ('CALL-9062', '9042', 'രാധാകൃഷ്ണൻ നായർ', 68, 'GENERAL', 'doc_krishnan', 'വീട്ടിലേക്ക്', 'വൈകിട്ട്', '7741', 250, 20, 270, 1, 'COMPLETED');
+INSERT INTO admins (admin_id, login_email, password_hash, totp_secret, role_title) VALUES
+  ('adm_chief', 'auditor@clinic.in', 'pbkdf2_sha256$Audit#MasterKey2026!', '918273', 'Clinic Financial Auditor');

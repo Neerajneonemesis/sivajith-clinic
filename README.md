@@ -1,22 +1,19 @@
-# Dr. Sivajith's Clinic (`ഡോ. ശിവജിത്ത് ക്ലിനിക്ക്`) — All-Cloudflare Telemedicine & Audit Stack
+# Dr. Sivajith's Clinic (`ഡോ. ശിവജിത്ത് ക്ലിനിക്ക്`) — Razorpay + Cloudflare Workers Telemedicine System
 
-## 3 Strictly Separated Portals
-1. **`index.html` (Patient WhatsApp Portal — 100% Malayalam):**
-   - Enlarged senior-friendly Malayalam typography, step-by-step call & payment instructions, 1-tap symptom selection chips, live online doctor counts (`ജനറൽ`: 2, `മെഡിസിൻ`: 1, `സർജറി`: 1), UPI UTR verification gate, WebRTC video call client, and prescription viewer.
-   - Zero access to any consultant or admin screens.
+## Included Files
+- `index.html`: Patient Booking & WebRTC Portal (4 services: General OP ₹250, Medical OP ₹350, Surgical OP ₹350, Home Visits: General Dr ₹500 / Lab Tech ₹300, + ₹20 platform fee) with automatic Razorpay Checkout and KYC policy modal.
+- `consultant.html`: MFA-locked Staff Portal for all 5 staff accounts (3 Online OP Doctors + 1 Home Visit Doctor + 1 Lab Technician).
+- `admin.html`: MFA-locked Clinic Audit Console tracking live patients/consultants online, total bookings per service, staff payouts, and verified Razorpay payments.
+- `worker.js`: Cloudflare Worker backend implementing Razorpay Orders API (`/api/payments/create-order`), HMAC-SHA256 Checkout verification (`/api/payments/verify-razorpay`), server-to-server Razorpay Webhook (`/api/payments/webhook`), real-time presence heartbeats, and WebRTC signaling.
+- `wrangler.toml` & `.assetsignore`: Ready for Cloudflare Workers Builds (`sivajith-clinic`).
+- `schema.sql`: Cloudflare D1 SQLite schema.
 
-2. **`consultant.html` (Hardened Multi-Factor Consultant Portal):**
-   - Protected by **Email + High-Entropy Passphrase (`PBKDF2-SHA256`) + 6-Digit Rotating Authenticator 2FA (`TOTP`) + 5-Attempt Brute-Force Lockout (15 min)**.
-   - Strictly locks each authenticated consultant (`sivajith@clinic.in`, `krishnan@clinic.in`, `meera@clinic.in`, `arun@clinic.in`) to their own specialty queue, duty toggle, WebRTC call ringer, Malayalam Rx composer, and private ledger.
-
-3. **`admin.html` (Clinic Financial & Earnings Audit Console):**
-   - Protected by **Chief Auditor MFA (`auditor@clinic.in` + Master Passphrase + 6-Digit 2FA TOTP + 5-Attempt Lockout)**.
-   - Audits clinic-wide gross revenue, total doctor payouts (`₹250` General / `₹350` Medicine & Surgery), retained clinic platform fees (`₹20 × Consultations`), individual per-doctor earnings across Day / Week / Month, and verified UPI UTR ledgers with one-click CSV export.
-
-## Deployment Commands
-```bash
-npx wrangler login
-npx wrangler d1 create sivajith-clinic-db
-npx wrangler d1 execute sivajith-clinic-db --remote --file=./schema.sql
-npx wrangler deploy
-```
+## Activating Live/Test Razorpay Keys (From Your Phone)
+1. In **Cloudflare Dashboard -> Workers & Pages -> `sivajith-clinic` -> Settings -> Variables and Secrets**, add 3 secrets:
+   - `RAZORPAY_KEY_ID` (`rzp_test_...` or `rzp_live_...`)
+   - `RAZORPAY_KEY_SECRET` (your Razorpay API Secret)
+   - `RAZORPAY_WEBHOOK_SECRET` (a secret string you choose)
+2. In **Razorpay Dashboard -> Account & Settings -> Webhooks -> Add New Webhook**:
+   - **Webhook URL**: `https://sivajith-clinic.<your-subdomain>.workers.dev/api/payments/webhook`
+   - **Secret**: Same `RAZORPAY_WEBHOOK_SECRET`
+   - **Active Events**: Check `payment.captured` and `order.paid`.

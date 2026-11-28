@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#0F172A">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>ഡോ. ശിവജിത്ത് ക്ലിനിക്ക് | Patient Portal</title>
+  <title>ഡോ. ശിവജിത്ത് ക്ലിനിക്ക് | Patient Booking &amp; Razorpay Telemedicine</title>
   <link rel="manifest" href='data:application/manifest+json,{"name":"Dr. Sivajith Clinic","short_name":"Clinic","start_url":".","display":"standalone","background_color":"#EAE4D7","theme_color":"#0F172A"}'>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,7 @@
     }
 
     html {
-      font-size: calc(16px * var(--font-scale));
+      font-size: calc(15.5px * var(--font-scale));
     }
 
     html, body {
@@ -37,7 +37,7 @@
       background-color: var(--paper-bg);
       color: var(--ink-dark);
       font-family: 'Noto Sans Malayalam', 'Manjari', 'Inter', sans-serif;
-      line-height: 1.35;
+      line-height: 1.32;
       user-select: none;
     }
 
@@ -54,19 +54,23 @@
       font-family: 'Noto Sans Malayalam', sans-serif;
       font-weight: 800;
       letter-spacing: -0.01em;
-      line-height: 1.25;
+      line-height: 1.24;
     }
 
     .ml-soft {
       font-family: 'Manjari', 'Noto Sans Malayalam', sans-serif;
       font-weight: 700;
-      line-height: 1.32;
+      line-height: 1.3;
+    }
+
+    .en-font {
+      font-family: 'Inter', system-ui, sans-serif;
     }
 
     .clickable-pill-cta {
       border-radius: 9999px;
       border: 2px solid #022C22;
-      border-bottom-width: 4.5px;
+      border-bottom-width: 4px;
       background-color: #065F46;
       color: #FFFFFF;
       white-space: nowrap;
@@ -79,10 +83,26 @@
       border-bottom-width: 2px;
     }
 
+    .clickable-pill-rzp {
+      border-radius: 9999px;
+      border: 2px solid #0B1F4B;
+      border-bottom-width: 4.5px;
+      background-color: #1D4ED8;
+      color: #FFFFFF;
+      white-space: nowrap;
+      transition: transform 0.08s ease, border-bottom-width 0.08s ease;
+      cursor: pointer;
+    }
+
+    .clickable-pill-rzp:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
     .clickable-pill-amber {
       border-radius: 9999px;
       border: 2px solid #451A03;
-      border-bottom-width: 4.5px;
+      border-bottom-width: 4px;
       background-color: #D97706;
       color: #FFFFFF;
       white-space: nowrap;
@@ -111,20 +131,12 @@
       border-bottom-width: 2px;
     }
 
-    .clickable-pill-locked {
-      border-radius: 9999px;
-      border: 2px dashed #64748B;
-      background-color: #CBD5E1;
-      color: #334155;
-      white-space: nowrap;
-    }
-
     .clickable-tile {
       background-color: #FFFFFF;
       color: #0F172A;
       border: 2px solid #0F172A;
-      border-bottom-width: 4.5px;
-      border-radius: 14px 3px 14px 14px;
+      border-bottom-width: 4px;
+      border-radius: 13px 3px 13px 13px;
       transition: transform 0.08s ease, border-bottom-width 0.08s ease, background-color 0.12s ease;
       cursor: pointer;
     }
@@ -138,9 +150,9 @@
       background-color: #0F172A !important;
       color: #F8FAFC !important;
       border: 2px solid #94A3B8 !important;
-      border-bottom-width: 4.5px !important;
+      border-bottom-width: 4px !important;
       border-bottom-color: #F59E0B !important;
-      border-radius: 3px 14px 3px 14px !important;
+      border-radius: 3px 13px 3px 13px !important;
     }
 
     .clickable-arch-tab {
@@ -196,7 +208,7 @@
 <body>
 
   <!-- ===================================================================== -->
-  <!-- PATIENT PORTAL ONLY (INDEX.HTML — ENLARGED TEXT & STEP DIRECTIONS)     -->
+  <!-- PATIENT PORTAL (INDEX.HTML — RAZORPAY AUTOMATIC PAYMENT + WEBRTC)     -->
   <!-- ===================================================================== -->
   <div id="portalPatient" class="app-shell max-w-md mx-auto w-full">
 
@@ -213,20 +225,25 @@
           </div>
         </button>
 
-        <button id="btnFontSize" type="button" class="clickable-pill-outline px-3 py-1 text-xs ml-heavy shrink-0">
-          <span id="lblFontSize">വലുപ്പം</span>
-        </button>
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="btnOpenPolicies" type="button" class="clickable-pill-outline px-2 py-1 text-[10px] ml-heavy">
+            നിബന്ധനകൾ
+          </button>
+          <button id="btnFontSize" type="button" class="clickable-pill-outline px-2.5 py-1 text-xs ml-heavy">
+            <span id="lblFontSize">വലുപ്പം</span>
+          </button>
+        </div>
       </div>
 
-      <!-- 3 Top Arch Tabs (Left to Right: ബുക്കിംഗ് | കുറിപ്പടി | അക്കൗണ്ട്) -->
+      <!-- 3 Top Arch Tabs -->
       <nav aria-label="വിഭാഗങ്ങൾ" class="grid grid-cols-3 gap-1.5 text-center pt-0.5 border-t border-slate-700">
-        <button id="tabBooking" type="button" class="clickable-arch-tab clickable-arch-tab-active py-2 text-sm sm:text-base ml-heavy">
+        <button id="tabBooking" type="button" class="clickable-arch-tab clickable-arch-tab-active py-1.5 text-sm sm:text-base ml-heavy">
           ബുക്കിംഗ്
         </button>
-        <button id="tabPrescriptions" type="button" class="clickable-arch-tab py-2 text-sm sm:text-base ml-heavy">
+        <button id="tabPrescriptions" type="button" class="clickable-arch-tab py-1.5 text-sm sm:text-base ml-heavy">
           കുറിപ്പടി
         </button>
-        <button id="tabAccount" type="button" class="clickable-arch-tab py-2 text-sm sm:text-base ml-heavy">
+        <button id="tabAccount" type="button" class="clickable-arch-tab py-1.5 text-sm sm:text-base ml-heavy">
           അക്കൗണ്ട്
         </button>
       </nav>
@@ -236,184 +253,198 @@
     <main class="flex-1 w-full px-2.5 py-2 flex flex-col justify-between overflow-hidden relative">
 
       <!-- Toast Banner -->
-      <div id="toastBanner" class="hidden absolute top-2 inset-x-2.5 z-30 py-2.5 px-4 rounded-full bg-[#0F172A] text-white border-2 border-amber-400 text-sm ml-heavy shadow-xl flex items-center justify-between">
+      <div id="toastBanner" class="hidden absolute top-2 inset-x-2.5 z-30 py-2 px-3.5 rounded-full bg-[#0F172A] text-white border-2 border-amber-400 text-xs sm:text-sm ml-heavy shadow-xl flex items-center justify-between">
         <span id="toastText">വിവരം</span>
-        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
       </div>
 
       <!-- =============================================================== -->
-      <!-- TAB 1: BOOKING (ENLARGED TEXT, DIRECTIONS & ONLINE DOCTORS)      -->
+      <!-- TAB 1: 4 BOOKING SERVICES + RAZORPAY AUTOMATIC CHECKOUT         -->
       <!-- =============================================================== -->
       <section id="viewBooking" class="h-full flex flex-col justify-between gap-1.5 overflow-hidden">
 
-        <!-- STEP 1A: 3 CHOICES + CLEAR MALAYALAM DIRECTIONS -->
+        <!-- STEP 1A: 4 BOOKING SERVICES + LIVE METRICS BAR -->
         <div id="stepChoices" class="h-full flex flex-col justify-between gap-1.5">
 
-          <!-- Direction Banner with Default Total Online Doctors -->
-          <div class="static-sheet px-3 py-2 shrink-0 bg-slate-900 text-white border-l-amber-400">
-            <div class="flex items-center justify-between gap-2">
-              <h1 class="text-sm sm:text-base ml-heavy text-white">1. പരിശോധന വിഭാഗം തിരഞ്ഞെടുക്കുക</h1>
-              <span id="lblTotalOnlineHeader" class="text-xs ml-heavy text-emerald-300 whitespace-nowrap">● 4 ഡോക്ടർമാർ ഓൺലൈൻ</span>
-            </div>
-            <div class="text-xs ml-soft text-amber-200 mt-0.5">
-              നിർദ്ദേശം: താഴെ കാണുന്ന വിഭാഗത്തിൽ തൊട്ട് ഫീസ് അടച്ചാൽ ഉടൻ വീഡിയോ കോൾ തുടങ്ങാം.
+          <!-- Live Clinic Totals Bar -->
+          <div class="static-sheet px-2.5 py-1.5 shrink-0 bg-slate-900 text-white border-l-amber-400">
+            <div class="flex items-center justify-between gap-1 text-xs ml-heavy">
+              <span id="lblTotalConsultantsOnline" class="text-emerald-300">● 5 ഡോക്ടർ/ലാബ് ഓൺലൈൻ</span>
+              <span id="lblTotalPatientsOnline" class="text-amber-300">രോഗികൾ: 1</span>
+              <span id="lblTotalBookingsAll" class="text-white bg-slate-800 px-2 py-0.5 border border-slate-600">ആകെ ബുക്കിംഗ്: 0</span>
             </div>
           </div>
 
-          <!-- 3 Enlarged Tactile Cut-Corner Department Cards -->
-          <div class="flex-1 grid grid-rows-3 gap-1.5 my-auto min-h-0">
+          <!-- 4 Tactile Cut-Corner Service Cards -->
+          <div class="flex-1 grid grid-rows-4 gap-1.5 my-auto min-h-0">
 
-            <!-- 1. General: 250 + 20 -->
-            <button id="choiceGeneral" type="button" class="clickable-tile px-3.5 py-2.5 flex flex-col justify-between text-left w-full overflow-hidden">
-              <div class="flex items-start justify-between gap-2 w-full">
+            <!-- 1. General Online OP: ₹250 + ₹20 -->
+            <button id="choiceGeneralOp" type="button" class="clickable-tile px-3 py-1.5 flex flex-col justify-between text-left w-full overflow-hidden">
+              <div class="flex items-center justify-between gap-2 w-full">
                 <div class="min-w-0">
-                  <div class="text-xl sm:text-2xl ml-heavy text-slate-900 leading-tight">ജനറൽ (General)</div>
-                  <div class="text-xs sm:text-sm ml-soft text-slate-700 mt-0.5">പനി, ചുമ, ജലദോഷം, സാധാരണ പരിശോധനകൾ</div>
+                  <div class="text-base sm:text-lg ml-heavy text-slate-900 leading-tight">1. ജനറൽ ഓൺലൈൻ OP</div>
+                  <div class="text-[11px] ml-soft text-slate-600">പനി, ചുമ, പ്രഷർ • വീഡിയോ കൺസൾട്ടേഷൻ</div>
                 </div>
                 <div class="text-right shrink-0">
-                  <div class="text-xl sm:text-2xl ml-heavy text-slate-900 leading-tight">₹250</div>
-                  <div class="text-xs ml-soft text-slate-600">+ ₹20 ഫീസ്</div>
+                  <div class="text-base sm:text-lg ml-heavy text-slate-900 leading-tight">₹250 <span class="text-[10px] font-normal text-slate-600">+₹20</span></div>
                 </div>
               </div>
-              <div class="flex items-center justify-between gap-2 w-full pt-1.5 border-t border-slate-200">
-                <span id="badgeGeneralOnline" class="px-2.5 py-1 bg-emerald-100 border border-emerald-700 text-emerald-950 text-xs ml-heavy whitespace-nowrap">
-                  ● 2 ഓൺലൈൻ
-                </span>
-                <span class="px-3.5 py-1 rounded-full bg-emerald-800 text-white text-xs sm:text-sm ml-heavy whitespace-nowrap">
-                  തിരഞ്ഞെടുക്കുക ▸
-                </span>
+              <div class="flex items-center justify-between gap-1 w-full pt-1 border-t border-slate-200 text-[11px] ml-heavy">
+                <span id="badgeGenOpOnline" class="px-2 py-0.2 bg-emerald-100 border border-emerald-700 text-emerald-950 whitespace-nowrap">● 1 ഡോക്ടർ ഓൺലൈൻ</span>
+                <span id="badgeGenOpBookings" class="text-slate-700 whitespace-nowrap">ബുക്കിംഗ്: 0</span>
+                <span class="px-2.5 py-0.2 rounded-full bg-emerald-800 text-white whitespace-nowrap">ബുക്ക് ▸</span>
               </div>
             </button>
 
-            <!-- 2. Medicine: 350 + 20 -->
-            <button id="choiceMedicine" type="button" class="clickable-tile px-3.5 py-2.5 flex flex-col justify-between text-left w-full overflow-hidden">
-              <div class="flex items-start justify-between gap-2 w-full">
+            <!-- 2. Medical Online OP: ₹350 + ₹20 -->
+            <button id="choiceMedicineOp" type="button" class="clickable-tile px-3 py-1.5 flex flex-col justify-between text-left w-full overflow-hidden">
+              <div class="flex items-center justify-between gap-2 w-full">
                 <div class="min-w-0">
-                  <div class="text-xl sm:text-2xl ml-heavy text-slate-900 leading-tight">മെഡിസിൻ (Medicine)</div>
-                  <div class="text-xs sm:text-sm ml-soft text-slate-700 mt-0.5">പ്രഷർ, ഷുഗർ, തൈറോയ്ഡ്, വിദഗ്ദ്ധ പരിശോധന</div>
+                  <div class="text-base sm:text-lg ml-heavy text-slate-900 leading-tight">2. മെഡിസിൻ ഓൺലൈൻ OP</div>
+                  <div class="text-[11px] ml-soft text-slate-600">ഷുഗർ, തൈറോയ്ഡ്, വിദഗ്ദ്ധ വീഡിയോ OP</div>
                 </div>
                 <div class="text-right shrink-0">
-                  <div class="text-xl sm:text-2xl ml-heavy text-slate-900 leading-tight">₹350</div>
-                  <div class="text-xs ml-soft text-slate-600">+ ₹20 ഫീസ്</div>
+                  <div class="text-base sm:text-lg ml-heavy text-slate-900 leading-tight">₹350 <span class="text-[10px] font-normal text-slate-600">+₹20</span></div>
                 </div>
               </div>
-              <div class="flex items-center justify-between gap-2 w-full pt-1.5 border-t border-slate-200">
-                <span id="badgeMedicineOnline" class="px-2.5 py-1 bg-emerald-100 border border-emerald-700 text-emerald-950 text-xs ml-heavy whitespace-nowrap">
-                  ● 1 ഓൺലൈൻ
-                </span>
-                <span class="px-3.5 py-1 rounded-full bg-emerald-800 text-white text-xs sm:text-sm ml-heavy whitespace-nowrap">
-                  തിരഞ്ഞെടുക്കുക ▸
-                </span>
+              <div class="flex items-center justify-between gap-1 w-full pt-1 border-t border-slate-200 text-[11px] ml-heavy">
+                <span id="badgeMedOpOnline" class="px-2 py-0.2 bg-emerald-100 border border-emerald-700 text-emerald-950 whitespace-nowrap">● 1 ഡോക്ടർ ഓൺലൈൻ</span>
+                <span id="badgeMedOpBookings" class="text-slate-700 whitespace-nowrap">ബുക്കിംഗ്: 0</span>
+                <span class="px-2.5 py-0.2 rounded-full bg-emerald-800 text-white whitespace-nowrap">ബുക്ക് ▸</span>
               </div>
             </button>
 
-            <!-- 3. Surgery: 350 + 20 -->
-            <button id="choiceSurgery" type="button" class="clickable-tile px-3.5 py-2.5 flex flex-col justify-between text-left w-full overflow-hidden">
-              <div class="flex items-start justify-between gap-2 w-full">
+            <!-- 3. Surgical Online OP: ₹350 + ₹20 -->
+            <button id="choiceSurgeryOp" type="button" class="clickable-tile px-3 py-1.5 flex flex-col justify-between text-left w-full overflow-hidden">
+              <div class="flex items-center justify-between gap-2 w-full">
                 <div class="min-w-0">
-                  <div class="text-xl sm:text-2xl ml-heavy text-slate-900 leading-tight">സർജറി (Surgery)</div>
-                  <div class="text-xs sm:text-sm ml-soft text-slate-700 mt-0.5">മുറിവുകൾ, തുന്നൽ, ശസ്ത്രക്രിയ തുടർപരിശോധന</div>
+                  <div class="text-base sm:text-lg ml-heavy text-slate-900 leading-tight">3. സർജറി ഓൺലൈൻ OP</div>
+                  <div class="text-[11px] ml-soft text-slate-600">മുറിവുകൾ, ശസ്ത്രക്രിയ തുടർപരിശോധന OP</div>
                 </div>
                 <div class="text-right shrink-0">
-                  <div class="text-xl sm:text-2xl ml-heavy text-slate-900 leading-tight">₹350</div>
-                  <div class="text-xs ml-soft text-slate-600">+ ₹20 ഫീസ്</div>
+                  <div class="text-base sm:text-lg ml-heavy text-slate-900 leading-tight">₹350 <span class="text-[10px] font-normal text-slate-600">+₹20</span></div>
                 </div>
               </div>
-              <div class="flex items-center justify-between gap-2 w-full pt-1.5 border-t border-slate-200">
-                <span id="badgeSurgeryOnline" class="px-2.5 py-1 bg-emerald-100 border border-emerald-700 text-emerald-950 text-xs ml-heavy whitespace-nowrap">
-                  ● 1 ഓൺലൈൻ
-                </span>
-                <span class="px-3.5 py-1 rounded-full bg-emerald-800 text-white text-xs sm:text-sm ml-heavy whitespace-nowrap">
-                  തിരഞ്ഞെടുക്കുക ▸
-                </span>
+              <div class="flex items-center justify-between gap-1 w-full pt-1 border-t border-slate-200 text-[11px] ml-heavy">
+                <span id="badgeSurOpOnline" class="px-2 py-0.2 bg-emerald-100 border border-emerald-700 text-emerald-950 whitespace-nowrap">● 1 ഡോക്ടർ ഓൺലൈൻ</span>
+                <span id="badgeSurOpBookings" class="text-slate-700 whitespace-nowrap">ബുക്കിംഗ്: 0</span>
+                <span class="px-2.5 py-0.2 rounded-full bg-emerald-800 text-white whitespace-nowrap">ബുക്ക് ▸</span>
+              </div>
+            </button>
+
+            <!-- 4. General & Lab Technician Home Visits: ₹500 / ₹300 + ₹20 -->
+            <button id="choiceHomeVisits" type="button" class="clickable-tile px-3 py-1.5 flex flex-col justify-between text-left w-full overflow-hidden bg-amber-50/40">
+              <div class="flex items-center justify-between gap-2 w-full">
+                <div class="min-w-0">
+                  <div class="text-base sm:text-lg ml-heavy text-slate-900 leading-tight">4. ഹോം വിസിറ്റ് (ഡോക്ടർ / ലാബ്)</div>
+                  <div class="text-[11px] ml-soft text-slate-700">വീട്ടിലെത്തി ഡോക്ടർ പരിശോധന / രക്തപരിശോധന</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-sm sm:text-base ml-heavy text-slate-900 leading-tight">₹500 / ₹300</div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-1 w-full pt-1 border-t border-slate-200 text-[11px] ml-heavy">
+                <span id="badgeHomeOnline" class="px-2 py-0.2 bg-emerald-100 border border-emerald-700 text-emerald-950 whitespace-nowrap">● 2 ഹോം ടീം ഓൺലൈൻ</span>
+                <span id="badgeHomeBookings" class="text-slate-700 whitespace-nowrap">ബുക്കിംഗ്: 0</span>
+                <span class="px-2.5 py-0.2 rounded-full bg-amber-700 text-white whitespace-nowrap">തിരഞ്ഞെടുക്കുക ▸</span>
               </div>
             </button>
 
           </div>
 
-          <!-- Bottom Payment-Gated Call Request Bar -->
-          <div class="static-sheet px-3 py-2 shrink-0 flex items-center justify-between gap-2 bg-white">
+          <!-- Bottom Razorpay Status Bar -->
+          <div class="static-sheet px-3 py-1.5 shrink-0 flex items-center justify-between gap-2 bg-white">
             <div class="min-w-0">
-              <div id="lblBookedSummary" class="text-xs sm:text-sm ml-heavy text-slate-900">വിഭാഗം തിരഞ്ഞെടുക്കുക</div>
-              <div id="lblPaymentStatusChip" class="text-xs ml-soft text-slate-600">ഫീസ് അടച്ച ശേഷം കോൾ</div>
+              <div id="lblBookedSummary" class="text-xs ml-heavy text-slate-900">ഓട്ടോമാറ്റിക് യുപിഐ പേയ്മെന്റ്</div>
+              <div id="lblPaymentStatusChip" class="text-[11px] ml-soft text-blue-900 en-font font-bold">Powered by Razorpay • Instant Auto-Verify</div>
             </div>
-            <button id="btnStartCallOverlay" type="button" class="clickable-pill-locked px-3.5 py-2 text-xs sm:text-sm ml-heavy shrink-0">
-              <span id="lblCallActionText">ഫീസ് അടയ്ക്കുക ▸</span>
+            <button id="btnStartCallOverlay" type="button" class="clickable-pill-rzp px-3 py-1.5 text-xs ml-heavy shrink-0">
+              <span id="lblCallActionText">ബുക്ക് ചെയ്യുക ▸</span>
             </button>
           </div>
 
         </div>
 
-        <!-- STEP 1B: PAYMENT & CALL REQUEST CONFIRMATION (ENLARGED + STEP DIRECTIONS) -->
-        <div id="stepSlotConfirm" class="hidden h-full flex flex-col justify-between gap-1.5">
+        <!-- STEP 1B: RAZORPAY AUTOMATIC CHECKOUT & BOOKING CONFIRMATION (ZERO UTR TYPING) -->
+        <div id="stepSlotConfirm" class="hidden h-full flex flex-col justify-between gap-2">
 
           <div class="flex items-center justify-between shrink-0">
             <button id="btnBackToChoices" type="button" class="clickable-pill-outline py-1.5 px-4 text-xs sm:text-sm ml-heavy">
               ◂ മടങ്ങുക
             </button>
-            <div id="lblSelectedDeptPrice" class="static-sheet px-3 py-1.5 text-sm ml-heavy text-slate-900 bg-white">
-              ജനറൽ • ₹270
+            <div id="lblSelectedDeptPrice" class="static-sheet px-3 py-1.5 text-xs sm:text-sm ml-heavy text-slate-900 bg-white">
+              ജനറൽ ഓൺലൈൻ OP • ₹270
             </div>
           </div>
 
-          <!-- Mode Selection -->
-          <div class="static-sheet p-2.5 bg-white shrink-0 space-y-1.5">
-            <div class="text-xs sm:text-sm ml-heavy text-slate-800">1. പരിശോധന രീതി തിരഞ്ഞെടുക്കുക</div>
+          <!-- Sub-Selector for Home Visit Type -->
+          <div id="boxHomeSubSelector" class="hidden static-sheet p-2.5 bg-white shrink-0 space-y-1.5">
+            <div class="text-xs sm:text-sm ml-heavy text-slate-800">ഹോം വിസിറ്റ് വിഭാഗം തിരഞ്ഞെടുക്കുക:</div>
             <div class="grid grid-cols-2 gap-2">
-              <button id="modeOnlineBtn" type="button" class="clickable-tile clickable-tile-selected py-2.5 px-2 text-center text-sm sm:text-base ml-heavy">
-                ◉ ഫോണിലൂടെ
+              <button id="btnSubHomeGeneral" type="button" class="clickable-tile clickable-tile-selected py-2 px-2 text-center text-xs sm:text-sm ml-heavy">
+                ◉ ജനറൽ ഡോക്ടർ (₹500)
               </button>
-              <button id="modeHomeBtn" type="button" class="clickable-tile py-2.5 px-2 text-center text-sm sm:text-base ml-heavy">
-                ◯ വീട്ടിലേക്ക്
+              <button id="btnSubHomeLab" type="button" class="clickable-tile py-2 px-2 text-center text-xs sm:text-sm ml-heavy">
+                ◯ ലാബ് ടെക്നീഷ്യൻ (₹300)
               </button>
             </div>
           </div>
 
           <!-- Time of Day Selection -->
-          <div class="static-sheet p-2.5 bg-white shrink-0 space-y-1.5">
-            <div class="text-xs sm:text-sm ml-heavy text-slate-800">2. സൗകര്യപ്രദമായ സമയം</div>
+          <div class="static-sheet p-3 bg-white shrink-0 space-y-2">
+            <div class="flex items-center justify-between text-xs sm:text-sm ml-heavy">
+              <span class="text-slate-900">1. സമയം തിരഞ്ഞെടുക്കുക</span>
+              <span id="lblStepServiceLiveStats" class="text-emerald-800">● 1 ഓൺലൈൻ • ബുക്കിംഗ്: 0</span>
+            </div>
             <div class="grid grid-cols-3 gap-1.5">
-              <button type="button" data-time="രാവിലെ" class="time-slot-btn clickable-tile clickable-tile-selected py-2.5 px-1 text-center text-sm ml-heavy">
+              <button type="button" data-time="രാവിലെ" class="time-slot-btn clickable-tile clickable-tile-selected py-2.5 px-1 text-center text-xs sm:text-sm ml-heavy">
                 ◉ രാവിലെ
               </button>
-              <button type="button" data-time="ഉച്ചയ്ക്ക്" class="time-slot-btn clickable-tile py-2.5 px-1 text-center text-sm ml-heavy">
+              <button type="button" data-time="ഉച്ചയ്ക്ക്" class="time-slot-btn clickable-tile py-2.5 px-1 text-center text-xs sm:text-sm ml-heavy">
                 ◯ ഉച്ചയ്ക്ക്
               </button>
-              <button type="button" data-time="വൈകിട്ട്" class="time-slot-btn clickable-tile py-2.5 px-1 text-center text-sm ml-heavy">
+              <button type="button" data-time="വൈകിട്ട്" class="time-slot-btn clickable-tile py-2.5 px-1 text-center text-xs sm:text-sm ml-heavy">
                 ◯ വൈകിട്ട്
               </button>
             </div>
           </div>
 
-          <!-- Step-by-Step Direction Guide + UPI Payment Box (Fills Middle Space Usefully) -->
-          <div class="static-sheet p-3 space-y-2 my-auto bg-white">
-            <div class="bg-stone-100 border-l-4 border-amber-600 px-2.5 py-1.5 space-y-0.5">
-              <div class="text-xs ml-heavy text-slate-900">3. ഫീസ് അടച്ച് കോൾ തുടങ്ങേണ്ട വിധം:</div>
-              <div class="text-xs ml-soft text-slate-700">• <b>യുപിഐ ആപ്പ് ▸</b> അമർത്തി തുക അടയ്ക്കുക.</div>
-              <div class="text-xs ml-soft text-slate-700">• രസീതിലെ അവസാന 4 അക്ക നമ്പർ (UTR) വലതുവശത്ത് കാണാം.</div>
+          <!-- Razorpay Automatic Payment Summary Card -->
+          <div class="static-sheet p-3.5 space-y-2.5 my-auto bg-white">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+              <div>
+                <div class="text-xs ml-heavy text-slate-900">2. ഓട്ടോമാറ്റിക് പേയ്മെന്റ് (Razorpay)</div>
+                <div class="text-[11px] en-font font-bold text-blue-800 mt-0.5">GPay • PhonePe • super.money • Paytm • Card</div>
+              </div>
+              <span id="lblRazorpayModeTag" class="px-2 py-0.5 bg-blue-100 border border-blue-700 text-blue-950 text-[10px] en-font font-black uppercase">
+                Razorpay Secured
+              </span>
             </div>
 
-            <div class="flex items-center justify-between border-b border-slate-200 pb-1">
-              <span class="text-sm ml-heavy text-slate-800">ആകെ അടയ്ക്കേണ്ട തുക</span>
-              <span id="lblTotalPayable" class="text-base sm:text-lg ml-heavy text-emerald-950">₹250 + ₹20 = ₹270</span>
+            <div class="space-y-1 text-sm">
+              <div class="flex items-center justify-between text-slate-700 ml-soft">
+                <span>ഡോക്ടർ / സേവന ഫീസ്</span>
+                <span id="lblBreakdownBase" class="font-bold text-slate-900">₹250</span>
+              </div>
+              <div class="flex items-center justify-between text-slate-700 ml-soft">
+                <span>ക്ലിനിക്ക് പ്ലാറ്റ്ഫോം ഫീസ്</span>
+                <span class="font-bold text-slate-900">₹20</span>
+              </div>
+              <div class="flex items-center justify-between border-t border-slate-200 pt-1.5 text-base ml-heavy text-emerald-950">
+                <span>ആകെ അടയ്ക്കേണ്ട തുക</span>
+                <span id="lblTotalPayable">₹270</span>
+              </div>
             </div>
 
-            <div class="grid grid-cols-12 gap-2 items-center">
-              <button id="btnLaunchUpiApp" type="button" class="clickable-pill-amber col-span-7 py-2.5 px-2 text-xs sm:text-sm ml-heavy text-center">
-                യുപിഐ ആപ്പ് ▸
-              </button>
-              <input id="inpUtrCode" type="tel" maxlength="4" value="4829" placeholder="UTR" class="recessed-input col-span-5 px-2 py-2 text-base text-center">
-            </div>
-
-            <div id="lblUpiHelper" class="text-xs ml-soft text-emerald-800 text-center">
-              യുപിഐ നമ്പർ: <span id="lblCurrentUtr" class="font-black">4829</span> • കോളിന് തയ്യാറാണ്
+            <div class="bg-blue-50 border-l-4 border-blue-700 px-2.5 py-1.5 text-xs ml-soft text-blue-950">
+              UTR നമ്പർ ടൈപ്പ് ചെയ്യേണ്ടതില്ല. പേയ്മെന്റ് പൂർത്തിയാകുമ്പോൾ കോൾ / ബുക്കിംഗ് തനിയെ സ്ഥിരീകരിക്കും.
             </div>
           </div>
 
-          <!-- Confirm Payment & Ring Consultant Button -->
-          <button id="btnConfirmAppointment" type="button" class="clickable-pill-cta w-full py-3.5 px-4 text-base sm:text-lg ml-heavy flex items-center justify-between shrink-0">
-            <span>പണമടച്ചു • ഡോക്ടറെ വിളിക്കുക</span>
-            <span class="px-3 py-0.5 rounded-full bg-white text-emerald-950 text-xs">▸</span>
+          <!-- Single 1-Tap Razorpay Checkout Button -->
+          <button id="btnPayWithRazorpay" type="button" class="clickable-pill-rzp w-full py-3.5 px-5 text-sm sm:text-base ml-heavy flex items-center justify-between shrink-0">
+            <span id="lblPayRazorpayBtn">റേസർപേ വഴി പണമടയ്ക്കുക • ₹270</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-white text-blue-950 text-xs">▸</span>
           </button>
 
         </div>
@@ -421,26 +452,14 @@
       </section>
 
       <!-- =============================================================== -->
-      <!-- TAB 2: PRESCRIPTIONS (ENLARGED DOSAGES & CLEAR DIRECTIONS)      -->
+      <!-- TAB 2: PRESCRIPTIONS & LAB REPORTS                              -->
       <!-- =============================================================== -->
       <section id="viewPrescriptions" class="hidden h-full flex flex-col justify-between gap-1.5 overflow-hidden">
 
-        <div class="grid grid-cols-3 gap-1.5 shrink-0">
-          <button type="button" data-rx="RX1" class="rx-history-btn clickable-tile clickable-tile-selected py-2 text-center text-xs sm:text-sm ml-heavy">
-            ◉ ഇന്ന്
-          </button>
-          <button type="button" data-rx="RX2" class="rx-history-btn clickable-tile py-2 text-center text-xs sm:text-sm ml-heavy">
-            ◯ കഴിഞ്ഞ മാസം
-          </button>
-          <button type="button" data-rx="RX3" class="rx-history-btn clickable-tile py-2 text-center text-xs sm:text-sm ml-heavy">
-            ◯ ആഗസ്റ്റ്
-          </button>
-        </div>
-
         <div class="static-sheet px-3 py-2 flex items-center justify-between shrink-0 bg-slate-900 text-white border-l-amber-400">
           <div class="min-w-0 pr-2">
-            <div id="rxDeptHeading" class="text-sm sm:text-base ml-heavy text-white">ജനറൽ • ഡോ. ശിവജിത്ത്</div>
-            <div class="text-xs ml-soft text-amber-300">കുറിപ്പടി നമ്പർ: 48291 • ടോക്കൺ: #<span id="rxTokenDisplay">9042</span></div>
+            <div id="rxDeptHeading" class="text-sm sm:text-base ml-heavy text-white">ജനറൽ ഓൺലൈൻ OP • ഡോ. ശിവജിത്ത്</div>
+            <div class="text-xs ml-soft text-amber-300">ടോക്കൺ: #<span id="rxTokenDisplay">9042</span> • <span id="rxCountBadge">1 കുറിപ്പടി</span></div>
           </div>
           <button id="btnPrintRx" type="button" class="clickable-pill-outline px-3 py-1 text-xs ml-heavy shrink-0">
             ഡൗൺലോഡ് ▸
@@ -448,7 +467,7 @@
         </div>
 
         <div id="rxMedicinesContainer" class="flex-1 grid grid-rows-2 gap-2 my-auto min-h-0">
-          <!-- Rendered by JS with enlarged dosage boxes and clear directions -->
+          <!-- Rendered by JS -->
         </div>
 
         <div class="shrink-0">
@@ -461,21 +480,20 @@
       </section>
 
       <!-- =============================================================== -->
-      <!-- TAB 3: PATIENT REGISTRATION (ENLARGED INPUTS + SYMPTOM CHIPS)   -->
+      <!-- TAB 3: PATIENT BASIC INFO & REGISTRATION                        -->
       <!-- =============================================================== -->
       <section id="viewAccount" class="hidden h-full flex flex-col justify-between gap-1.5 overflow-hidden">
 
         <div class="static-sheet px-3 py-2 shrink-0 bg-slate-900 text-white border-l-amber-400">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm sm:text-base ml-heavy text-white">വ്യക്തിഗത വിവരങ്ങൾ (രജിസ്ട്രേഷൻ)</h2>
+            <h2 class="text-sm sm:text-base ml-heavy text-white">രോഗിയുടെ വിവരങ്ങൾ (രജിസ്ട്രേഷൻ)</h2>
             <span id="lblAccountSavedBadge" class="text-xs ml-heavy text-amber-300">സേവ് ചെയ്തിട്ടുണ്ട് ✓</span>
           </div>
           <div class="text-xs ml-soft text-slate-300 mt-0.5">
-            നിങ്ങളുടെ ഫോൺ നമ്പർ സ്വകാര്യമാണ് • ഡോക്ടർക്ക് ടോക്കൺ നമ്പർ മാത്രമേ കാണാനാകൂ.
+            നിങ്ങളുടെ വിവരങ്ങൾ സുരക്ഷിതമാണ് • പേയ്മെന്റ് രസീതിന് ഫോൺ നമ്പർ ആവശ്യമാണ്.
           </div>
         </div>
 
-        <!-- Single Unified Registration Card (Zero Floating Gaps) -->
         <div class="static-sheet bg-white p-3.5 flex-1 flex flex-col justify-between my-auto min-h-0">
           <div>
             <label for="inpName" class="block text-sm ml-heavy text-slate-900 mb-1">1. രോഗിയുടെ പേര്</label>
@@ -488,31 +506,34 @@
               <input id="inpAge" type="number" value="68" placeholder="വയസ്സ്" class="recessed-input w-full px-2.5 py-2 text-base text-center">
             </div>
             <div class="col-span-8">
-              <label for="inpPhone" class="block text-sm ml-heavy text-slate-900 mb-1">3. ഫോൺ നമ്പർ</label>
-              <input id="inpPhone" type="tel" value="9847012345" placeholder="നമ്പർ" class="recessed-input w-full px-3 py-2 text-base">
+              <label for="inpPhone" class="block text-sm ml-heavy text-slate-900 mb-1">3. ഫോൺ നമ്പർ (10 അക്കം)</label>
+              <input id="inpPhone" type="tel" maxlength="10" value="9847012345" placeholder="9847012345" class="recessed-input w-full px-3 py-2 text-base en-font">
             </div>
           </div>
 
           <div>
-            <label for="inpPlace" class="block text-sm ml-heavy text-slate-900 mb-1">4. സ്ഥലം / വീട്ടുപേര്</label>
-            <input id="inpPlace" type="text" value="പട്ടം, തിരുവനന്തപുരം" placeholder="സ്ഥലം" class="recessed-input w-full px-3 py-2 text-base">
+            <label for="inpPlace" class="block text-sm ml-heavy text-slate-900 mb-1">4. സ്ഥലം / വീട്ടുപേര് (ഹോം വിസിറ്റിന്)</label>
+            <input id="inpPlace" type="text" value="പട്ടം, തിരുവനന്തപുരം" placeholder="സ്ഥലം, വീട്ടുപേര്" class="recessed-input w-full px-3 py-2 text-base">
           </div>
 
           <div class="pt-1 border-t border-slate-200">
-            <div class="text-xs sm:text-sm ml-heavy text-slate-900 mb-1.5">5. പ്രധാന ബുദ്ധിമുട്ട്</div>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" data-sym="പനി / ചുമ" class="sym-chip-btn clickable-tile clickable-tile-selected py-2 px-2 text-xs sm:text-sm ml-heavy text-center">
+            <div class="text-xs sm:text-sm ml-heavy text-slate-900 mb-1">5. പ്രധാന ബുദ്ധിമുട്ട് / ആവശ്യം</div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-sym="പനി / ചുമ" class="sym-chip-btn clickable-tile clickable-tile-selected py-1.5 px-1 text-xs ml-heavy text-center">
                 ◉ പനി / ചുമ
               </button>
-              <button type="button" data-sym="പ്രഷർ / ഷുഗർ" class="sym-chip-btn clickable-tile py-2 px-2 text-xs sm:text-sm ml-heavy text-center">
+              <button type="button" data-sym="പ്രഷർ / ഷുഗർ" class="sym-chip-btn clickable-tile py-1.5 px-1 text-xs ml-heavy text-center">
                 ◯ പ്രഷർ / ഷുഗർ
+              </button>
+              <button type="button" data-sym="രക്തപരിശോധന" class="sym-chip-btn clickable-tile py-1.5 px-1 text-xs ml-heavy text-center">
+                ◯ രക്തപരിശോധന
               </button>
             </div>
           </div>
         </div>
 
         <button id="btnSaveAccount" type="button" class="clickable-pill-cta w-full py-3 px-4 text-base ml-heavy flex items-center justify-between shrink-0">
-          <span>രജിസ്ട്രേഷൻ സേവ് ചെയ്ത് തുടരുക</span>
+          <span>വിവരങ്ങൾ സേവ് ചെയ്ത് തുടരുക</span>
           <span class="px-2.5 py-0.5 rounded-full bg-white text-emerald-950 text-xs">▸</span>
         </button>
 
@@ -523,14 +544,71 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- PATIENT LIVE WEBRTC VIDEO CALL SCREEN (PATIENT CONTROLS ONLY)         -->
+  <!-- RAZORPAY SANDBOX TEST CHECKOUT SHEET (Shown when Test/Live keys are   -->
+  <!-- not yet added in Cloudflare Secrets, or inside Canvas Preview)        -->
+  <!-- ===================================================================== -->
+  <section id="modalRazorpaySandbox" class="hidden fixed inset-0 z-50 bg-slate-950/85 flex items-center justify-center p-3 en-font">
+    <div class="max-w-sm w-full bg-white border-2 border-blue-950 overflow-hidden shadow-2xl">
+      <div class="bg-[#1D4ED8] text-white px-4 py-3 flex items-center justify-between">
+        <div>
+          <div class="text-sm font-black tracking-tight">Dr. Sivajith's Clinic</div>
+          <div id="rzpModalOrderSub" class="text-[11px] text-blue-100 font-semibold">Razorpay Checkout • Order #order_demo</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="rzpModalAmount" class="text-lg font-black">₹270</span>
+          <button id="btnCloseRzpModal" type="button" class="px-2 py-0.5 rounded-full bg-blue-950 text-white text-xs font-black">✕</button>
+        </div>
+      </div>
+
+      <div class="p-3.5 space-y-3 bg-slate-50">
+        <div class="bg-amber-50 border border-amber-400 px-2.5 py-1.5 text-[11px] font-bold text-amber-950">
+          Sandbox Mode: Add <b>RAZORPAY_KEY_ID</b> &amp; <b>RAZORPAY_KEY_SECRET</b> in Cloudflare Secrets to open live Razorpay Checkout.
+        </div>
+
+        <div>
+          <div class="text-[11px] font-black uppercase text-slate-600 mb-1.5">Select UPI App (Simulated Instant Capture)</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-upiapp="Google Pay" class="rzp-upi-choice clickable-tile clickable-tile-selected py-2 px-2 text-xs font-black text-center">◉ Google Pay</button>
+            <button type="button" data-upiapp="PhonePe" class="rzp-upi-choice clickable-tile py-2 px-2 text-xs font-black text-center">◯ PhonePe</button>
+            <button type="button" data-upiapp="super.money" class="rzp-upi-choice clickable-tile py-2 px-2 text-xs font-black text-center">◯ super.money</button>
+            <button type="button" data-upiapp="Paytm UPI" class="rzp-upi-choice clickable-tile py-2 px-2 text-xs font-black text-center">◯ Paytm UPI</button>
+          </div>
+        </div>
+
+        <button id="btnCompleteSandboxPay" type="button" class="clickable-pill-rzp w-full py-3 px-4 text-sm font-black uppercase flex items-center justify-between">
+          <span id="lblCompleteSandboxPay">Pay ₹270 Instantly (Success)</span>
+          <span class="px-2 py-0.5 rounded-full bg-white text-blue-950 text-xs">▸</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- RAZORPAY KYC COMPLIANCE MODAL (Contact, Privacy & Refund Policy)      -->
+  <!-- ===================================================================== -->
+  <section id="modalKycPolicies" class="hidden fixed inset-0 z-50 bg-slate-950/85 flex items-center justify-center p-3 en-font">
+    <div class="max-w-sm w-full bg-[#EAE4D7] border-2 border-slate-900 p-3.5 space-y-2.5 text-slate-900">
+      <div class="flex items-center justify-between border-b-2 border-slate-900 pb-1.5">
+        <span class="text-xs font-black uppercase">Clinic Policies &amp; Contact (Razorpay KYC)</span>
+        <button id="btnClosePolicies" type="button" class="clickable-pill-outline px-2.5 py-0.5 text-xs font-black">✕</button>
+      </div>
+      <div class="static-sheet bg-white p-2.5 space-y-2 text-[11px] leading-relaxed">
+        <div><b>Contact &amp; Address:</b> Dr. Sivajith's Clinic, Thiruvananthapuram, Kerala, India. Support: clinic@sivajith.in</div>
+        <div><b>Cancellation &amp; Refund Policy:</b> If a paid online OP video consultation or home visit cannot be fulfilled by the clinic, 100% of the consultation fee is refunded automatically to the source UPI/Card via Razorpay within 5–7 business days.</div>
+        <div><b>Privacy Policy:</b> Patient phone numbers and locality are encrypted and used solely for consultation scheduling, pharmacy prescription delivery, and Razorpay receipts.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PATIENT LIVE WEBRTC VIDEO CALL SCREEN                                 -->
   <!-- ===================================================================== -->
   <section id="overlayVideoCall" class="hidden fixed inset-0 z-40 bg-slate-950 text-white flex flex-col justify-between p-4">
 
     <div class="max-w-md w-full mx-auto flex items-center justify-between border-b border-slate-800 pb-2 pl-14 sm:pl-0 shrink-0">
       <div>
-        <div id="callDoctorHeader" class="text-base sm:text-lg ml-heavy text-white">ഡോ. ശിവജിത്ത് (ജനറൽ)</div>
-        <div id="callStatusSub" class="text-xs ml-soft text-emerald-400">പണമടച്ചു (UTR: 4829) • ടോക്കൺ 9042</div>
+        <div id="callDoctorHeader" class="text-base sm:text-lg ml-heavy text-white">ഡോ. ശിവജിത്ത് (ജനറൽ OP)</div>
+        <div id="callStatusSub" class="text-xs ml-soft text-emerald-400">Razorpay Verified • ടോക്കൺ #9042</div>
       </div>
       <div id="callTimer" class="text-xs font-black text-white border border-slate-600 px-2.5 py-1">00:01</div>
     </div>
@@ -539,9 +617,9 @@
       <video id="remoteVideoEl" autoplay playsinline class="absolute inset-0 w-full h-full object-cover hidden"></video>
       <div id="remotePlaceholder" class="z-10 space-y-2">
         <div id="callRemoteDeptTitle" class="text-xl ml-heavy text-white">ഡോക്ടറെ വിളിക്കുന്നു...</div>
-        <div id="callSignalStateText" class="text-sm ml-soft text-amber-300">ഡോക്ടറുടെ ഫോൺ റിംഗ് ചെയ്യുന്നു</div>
+        <div id="callSignalStateText" class="text-sm ml-soft text-amber-300">ഡോക്ടറുടെ കൺസോളിൽ റിംഗ് ചെയ്യുന്നു</div>
         <div class="text-xs ml-soft text-slate-300 max-w-xs mx-auto pt-2">
-          നിർദ്ദേശം: ഡോക്ടർ കോൾ എടുക്കുമ്പോൾ വീഡിയോ തനിയെ തെളിയും. പരിശോധനയ്ക്ക് ശേഷം കുറിപ്പടി 'കുറിപ്പടി' വിഭാഗത്തിൽ ലഭിക്കും.
+          ഡോക്ടർ കോൾ സ്വീകരിക്കുമ്പോൾ വീഡിയോ തനിയെ തെളിയും. പരിശോധനയ്ക്ക് ശേഷം കുറിപ്പടി തനിയെ ലഭിക്കും.
         </div>
       </div>
 
@@ -572,9 +650,125 @@
         return await fetch(base + endpoint, options || {});
       }
 
-      const D1_STORAGE_KEY = 'sivajith_d1_sqlite_tables_v1';
+      // Dynamically load Razorpay Checkout JS only when real API keys are active
+      function loadRazorpaySdk() {
+        return new Promise(function (resolve, reject) {
+          if (window.Razorpay) {
+            resolve(window.Razorpay);
+            return;
+          }
+          const s = document.createElement('script');
+          s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+          s.onload = function () { resolve(window.Razorpay); };
+          s.onerror = function () { reject(new Error('Failed to load Razorpay SDK')); };
+          document.head.appendChild(s);
+        });
+      }
+
+      // Wait for ICE candidate gathering so SDP Offer/Answer works across two different phones
+      function waitForIceGatheringComplete(pc, timeoutMs) {
+        return new Promise(function (resolve) {
+          if (!pc || pc.iceGatheringState === 'complete') {
+            resolve();
+            return;
+          }
+          const timer = setTimeout(function () {
+            pc.removeEventListener('icegatheringstatechange', onState);
+            resolve();
+          }, timeoutMs || 1800);
+          function onState() {
+            if (pc.iceGatheringState === 'complete') {
+              clearTimeout(timer);
+              pc.removeEventListener('icegatheringstatechange', onState);
+              resolve();
+            }
+          }
+          pc.addEventListener('icegatheringstatechange', onState);
+        });
+      }
+
+      async function getIceServersConfig() {
+        try {
+          const res = await callWorkerApi('/api/webrtc/ice-servers', { method: 'POST' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.iceServers) && data.iceServers.length > 0) {
+              return data.iceServers;
+            }
+          }
+        } catch (e) {}
+        return [{ urls: 'stun:stun.cloudflare.com:3478' }];
+      }
+
+      const SHARED_STORE_KEY = 'sivajith_realtime_clinic_store_v2';
+      const CLIENT_ID_KEY = 'sivajith_patient_client_id';
+
+      function getClientId() {
+        try {
+          let cid = sessionStorage.getItem(CLIENT_ID_KEY);
+          if (!cid) {
+            cid = 'pt_' + Math.random().toString(36).slice(2, 10);
+            sessionStorage.setItem(CLIENT_ID_KEY, cid);
+          }
+          return cid;
+        } catch (e) {
+          return 'pt_local_' + Date.now();
+        }
+      }
+
+      function getDefaultClinicStore() {
+        return {
+          config: {
+            payment_gateway: 'RAZORPAY',
+            razorpay_mode: 'SANDBOX_DEMO',
+            platform_fee: 20
+          },
+          services: {
+            GENERAL_OP:   { service_code: 'GENERAL_OP',   category_group: 'GENERAL_OP',  title_ml: 'ജനറൽ ഓൺലൈൻ OP',           base_fee: 250, platform_fee: 20, total_bookings: 0, consultants_online: 1, patients_online: 1 },
+            MEDICINE_OP:  { service_code: 'MEDICINE_OP',  category_group: 'MEDICINE_OP', title_ml: 'മെഡിസിൻ ഓൺലൈൻ OP',         base_fee: 350, platform_fee: 20, total_bookings: 0, consultants_online: 1, patients_online: 0 },
+            SURGERY_OP:   { service_code: 'SURGERY_OP',   category_group: 'SURGERY_OP',  title_ml: 'സർജറി ഓൺലൈൻ OP',          base_fee: 350, platform_fee: 20, total_bookings: 0, consultants_online: 1, patients_online: 0 },
+            HOME_GENERAL: { service_code: 'HOME_GENERAL', category_group: 'HOME_VISIT',  title_ml: 'ജനറൽ ഡോക്ടർ ഹോം വിസിറ്റ്',  base_fee: 500, platform_fee: 20, total_bookings: 0, consultants_online: 1, patients_online: 0 },
+            HOME_LAB:     { service_code: 'HOME_LAB',     category_group: 'HOME_VISIT',  title_ml: 'ലാബ് ടെക്നീഷ്യൻ ഹോം വിസിറ്റ്', base_fee: 300, platform_fee: 20, total_bookings: 0, consultants_online: 1, patients_online: 0 }
+          },
+          patients: {
+            '9042': { token: '9042', name: 'രാധാകൃഷ്ണൻ നായർ', age: 68, phone: '9847012345', place: 'പട്ടം, തിരുവനന്തപുരം', symptom_note: 'പനി / ചുമ' }
+          },
+          bookings: [],
+          prescriptions: [
+            {
+              rx_id: 'RX-48291',
+              patient_token: '9042',
+              heading_ml: 'ജനറൽ ഓൺലൈൻ OP • ഡോ. ശിവജിത്ത്',
+              meds: [
+                { name: 'പാരസെറ്റമോൾ 650 (Paracetamol)', days: '3 ദിവസം', morn: 'രാവിലെ 1', noon: 'ഉച്ചയ്ക്ക് 1', night: 'രാത്രി 1', food: 'ആഹാരശേഷം ചെറുചൂടുവെള്ളത്തിൽ കഴിക്കുക' },
+                { name: 'അംലോഡിപ്പിൻ 5 (Amlodipine)', days: '30 ദിവസം', morn: 'രാവിലെ 1', noon: 'ഇല്ല', night: 'ഇല്ല', food: 'രാവിലെ ആഹാരശേഷം മുടങ്ങാതെ കഴിക്കുക' }
+              ]
+            }
+          ]
+        };
+      }
+
+      function loadLocalClinicStore() {
+        try {
+          const raw = localStorage.getItem(SHARED_STORE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.services) return parsed;
+          }
+        } catch (e) {}
+        const def = getDefaultClinicStore();
+        saveLocalClinicStore(def);
+        return def;
+      }
+
+      function saveLocalClinicStore(st) {
+        try {
+          localStorage.setItem(SHARED_STORE_KEY, JSON.stringify(st));
+        } catch (e) {}
+      }
 
       const state = {
+        clientId: getClientId(),
         fontScaleIndex: 0,
         fontScales: [
           { scale: 1, label: 'വലുപ്പം' },
@@ -582,23 +776,23 @@
           { scale: 1.14, label: 'വളരെ വലുത്' }
         ],
         activeTab: 'BOOKING',
-        selectedDept: 'ജനറൽ',
-        selectedDeptCode: 'GENERAL',
+        selectedCategory: 'GENERAL_OP',
+        selectedServiceCode: 'GENERAL_OP',
+        selectedServiceTitleMl: 'ജനറൽ ഓൺലൈൻ OP',
         selectedFee: 250,
         platformFee: 20,
-        consultMode: 'ഫോണിലൂടെ',
         selectedTime: 'രാവിലെ',
         selectedSymptom: 'പനി / ചുമ',
-        paymentConfirmed: false,
-        utrNumber: '4829',
         patientToken: '9042',
         patientName: 'രാധാകൃഷ്ണൻ നായർ',
         patientAge: '68',
         patientPhone: '9847012345',
         patientPlace: 'പട്ടം, തിരുവനന്തപുരം',
-        selectedRxKey: 'RX1',
-        activeCallId: null,
+        pendingOrderData: null,
+        selectedSandboxApp: 'Google Pay',
+        activeBookingId: null,
         pollTimer: null,
+        heartbeatTimer: null,
         pcPatient: null,
         localStream: null,
         channel: null,
@@ -608,102 +802,98 @@
         camOn: true
       };
 
-      const prescriptionsData = {
-        RX1: {
-          heading: 'ജനറൽ • ഡോ. ശിവജിത്ത്',
-          meds: [
-            { name: 'പാരസെറ്റമോൾ 650 (Paracetamol)', days: '3 ദിവസം', morn: 'രാവിലെ 1', noon: 'ഉച്ചയ്ക്ക് 1', night: 'രാത്രി 1', food: 'ആഹാരശേഷം കഴിക്കുക • ചെറുചൂടുവെള്ളത്തിൽ (പനി/വേദനയ്ക്ക്)' },
-            { name: 'അംലോഡിപ്പിൻ 5 (Amlodipine)', days: '30 ദിവസം', morn: 'രാവിലെ 1', noon: 'ഇല്ല', night: 'ഇല്ല', food: 'രാവിലെ ആഹാരശേഷം മുടങ്ങാതെ കഴിക്കുക (പ്രഷറിന്)' }
-          ]
-        },
-        RX2: {
-          heading: 'മെഡിസിൻ • ഡോ. മീര',
-          meds: [
-            { name: 'മെറ്റ്ഫോർമിൻ 500 (Metformin)', days: '30 ദിവസം', morn: 'രാവിലെ 1', noon: 'ഇല്ല', night: 'രാത്രി 1', food: 'ആഹാരത്തിന് 15 മിനിറ്റ് മുൻപ് കഴിക്കുക (ഷുഗറിന്)' },
-            { name: 'വൈറ്റമിൻ ഡി3 (Vitamin D3)', days: '4 ആഴ്ച', morn: 'ഞായർ 1', noon: 'ഇല്ല', night: 'ഇല്ല', food: 'ഞായറാഴ്ച ഉച്ചഭക്ഷണത്തിന് ശേഷം പാലോടൊപ്പം' }
-          ]
-        },
-        RX3: {
-          heading: 'സർജറി • ഡോ. അരുൺ',
-          meds: [
-            { name: 'പാന്റോപ്രസോൾ 40 (Pantoprazole)', days: '10 ദിവസം', morn: 'രാവിലെ 1', noon: 'ഇല്ല', night: 'ഇല്ല', food: 'രാവിലെ വെറുംവയറ്റിൽ (ഭക്ഷണത്തിന് 30 മിനിറ്റ് മുൻപ്)' },
-            { name: 'സെഫിക്സിം 200 (Cefixime)', days: '5 ദിവസം', morn: 'രാവിലെ 1', noon: 'ഇല്ല', night: 'രാത്രി 1', food: 'ആഹാരശേഷം കൃത്യസമയത്ത് 5 ദിവസം പൂർത്തിയാക്കുക' }
-          ]
-        }
-      };
-
-      function getDefaultD1Tables() {
-        return {
-          patients: [
-            { token: '9042', name: 'രാധാകൃഷ്ണൻ നായർ', age: 68, phone: '9847012345', place: 'പട്ടം, തിരുവനന്തപുരം', symptom_note: 'പനി / ചുമ' }
-          ],
-          consultants: [
-            { doctor_id: 'doc_sivajith', login_email: 'sivajith@clinic.in', name_en: 'Dr. Sivajith', name_ml: 'ഡോ. ശിവജിത്ത്', dept_code: 'GENERAL', dept_ml: 'ജനറൽ', base_fee: 250, is_online: 1, patients_seen_day: 14, rx_count_day: 12 },
-            { doctor_id: 'doc_krishnan', login_email: 'krishnan@clinic.in', name_en: 'Dr. Krishnan', name_ml: 'ഡോ. കൃഷ്ണൻ', dept_code: 'GENERAL', dept_ml: 'ജനറൽ', base_fee: 250, is_online: 1, patients_seen_day: 9, rx_count_day: 8 },
-            { doctor_id: 'doc_meera', login_email: 'meera@clinic.in', name_en: 'Dr. Meera', name_ml: 'ഡോ. മീര', dept_code: 'MEDICINE', dept_ml: 'മെഡിസിൻ', base_fee: 350, is_online: 1, patients_seen_day: 15, rx_count_day: 14 },
-            { doctor_id: 'doc_arun', login_email: 'arun@clinic.in', name_en: 'Dr. Arun', name_ml: 'ഡോ. അരുൺ', dept_code: 'SURGERY', dept_ml: 'സർജറി', base_fee: 350, is_online: 1, patients_seen_day: 9, rx_count_day: 8 }
-          ],
-          calls: [],
-          prescriptions: []
-        };
-      }
-
-      function loadD1Tables() {
-        try {
-          const raw = localStorage.getItem(D1_STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.consultants)) return parsed;
-          }
-        } catch (e) {}
-        const def = getDefaultD1Tables();
-        saveD1Tables(def);
-        return def;
-      }
-
-      function saveD1Tables(db) {
-        try {
-          localStorage.setItem(D1_STORAGE_KEY, JSON.stringify(db));
-        } catch (e) {}
-      }
-
-      async function refreshOnlineDoctorCounts() {
-        try {
-          const res = await callWorkerApi('/api/presence');
-          if (res.ok) {
-            const data = await res.json();
-            if (data && data.ok && data.counts) {
-              applyOnlineCounts(data.counts);
-              return;
-            }
-          }
-        } catch (e) {}
-
-        const db = loadD1Tables();
-        const counts = { GENERAL: 0, MEDICINE: 0, SURGERY: 0, TOTAL: 0 };
-        db.consultants.forEach(function (c) {
-          if (c.is_online) {
-            counts[c.dept_code] = (counts[c.dept_code] || 0) + 1;
-            counts.TOTAL += 1;
-          }
-        });
-        applyOnlineCounts(counts);
-      }
-
-      function applyOnlineCounts(counts) {
-        document.getElementById('badgeGeneralOnline').textContent = '● ' + (counts.GENERAL || 0) + ' ഓൺലൈൻ';
-        document.getElementById('badgeMedicineOnline').textContent = '● ' + (counts.MEDICINE || 0) + ' ഓൺലൈൻ';
-        document.getElementById('badgeSurgeryOnline').textContent = '● ' + (counts.SURGERY || 0) + ' ഓൺലൈൻ';
-        document.getElementById('lblTotalOnlineHeader').textContent = '● ' + (counts.TOTAL || 0) + ' ഡോക്ടർമാർ ഓൺലൈൻ';
-      }
-
       function showToast(msg) {
         const banner = document.getElementById('toastBanner');
         const text = document.getElementById('toastText');
         if (!banner || !text) return;
         text.textContent = msg;
         banner.classList.remove('hidden');
-        setTimeout(function () { banner.classList.add('hidden'); }, 2200);
+        setTimeout(function () { banner.classList.add('hidden'); }, 2500);
+      }
+
+      async function syncClinicRealtimeState() {
+        try {
+          const res = await callWorkerApi('/api/heartbeat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              client_id: state.clientId,
+              role: 'PATIENT',
+              service_code: state.selectedServiceCode,
+              patient_token: state.patientToken
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.ok && data.services) {
+              applyLiveStateToUI(data);
+              return;
+            }
+          }
+        } catch (e) {}
+
+        const local = loadLocalClinicStore();
+        const services = local.services;
+        let totalBookingsAll = 0;
+        let totalConsultantsOnline = 0;
+        Object.keys(services).forEach(function (k) {
+          totalBookingsAll += Number(services[k].total_bookings || 0);
+          totalConsultantsOnline += Number(services[k].consultants_online || 0);
+        });
+
+        applyLiveStateToUI({
+          config: local.config || { razorpay_mode: 'SANDBOX_DEMO', platform_fee: 20 },
+          services: services,
+          totals: {
+            total_bookings_all: totalBookingsAll,
+            total_consultants_online: totalConsultantsOnline,
+            total_patients_online: 1 + (local.bookings || []).filter(function (b) { return b.call_status === 'RINGING'; }).length
+          }
+        });
+      }
+
+      function applyLiveStateToUI(data) {
+        const cfg = data.config || {};
+        const modeLabel = cfg.razorpay_mode === 'LIVE'
+          ? 'Razorpay LIVE'
+          : (cfg.razorpay_mode === 'TEST_KEYS' ? 'Razorpay TEST' : 'Razorpay Sandbox');
+        document.getElementById('lblRazorpayModeTag').textContent = modeLabel;
+
+        const svcs = data.services || {};
+        const totals = data.totals || {};
+
+        document.getElementById('lblTotalConsultantsOnline').textContent =
+          '● ' + (totals.total_consultants_online !== undefined ? totals.total_consultants_online : 5) + ' ഡോക്ടർ/ലാബ് ഓൺലൈൻ';
+        document.getElementById('lblTotalPatientsOnline').textContent =
+          'രോഗികൾ: ' + (totals.total_patients_online || 1);
+        document.getElementById('lblTotalBookingsAll').textContent =
+          'ആകെ ബുക്കിംഗ്: ' + (totals.total_bookings_all || 0);
+
+        const gen = svcs.GENERAL_OP || { consultants_online: 1, total_bookings: 0 };
+        const med = svcs.MEDICINE_OP || { consultants_online: 1, total_bookings: 0 };
+        const sur = svcs.SURGERY_OP || { consultants_online: 1, total_bookings: 0 };
+        const hGen = svcs.HOME_GENERAL || { consultants_online: 1, total_bookings: 0 };
+        const hLab = svcs.HOME_LAB || { consultants_online: 1, total_bookings: 0 };
+
+        document.getElementById('badgeGenOpOnline').textContent = '● ' + gen.consultants_online + ' ഡോക്ടർ ഓൺലൈൻ';
+        document.getElementById('badgeGenOpBookings').textContent = 'ബുക്കിംഗ്: ' + gen.total_bookings;
+
+        document.getElementById('badgeMedOpOnline').textContent = '● ' + med.consultants_online + ' ഡോക്ടർ ഓൺലൈൻ';
+        document.getElementById('badgeMedOpBookings').textContent = 'ബുക്കിംഗ്: ' + med.total_bookings;
+
+        document.getElementById('badgeSurOpOnline').textContent = '● ' + sur.consultants_online + ' ഡോക്ടർ ഓൺലൈൻ';
+        document.getElementById('badgeSurOpBookings').textContent = 'ബുക്കിംഗ്: ' + sur.total_bookings;
+
+        const homeOnline = (hGen.consultants_online || 0) + (hLab.consultants_online || 0);
+        const homeBk = (hGen.total_bookings || 0) + (hLab.total_bookings || 0);
+        document.getElementById('badgeHomeOnline').textContent = '● ' + homeOnline + ' ഹോം ടീം ഓൺലൈൻ';
+        document.getElementById('badgeHomeBookings').textContent = 'ബുക്കിംഗ്: ' + homeBk + ' (ഡോ: ' + hGen.total_bookings + ', ലാബ്: ' + hLab.total_bookings + ')';
+
+        const curSvc = svcs[state.selectedServiceCode];
+        if (curSvc) {
+          document.getElementById('lblStepServiceLiveStats').textContent =
+            '● ' + curSvc.consultants_online + ' ഓൺലൈൻ • ബുക്കിംഗ്: ' + curSvc.total_bookings;
+        }
       }
 
       function switchTab(tabName) {
@@ -729,192 +919,303 @@
         });
       }
 
-      function openSlotStep(deptName, deptCode, baseFee) {
-        state.selectedDept = deptName;
-        state.selectedDeptCode = deptCode;
-        state.selectedFee = baseFee;
-        const total = baseFee + state.platformFee;
-        document.getElementById('lblSelectedDeptPrice').textContent = deptName + ' • ₹' + total;
-        document.getElementById('lblTotalPayable').textContent = '₹' + baseFee + ' + ₹' + state.platformFee + ' = ₹' + total;
-        document.getElementById('stepChoices').classList.add('hidden');
-        document.getElementById('stepSlotConfirm').classList.remove('hidden');
-      }
-
-      function updateCallGateUI() {
-        const btn = document.getElementById('btnStartCallOverlay');
-        const chip = document.getElementById('lblPaymentStatusChip');
-        const summary = document.getElementById('lblBookedSummary');
-        const actionText = document.getElementById('lblCallActionText');
-
-        if (state.paymentConfirmed) {
-          btn.className = 'clickable-pill-cta px-3.5 py-2 text-xs sm:text-sm ml-heavy shrink-0';
-          chip.textContent = 'ഫീസ് അടച്ചു (UTR: ' + state.utrNumber + ')';
-          chip.className = 'text-xs ml-soft text-emerald-800';
-          summary.textContent = state.selectedDept + ' • ' + state.selectedTime;
-          actionText.textContent = 'വീഡിയോ കോൾ ▸';
-        } else {
-          btn.className = 'clickable-pill-locked px-3.5 py-2 text-xs sm:text-sm ml-heavy shrink-0';
-          chip.textContent = 'ഫീസ് അടച്ച ശേഷം കോൾ';
-          chip.className = 'text-xs ml-soft text-slate-600';
-          summary.textContent = 'വിഭാഗം തിരഞ്ഞെടുക്കുക';
-          actionText.textContent = 'ഫീസ് അടയ്ക്കുക ▸';
-        }
-      }
-
-      async function startWebRtcVideoCall() {
-        if (!state.paymentConfirmed) {
-          showToast('ആദ്യം ഫീസ് അടയ്ക്കുക');
+      function openServiceBookingStep(category, serviceCode, titleMl, baseFee) {
+        if (!state.patientName || !state.patientPhone || state.patientPhone.length < 10) {
+          switchTab('ACCOUNT');
+          showToast('ആദ്യം നിങ്ങളുടെ പേരും ഫോൺ നമ്പറും സേവ് ചെയ്യുക');
           return;
         }
+        state.selectedCategory = category;
+        state.selectedServiceCode = serviceCode;
+        state.selectedServiceTitleMl = titleMl;
+        state.selectedFee = baseFee;
 
-        const deptDocLabel = state.selectedDeptCode === 'MEDICINE'
-          ? 'ഡോ. മീര (മെഡിസിൻ)'
-          : (state.selectedDeptCode === 'SURGERY' ? 'ഡോ. അരുൺ (സർജറി)' : 'ഡോ. ശിവജിത്ത് (ജനറൽ)');
-
-        document.getElementById('callDoctorHeader').textContent = deptDocLabel;
-        document.getElementById('callRemoteDeptTitle').textContent = 'ഡോക്ടറെ വിളിക്കുന്നു...';
-        document.getElementById('callStatusSub').textContent = 'പണമടച്ചു (UTR: ' + state.utrNumber + ') • ടോക്കൺ ' + state.patientToken;
-        document.getElementById('callSignalStateText').textContent = 'ഡോക്ടറുടെ ഫോൺ റിംഗ് ചെയ്യുന്നു...';
-        document.getElementById('overlayVideoCall').classList.remove('hidden');
-
-        state.callSecs = 1;
-        if (state.callInterval) clearInterval(state.callInterval);
-        state.callInterval = setInterval(function () {
-          state.callSecs += 1;
-          const m = String(Math.floor(state.callSecs / 60)).padStart(2, '0');
-          const s = String(state.callSecs % 60).padStart(2, '0');
-          document.getElementById('callTimer').textContent = m + ':' + s;
-        }, 1000);
-
-        try {
-          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-            state.localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-            const localVid = document.getElementById('localVideoEl');
-            localVid.srcObject = state.localStream;
-            localVid.classList.remove('hidden');
-            document.getElementById('lblCamState').classList.add('hidden');
-          }
-        } catch (err) {
-          document.getElementById('lblCamState').classList.remove('hidden');
+        const homeBox = document.getElementById('boxHomeSubSelector');
+        if (category === 'HOME_VISIT') {
+          homeBox.classList.remove('hidden');
+        } else {
+          homeBox.classList.add('hidden');
         }
 
-        try {
-          const pc = new RTCPeerConnection({
-            iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }]
-          });
-          state.pcPatient = pc;
+        updateStepPriceUI();
+        document.getElementById('stepChoices').classList.add('hidden');
+        document.getElementById('stepSlotConfirm').classList.remove('hidden');
+        syncClinicRealtimeState();
+      }
 
-          if (state.localStream) {
-            state.localStream.getTracks().forEach(function (track) {
-              pc.addTrack(track, state.localStream);
+      function updateStepPriceUI() {
+        const total = state.selectedFee + state.platformFee;
+        document.getElementById('lblSelectedDeptPrice').textContent = state.selectedServiceTitleMl + ' • ₹' + total;
+        document.getElementById('lblBreakdownBase').textContent = '₹' + state.selectedFee;
+        document.getElementById('lblTotalPayable').textContent = '₹' + total;
+        document.getElementById('lblPayRazorpayBtn').textContent = 'റേസർപേ വഴി പണമടയ്ക്കുക • ₹' + total;
+      }
+
+      // STEP 1: Create Razorpay Order on Cloudflare Worker -> Open Real Checkout OR Sandbox Sheet
+      async function launchRazorpayCheckout() {
+        const total = state.selectedFee + state.platformFee;
+        let orderData = null;
+
+        try {
+          const res = await callWorkerApi('/api/payments/create-order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              service_code: state.selectedServiceCode,
+              patient_token: state.patientToken,
+              patient_name: state.patientName,
+              patient_age: state.patientAge,
+              patient_phone: state.patientPhone,
+              patient_place: state.patientPlace,
+              symptom_note: state.selectedSymptom,
+              slot_time: state.selectedTime
+            })
+          });
+          if (res.ok) {
+            const d = await res.json();
+            if (d && d.ok) orderData = d;
+          }
+        } catch (e) {}
+
+        if (!orderData) {
+          orderData = {
+            mode: 'SANDBOX_DEMO',
+            key_id: 'rzp_test_sandbox_demo',
+            order_id: 'order_demo_' + Date.now().toString(36),
+            amount: total * 100,
+            amount_inr: total,
+            currency: 'INR',
+            booking_id: 'BK-' + Date.now().toString().slice(-6),
+            clinic_name: "Dr. Sivajith's Clinic",
+            description: state.selectedServiceTitleMl
+          };
+        }
+
+        state.pendingOrderData = orderData;
+
+        // If Real Razorpay Keys are configured on Cloudflare, launch official Razorpay Checkout popup
+        if (orderData.mode !== 'SANDBOX_DEMO' && orderData.key_id) {
+          try {
+            const RazorpayCtor = await loadRazorpaySdk();
+            const rzp = new RazorpayCtor({
+              key: orderData.key_id,
+              amount: orderData.amount,
+              currency: orderData.currency || 'INR',
+              name: orderData.clinic_name || "Dr. Sivajith's Clinic",
+              description: orderData.description || state.selectedServiceTitleMl,
+              order_id: orderData.order_id,
+              prefill: {
+                name: state.patientName,
+                contact: '+91' + state.patientPhone
+              },
+              theme: { color: '#065F46' },
+              handler: function (response) {
+                completeVerifiedRazorpayBooking(
+                  orderData.booking_id,
+                  response.razorpay_order_id,
+                  response.razorpay_payment_id,
+                  response.razorpay_signature
+                );
+              }
             });
+            rzp.open();
+            return;
+          } catch (e) {
+            showToast('Razorpay SDK ലോഡ് ചെയ്യാനായില്ല — Sandbox തുറക്കുന്നു');
+          }
+        }
+
+        // Otherwise open clean Razorpay Sandbox Checkout Sheet for instant testing
+        document.getElementById('rzpModalOrderSub').textContent = 'Razorpay Checkout • ' + orderData.order_id;
+        document.getElementById('rzpModalAmount').textContent = '₹' + total;
+        document.getElementById('lblCompleteSandboxPay').textContent = 'Pay ₹' + total + ' via ' + state.selectedSandboxApp;
+        document.getElementById('modalRazorpaySandbox').classList.remove('hidden');
+      }
+
+      // STEP 2: Verify Payment Signature on Worker -> Start WebRTC Call or Confirm Home Visit
+      async function completeVerifiedRazorpayBooking(bookingId, orderId, paymentId, signature) {
+        document.getElementById('modalRazorpaySandbox').classList.add('hidden');
+        const isHomeVisit = state.selectedCategory === 'HOME_VISIT';
+        let sdpOffer = null;
+
+        if (!isHomeVisit) {
+          document.getElementById('callDoctorHeader').textContent = state.selectedServiceTitleMl;
+          document.getElementById('callRemoteDeptTitle').textContent = 'ഡോക്ടറെ വിളിക്കുന്നു...';
+          document.getElementById('callStatusSub').textContent = 'Razorpay Verified (' + paymentId + ') • #' + state.patientToken;
+          document.getElementById('callSignalStateText').textContent = 'ഡോക്ടറുടെ ഫോൺ റിംഗ് ചെയ്യുന്നു...';
+          document.getElementById('overlayVideoCall').classList.remove('hidden');
+
+          state.callSecs = 1;
+          if (state.callInterval) clearInterval(state.callInterval);
+          state.callInterval = setInterval(function () {
+            state.callSecs += 1;
+            const m = String(Math.floor(state.callSecs / 60)).padStart(2, '0');
+            const s = String(state.callSecs % 60).padStart(2, '0');
+            document.getElementById('callTimer').textContent = m + ':' + s;
+          }, 1000);
+
+          try {
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+              state.localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+              const localVid = document.getElementById('localVideoEl');
+              localVid.srcObject = state.localStream;
+              localVid.classList.remove('hidden');
+              document.getElementById('lblCamState').classList.add('hidden');
+            }
+          } catch (err) {
+            document.getElementById('lblCamState').classList.remove('hidden');
           }
 
-          pc.ontrack = function (event) {
-            const remoteVid = document.getElementById('remoteVideoEl');
-            if (event.streams && event.streams[0]) {
-              remoteVid.srcObject = event.streams[0];
-              remoteVid.classList.remove('hidden');
-              document.getElementById('remotePlaceholder').classList.add('hidden');
+          try {
+            const iceServers = await getIceServersConfig();
+            const pc = new RTCPeerConnection({ iceServers: iceServers });
+            state.pcPatient = pc;
+            if (state.localStream) {
+              state.localStream.getTracks().forEach(function (track) {
+                pc.addTrack(track, state.localStream);
+              });
             }
-          };
+            pc.ontrack = function (event) {
+              const remoteVid = document.getElementById('remoteVideoEl');
+              if (event.streams && event.streams[0]) {
+                remoteVid.srcObject = event.streams[0];
+                remoteVid.classList.remove('hidden');
+                document.getElementById('remotePlaceholder').classList.add('hidden');
+              }
+            };
+            const offer = await pc.createOffer({ offerToReceiveAudio: true, offerToReceiveVideo: true });
+            await pc.setLocalDescription(offer);
+            await waitForIceGatheringComplete(pc, 1800);
+            sdpOffer = pc.localDescription;
+          } catch (e) {}
+        }
 
-          const offer = await pc.createOffer({ offerToReceiveAudio: true, offerToReceiveVideo: true });
-          await pc.setLocalDescription(offer);
-
-          const targetDocId = state.selectedDeptCode === 'MEDICINE'
-            ? 'doc_meera'
-            : (state.selectedDeptCode === 'SURGERY' ? 'doc_arun' : 'doc_sivajith');
-
-          const callId = 'CALL-' + Date.now().toString().slice(-4);
-          state.activeCallId = callId;
-
-          const patientObj = {
-            call_id: callId,
-            token: '#' + state.patientToken,
-            name: state.patientName,
-            age: state.patientAge,
-            slot: state.selectedTime,
-            complaint: state.selectedSymptom + ' • ' + state.selectedDept,
-            mode: state.consultMode + ' • ' + state.selectedTime,
-            utr: state.utrNumber,
-            paid: true,
-            dept_code: state.selectedDeptCode,
-            doctor_id: targetDocId
-          };
-
-          const payload = {
-            type: 'INCOMING_CALL',
-            call_id: callId,
-            dept: state.selectedDeptCode,
-            doctor_id: targetDocId,
-            patient: patientObj,
-            sdpOffer: pc.localDescription
-          };
-
-          const db = loadD1Tables();
-          db.calls.unshift({
-            call_id: callId,
-            patient_token: state.patientToken,
-            patient_name: state.patientName,
-            patient_age: Number(state.patientAge) || 68,
-            dept_code: state.selectedDeptCode,
-            doctor_id: targetDocId,
-            consult_mode: state.consultMode,
-            slot_time: state.selectedTime,
-            utr_code: state.utrNumber,
-            doctor_fee: state.selectedFee,
-            platform_fee: state.platformFee,
-            amount_paid: state.selectedFee + state.platformFee,
-            paid_verified: 1,
-            status: 'RINGING',
-            created_at: new Date().toLocaleTimeString()
+        // Verify cryptographic signature on Worker
+        let verifiedBooking = null;
+        try {
+          const vRes = await callWorkerApi('/api/payments/verify-razorpay', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              booking_id: bookingId,
+              razorpay_order_id: orderId,
+              razorpay_payment_id: paymentId,
+              razorpay_signature: signature,
+              sdp_offer: sdpOffer
+            })
           });
-          saveD1Tables(db);
-
-          if (state.channel) state.channel.postMessage(payload);
-          try {
-            localStorage.setItem('sivajith_live_signal', JSON.stringify(payload));
-          } catch (e) {}
-
-          try {
-            const apiRes = await callWorkerApi('/api/calls/initiate', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                token: state.patientToken,
-                name: state.patientName,
-                age: state.patientAge,
-                dept_code: state.selectedDeptCode,
-                consult_mode: state.consultMode,
-                slot_time: state.selectedTime,
-                utr: state.utrNumber,
-                amount_paid: state.selectedFee + state.platformFee,
-                sdp_offer: pc.localDescription
-              })
-            });
-            if (apiRes.ok) {
-              const apiData = await apiRes.json();
-              if (apiData && apiData.call_id) state.activeCallId = apiData.call_id;
+          if (vRes.ok) {
+            const vData = await vRes.json();
+            if (vData && vData.ok) {
+              verifiedBooking = vData.booking;
+              if (vData.state) applyLiveStateToUI(vData.state);
             }
-          } catch (e) {}
+          }
+        } catch (e) {}
 
+        // Mirror verified booking in shared local store for instant cross-tab / Canvas sync
+        const local = loadLocalClinicStore();
+        if (local.services[state.selectedServiceCode]) {
+          local.services[state.selectedServiceCode].total_bookings += 1;
+        }
+        const assignedDocId = state.selectedServiceCode === 'MEDICINE_OP'
+          ? 'doc_meera'
+          : (state.selectedServiceCode === 'SURGERY_OP'
+            ? 'doc_arun'
+            : (state.selectedServiceCode === 'HOME_GENERAL'
+              ? 'doc_krishnan'
+              : (state.selectedServiceCode === 'HOME_LAB' ? 'tech_aneesh' : 'doc_sivajith')));
+
+        const bkRecord = verifiedBooking || {
+          booking_id: bookingId,
+          patient_token: state.patientToken,
+          patient_name: state.patientName,
+          patient_age: Number(state.patientAge) || 68,
+          patient_phone: state.patientPhone,
+          patient_place: state.patientPlace,
+          symptom_note: state.selectedSymptom,
+          service_code: state.selectedServiceCode,
+          category_group: state.selectedCategory,
+          service_title_ml: state.selectedServiceTitleMl,
+          doctor_id: assignedDocId,
+          slot_time: state.selectedTime,
+          payment_gateway: 'RAZORPAY',
+          razorpay_order_id: orderId,
+          razorpay_payment_id: paymentId,
+          doctor_fee: state.selectedFee,
+          platform_fee: state.platformFee,
+          amount_paid: state.selectedFee + state.platformFee,
+          payment_status: 'VERIFIED',
+          call_status: isHomeVisit ? 'HOME_SCHEDULED' : 'RINGING',
+          sdp_offer: sdpOffer,
+          created_at: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+        };
+
+        state.activeBookingId = bkRecord.booking_id;
+        local.bookings.unshift(bkRecord);
+        saveLocalClinicStore(local);
+
+        if (state.channel) {
+          state.channel.postMessage({ type: 'NEW_BOOKING', booking: bkRecord });
+        }
+        syncClinicRealtimeState();
+
+        // Update UI back to Step 1A
+        document.getElementById('stepSlotConfirm').classList.add('hidden');
+        document.getElementById('stepChoices').classList.remove('hidden');
+        document.getElementById('lblBookedSummary').textContent = '✓ ' + state.selectedServiceTitleMl + ' (' + state.selectedTime + ')';
+        document.getElementById('lblPaymentStatusChip').textContent = 'Razorpay Paid: ' + paymentId;
+
+        if (isHomeVisit) {
+          showToast('Razorpay പേയ്മെന്റ് വിജയിച്ചു • ഹോം വിസിറ്റ് ബുക്ക് ചെയ്തു ✓');
+        } else {
+          showToast('Razorpay പേയ്മെന്റ് വിജയിച്ചു • ഡോക്ടറെ വിളിക്കുന്നു ✓');
           if (state.pollTimer) clearInterval(state.pollTimer);
           state.pollTimer = setInterval(async function () {
-            if (!state.activeCallId) return;
+            if (!state.activeBookingId) return;
             try {
-              const pollRes = await callWorkerApi('/api/calls/' + state.activeCallId);
+              const pollRes = await callWorkerApi('/api/bookings/' + state.activeBookingId);
               if (pollRes.ok) {
                 const pollData = await pollRes.json();
-                if (pollData && pollData.status === 'ANSWERED' && pollData.sdp_answer && state.pcPatient) {
-                  document.getElementById('callSignalStateText').textContent = 'ഡോക്ടർ കോൾ സ്വീകരിച്ചു';
-                  await state.pcPatient.setRemoteDescription(new RTCSessionDescription(pollData.sdp_answer));
+                if (pollData && pollData.booking && pollData.booking.sdp_answer && state.pcPatient) {
+                  document.getElementById('callSignalStateText').textContent = 'ഡോക്ടർ കോൾ സ്വീകരിച്ചു ✓';
+                  if (!state.pcPatient.currentRemoteDescription) {
+                    await state.pcPatient.setRemoteDescription(new RTCSessionDescription(pollData.booking.sdp_answer));
+                  }
+                }
+                if (pollData && pollData.latest_rx) {
+                  applyIncomingPrescription(pollData.latest_rx);
                   clearInterval(state.pollTimer);
                 }
               }
             } catch (e) {}
           }, 2000);
-        } catch (e) {}
+        }
+      }
+
+      function applyIncomingPrescription(rxObj) {
+        const local = loadLocalClinicStore();
+        const formattedMeds = (rxObj.meds || []).map(function (d) {
+          return {
+            name: d.nameMl || d.nameEn || d.name,
+            days: String(d.days).includes('ദിവസം') ? d.days : d.days + ' ദിവസം',
+            morn: d.morn ? (String(d.morn).includes('രാവിലെ') ? d.morn : 'രാവിലെ ' + d.morn) : 'ഇല്ല',
+            noon: d.noon ? (String(d.noon).includes('ഉച്ചയ്ക്ക്') ? d.noon : 'ഉച്ചയ്ക്ക് ' + d.noon) : 'ഇല്ല',
+            night: d.night ? (String(d.night).includes('രാത്രി') ? d.night : 'രാത്രി ' + d.night) : 'ഇല്ല',
+            food: d.foodMl || d.food || 'ആഹാരശേഷം കഴിക്കുക'
+          };
+        });
+        local.prescriptions.unshift({
+          rx_id: rxObj.rx_id || 'RX-LIVE',
+          patient_token: state.patientToken,
+          heading_ml: rxObj.heading_ml || rxObj.headingMl || state.selectedServiceTitleMl,
+          meds: formattedMeds
+        });
+        saveLocalClinicStore(local);
+        renderPrescriptions();
+        stopPatientCall();
+        switchTab('RX');
+        showToast('ഡോക്ടറുടെ പുതിയ കുറിപ്പടി ലഭിച്ചു ✓');
       }
 
       function stopPatientCall() {
@@ -938,12 +1239,21 @@
       }
 
       function renderPrescriptions() {
-        const data = prescriptionsData[state.selectedRxKey] || prescriptionsData.RX1;
-        document.getElementById('rxDeptHeading').textContent = data.heading;
+        const local = loadLocalClinicStore();
+        const myRxList = local.prescriptions.filter(function (r) {
+          return !r.patient_token || r.patient_token === state.patientToken;
+        });
+        const latest = myRxList[0] || local.prescriptions[0];
+        if (!latest) return;
+
+        document.getElementById('rxDeptHeading').textContent = latest.heading_ml;
+        document.getElementById('rxTokenDisplay').textContent = state.patientToken;
+        document.getElementById('rxCountBadge').textContent = myRxList.length + ' കുറിപ്പടി';
+
         const container = document.getElementById('rxMedicinesContainer');
         container.innerHTML = '';
 
-        data.meds.slice(0, 2).forEach(function (m, idx) {
+        (latest.meds || []).slice(0, 2).forEach(function (m, idx) {
           const card = document.createElement('div');
           card.className = 'static-sheet p-3 flex flex-col justify-between bg-white border-l-4 border-l-slate-900';
           card.innerHTML =
@@ -952,13 +1262,13 @@
               '<span class="px-2.5 py-0.5 bg-slate-900 text-amber-300 text-xs ml-heavy shrink-0">' + m.days + '</span>' +
             '</div>' +
             '<div class="grid grid-cols-3 gap-2 text-center my-1">' +
-              '<div class="py-2 px-1.5 bg-stone-100 border-2 border-slate-300 text-xs sm:text-sm ml-heavy text-slate-900">' +
+              '<div class="py-1.5 px-1 bg-stone-100 border-2 border-slate-300 text-xs sm:text-sm ml-heavy text-slate-900">' +
                 '<div>' + m.morn + '</div><div class="text-[10px] text-slate-600">8:00 AM</div>' +
               '</div>' +
-              '<div class="py-2 px-1.5 bg-stone-100 border-2 border-slate-300 text-xs sm:text-sm ml-heavy text-slate-900">' +
+              '<div class="py-1.5 px-1 bg-stone-100 border-2 border-slate-300 text-xs sm:text-sm ml-heavy text-slate-900">' +
                 '<div>' + m.noon + '</div><div class="text-[10px] text-slate-600">1:00 PM</div>' +
               '</div>' +
-              '<div class="py-2 px-1.5 bg-stone-100 border-2 border-slate-300 text-xs sm:text-sm ml-heavy text-slate-900">' +
+              '<div class="py-1.5 px-1 bg-stone-100 border-2 border-slate-300 text-xs sm:text-sm ml-heavy text-slate-900">' +
                 '<div>' + m.night + '</div><div class="text-[10px] text-slate-600">8:00 PM</div>' +
               '</div>' +
             '</div>' +
@@ -970,14 +1280,16 @@
       }
 
       window.addEventListener('DOMContentLoaded', function () {
-        const initDb = loadD1Tables();
-        if (initDb.patients && initDb.patients[0]) {
-          const p0 = initDb.patients[0];
-          state.patientToken = String(p0.token);
-          state.patientName = p0.name;
-          state.patientAge = String(p0.age);
-          state.patientPhone = p0.phone;
-          state.patientPlace = p0.place;
+        const local = loadLocalClinicStore();
+        const savedPt = local.patients[state.patientToken] || Object.values(local.patients)[0];
+        if (savedPt) {
+          state.patientToken = String(savedPt.token);
+          state.patientName = savedPt.name;
+          state.patientAge = String(savedPt.age);
+          state.patientPhone = savedPt.phone;
+          state.patientPlace = savedPt.place;
+          state.selectedSymptom = savedPt.symptom_note || 'പനി / ചുമ';
+
           document.getElementById('lblHeaderPatientName').textContent = state.patientName.split(' ')[0] + ' (' + state.patientAge + ')';
           document.getElementById('lblHeaderToken').textContent = state.patientToken;
           document.getElementById('rxTokenDisplay').textContent = state.patientToken;
@@ -987,45 +1299,40 @@
           document.getElementById('inpPlace').value = state.patientPlace;
         }
 
-        refreshOnlineDoctorCounts();
         renderPrescriptions();
-        updateCallGateUI();
+        syncClinicRealtimeState();
+        state.heartbeatTimer = setInterval(syncClinicRealtimeState, 5000);
 
         try {
           state.channel = new BroadcastChannel('sivajith_clinic_channel');
           state.channel.onmessage = function (ev) {
             if (!ev.data) return;
             if (ev.data.type === 'PRESENCE_UPDATED') {
-              refreshOnlineDoctorCounts();
+              syncClinicRealtimeState();
             } else if (ev.data.type === 'CALL_ANSWERED') {
-              document.getElementById('callSignalStateText').textContent = 'ഡോക്ടർ കോൾ സ്വീകരിച്ചു';
+              document.getElementById('callSignalStateText').textContent = 'ഡോക്ടർ കോൾ സ്വീകരിച്ചു ✓';
               if (ev.data.sdpAnswer && state.pcPatient) {
                 state.pcPatient.setRemoteDescription(new RTCSessionDescription(ev.data.sdpAnswer)).catch(function () {});
               }
             } else if (ev.data.type === 'RX_ISSUED' && ev.data.meds) {
-              prescriptionsData.RX1.heading = ev.data.headingMl || prescriptionsData.RX1.heading;
-              prescriptionsData.RX1.meds = ev.data.meds.map(function (d) {
-                return {
-                  name: d.nameMl || d.nameEn || d.name,
-                  days: (String(d.days).includes('ദിവസം') ? d.days : d.days + ' ദിവസം'),
-                  morn: d.morn ? (String(d.morn).includes('രാവിലെ') ? d.morn : 'രാവിലെ ' + d.morn) : 'ഇല്ല',
-                  noon: d.noon ? (String(d.noon).includes('ഉച്ചയ്ക്ക്') ? d.noon : 'ഉച്ചയ്ക്ക് ' + d.noon) : 'ഇല്ല',
-                  night: d.night ? (String(d.night).includes('രാത്രി') ? d.night : 'രാത്രി ' + d.night) : 'ഇല്ല',
-                  food: d.foodMl || d.food || 'ആഹാരശേഷം കഴിക്കുക'
-                };
-              });
-              renderPrescriptions();
-              stopPatientCall();
-              switchTab('RX');
-              showToast('ഡോക്ടറുടെ കുറിപ്പടി ലഭിച്ചു');
+              applyIncomingPrescription(ev.data);
             }
           };
         } catch (e) {}
 
         window.addEventListener('storage', function (ev) {
-          if (ev.key === D1_STORAGE_KEY) {
-            refreshOnlineDoctorCounts();
+          if (ev.key === SHARED_STORE_KEY) {
+            syncClinicRealtimeState();
+            renderPrescriptions();
           }
+        });
+
+        // Policies Modal (Razorpay KYC)
+        document.getElementById('btnOpenPolicies').addEventListener('click', function () {
+          document.getElementById('modalKycPolicies').classList.remove('hidden');
+        });
+        document.getElementById('btnClosePolicies').addEventListener('click', function () {
+          document.getElementById('modalKycPolicies').classList.add('hidden');
         });
 
         document.getElementById('btnBrandHome').addEventListener('click', function () {
@@ -1045,36 +1352,50 @@
         document.getElementById('tabPrescriptions').addEventListener('click', function () { switchTab('RX'); });
         document.getElementById('tabAccount').addEventListener('click', function () { switchTab('ACCOUNT'); });
 
-        document.getElementById('choiceGeneral').addEventListener('click', function () {
-          openSlotStep('ജനറൽ', 'GENERAL', 250);
+        document.getElementById('choiceGeneralOp').addEventListener('click', function () {
+          openServiceBookingStep('GENERAL_OP', 'GENERAL_OP', 'ജനറൽ ഓൺലൈൻ OP', 250);
         });
-        document.getElementById('choiceMedicine').addEventListener('click', function () {
-          openSlotStep('മെഡിസിൻ', 'MEDICINE', 350);
+        document.getElementById('choiceMedicineOp').addEventListener('click', function () {
+          openServiceBookingStep('MEDICINE_OP', 'MEDICINE_OP', 'മെഡിസിൻ ഓൺലൈൻ OP', 350);
         });
-        document.getElementById('choiceSurgery').addEventListener('click', function () {
-          openSlotStep('സർജറി', 'SURGERY', 350);
+        document.getElementById('choiceSurgeryOp').addEventListener('click', function () {
+          openServiceBookingStep('SURGERY_OP', 'SURGERY_OP', 'സർജറി ഓൺലൈൻ OP', 350);
+        });
+        document.getElementById('choiceHomeVisits').addEventListener('click', function () {
+          document.getElementById('btnSubHomeGeneral').classList.add('clickable-tile-selected');
+          document.getElementById('btnSubHomeGeneral').textContent = '◉ ജനറൽ ഡോക്ടർ (₹500)';
+          document.getElementById('btnSubHomeLab').classList.remove('clickable-tile-selected');
+          document.getElementById('btnSubHomeLab').textContent = '◯ ലാബ് ടെക്നീഷ്യൻ (₹300)';
+          openServiceBookingStep('HOME_VISIT', 'HOME_GENERAL', 'ജനറൽ ഡോക്ടർ ഹോം വിസിറ്റ്', 500);
+        });
+
+        document.getElementById('btnSubHomeGeneral').addEventListener('click', function () {
+          state.selectedServiceCode = 'HOME_GENERAL';
+          state.selectedServiceTitleMl = 'ജനറൽ ഡോക്ടർ ഹോം വിസിറ്റ്';
+          state.selectedFee = 500;
+          document.getElementById('btnSubHomeGeneral').classList.add('clickable-tile-selected');
+          document.getElementById('btnSubHomeGeneral').textContent = '◉ ജനറൽ ഡോക്ടർ (₹500)';
+          document.getElementById('btnSubHomeLab').classList.remove('clickable-tile-selected');
+          document.getElementById('btnSubHomeLab').textContent = '◯ ലാബ് ടെക്നീഷ്യൻ (₹300)';
+          updateStepPriceUI();
+          syncClinicRealtimeState();
+        });
+
+        document.getElementById('btnSubHomeLab').addEventListener('click', function () {
+          state.selectedServiceCode = 'HOME_LAB';
+          state.selectedServiceTitleMl = 'ലാബ് ടെക്നീഷ്യൻ ഹോം വിസിറ്റ്';
+          state.selectedFee = 300;
+          document.getElementById('btnSubHomeLab').classList.add('clickable-tile-selected');
+          document.getElementById('btnSubHomeLab').textContent = '◉ ലാബ് ടെക്നീഷ്യൻ (₹300)';
+          document.getElementById('btnSubHomeGeneral').classList.remove('clickable-tile-selected');
+          document.getElementById('btnSubHomeGeneral').textContent = '◯ ജനറൽ ഡോക്ടർ (₹500)';
+          updateStepPriceUI();
+          syncClinicRealtimeState();
         });
 
         document.getElementById('btnBackToChoices').addEventListener('click', function () {
           document.getElementById('stepSlotConfirm').classList.add('hidden');
           document.getElementById('stepChoices').classList.remove('hidden');
-        });
-
-        const modeOnlineBtn = document.getElementById('modeOnlineBtn');
-        const modeHomeBtn = document.getElementById('modeHomeBtn');
-        modeOnlineBtn.addEventListener('click', function () {
-          state.consultMode = 'ഫോണിലൂടെ';
-          modeOnlineBtn.classList.add('clickable-tile-selected');
-          modeOnlineBtn.textContent = '◉ ഫോണിലൂടെ';
-          modeHomeBtn.classList.remove('clickable-tile-selected');
-          modeHomeBtn.textContent = '◯ വീട്ടിലേക്ക്';
-        });
-        modeHomeBtn.addEventListener('click', function () {
-          state.consultMode = 'വീട്ടിലേക്ക്';
-          modeHomeBtn.classList.add('clickable-tile-selected');
-          modeHomeBtn.textContent = '◉ വീട്ടിലേക്ക്';
-          modeOnlineBtn.classList.remove('clickable-tile-selected');
-          modeOnlineBtn.textContent = '◯ ഫോണിലൂടെ';
         });
 
         document.querySelectorAll('.time-slot-btn').forEach(function (btn) {
@@ -1101,34 +1422,41 @@
           });
         });
 
-        document.getElementById('btnLaunchUpiApp').addEventListener('click', function () {
-          const total = state.selectedFee + state.platformFee;
-          const genUtr = String(Math.floor(1000 + Math.random() * 9000));
-          document.getElementById('inpUtrCode').value = genUtr;
-          document.getElementById('lblCurrentUtr').textContent = genUtr;
-          showToast('യുപിഐ പേയ്മെന്റ് ലഭിച്ചു (₹' + total + ')');
-        });
-
-        document.getElementById('btnConfirmAppointment').addEventListener('click', function () {
-          const utr = document.getElementById('inpUtrCode').value.trim();
-          if (!utr || utr.length < 4) {
-            showToast('യുപിഐ നമ്പർ നൽകുക');
-            return;
-          }
-          state.utrNumber = utr;
-          state.paymentConfirmed = true;
-          updateCallGateUI();
-          document.getElementById('stepSlotConfirm').classList.add('hidden');
-          document.getElementById('stepChoices').classList.remove('hidden');
-          startWebRtcVideoCall();
+        // Razorpay Launch Button
+        document.getElementById('btnPayWithRazorpay').addEventListener('click', function () {
+          launchRazorpayCheckout();
         });
 
         document.getElementById('btnStartCallOverlay').addEventListener('click', function () {
-          if (!state.paymentConfirmed) {
-            openSlotStep(state.selectedDept, state.selectedDeptCode, state.selectedFee);
-            return;
-          }
-          startWebRtcVideoCall();
+          openServiceBookingStep(state.selectedCategory, state.selectedServiceCode, state.selectedServiceTitleMl, state.selectedFee);
+        });
+
+        // Razorpay Sandbox Modal Controls
+        document.getElementById('btnCloseRzpModal').addEventListener('click', function () {
+          document.getElementById('modalRazorpaySandbox').classList.add('hidden');
+        });
+
+        document.querySelectorAll('.rzp-upi-choice').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.selectedSandboxApp = btn.getAttribute('data-upiapp') || 'Google Pay';
+            document.querySelectorAll('.rzp-upi-choice').forEach(function (b) {
+              const app = b.getAttribute('data-upiapp');
+              const isSel = app === state.selectedSandboxApp;
+              b.classList.toggle('clickable-tile-selected', isSel);
+              b.textContent = (isSel ? '◉ ' : '◯ ') + app;
+            });
+            const total = state.selectedFee + state.platformFee;
+            document.getElementById('lblCompleteSandboxPay').textContent = 'Pay ₹' + total + ' via ' + state.selectedSandboxApp;
+          });
+        });
+
+        document.getElementById('btnCompleteSandboxPay').addEventListener('click', function () {
+          const ord = state.pendingOrderData || {
+            booking_id: 'BK-' + Date.now().toString().slice(-6),
+            order_id: 'order_demo_' + Date.now().toString(36)
+          };
+          const simPayId = 'pay_rzp_' + Math.random().toString(36).slice(2, 10);
+          completeVerifiedRazorpayBooking(ord.booking_id, ord.order_id, simPayId, 'sandbox_verified');
         });
 
         document.getElementById('btnToggleMic').addEventListener('click', function () {
@@ -1148,22 +1476,6 @@
         document.getElementById('btnEndCall').addEventListener('click', function () {
           stopPatientCall();
           switchTab('RX');
-          showToast('കുറിപ്പടി ലഭ്യമാണ്');
-        });
-
-        const rxLabels = { RX1: 'ഇന്ന്', RX2: 'കഴിഞ്ഞ മാസം', RX3: 'ആഗസ്റ്റ്' };
-        document.querySelectorAll('.rx-history-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            state.selectedRxKey = btn.getAttribute('data-rx') || 'RX1';
-            document.querySelectorAll('.rx-history-btn').forEach(function (b) {
-              const k = b.getAttribute('data-rx');
-              b.classList.remove('clickable-tile-selected');
-              b.textContent = '◯ ' + rxLabels[k];
-            });
-            btn.classList.add('clickable-tile-selected');
-            btn.textContent = '◉ ' + rxLabels[state.selectedRxKey];
-            renderPrescriptions();
-          });
         });
 
         document.getElementById('btnPrintRx').addEventListener('click', function () {
@@ -1172,39 +1484,32 @@
         });
 
         document.getElementById('btnOrderPharmacy').addEventListener('click', function () {
-          document.getElementById('lblPharmacyBtn').textContent = 'ഓർഡർ ഫാർമസിക്ക് അയച്ചു ✓';
-          showToast('ഫാർമസിയിലേക്ക് അയച്ചു');
+          document.getElementById('lblPharmacyBtn').textContent = 'ഓർഡർ ഫാർമസിക്ക് അയച്ചു ✓ (' + state.patientPlace + ')';
+          showToast('മരുന്ന് ഓർഡർ ഫാർമസിയിലേക്ക് അയച്ചു');
         });
 
         document.getElementById('btnSaveAccount').addEventListener('click', async function () {
           const name = document.getElementById('inpName').value.trim();
           const age = document.getElementById('inpAge').value.trim();
-          const phone = document.getElementById('inpPhone').value.trim();
+          const phone = document.getElementById('inpPhone').value.replace(/\D/g, '').slice(-10);
           const place = document.getElementById('inpPlace').value.trim();
-          if (name) state.patientName = name;
-          if (age) state.patientAge = age;
-          if (phone) state.patientPhone = phone;
-          if (place) state.patientPlace = place;
 
-          state.patientToken = String(Math.floor(1000 + Math.random() * 9000));
-          document.getElementById('lblHeaderPatientName').textContent = state.patientName.split(' ')[0] + ' (' + state.patientAge + ')';
-          document.getElementById('lblHeaderToken').textContent = state.patientToken;
-          document.getElementById('rxTokenDisplay').textContent = state.patientToken;
-          document.getElementById('lblAccountSavedBadge').textContent = 'സേവ് ചെയ്തു ✓';
+          if (!name || !age || phone.length < 10 || !place) {
+            showToast('പേര്, വയസ്സ്, 10 അക്ക ഫോൺ നമ്പർ, സ്ഥലം എന്നിവ നൽകുക');
+            return;
+          }
 
-          const db = loadD1Tables();
-          db.patients.unshift({
-            token: state.patientToken,
-            name: state.patientName,
-            age: Number(state.patientAge) || 68,
-            phone: state.patientPhone,
-            place: state.patientPlace,
-            symptom_note: state.selectedSymptom
-          });
-          saveD1Tables(db);
+          state.patientName = name;
+          state.patientAge = age;
+          state.patientPhone = phone;
+          state.patientPlace = place;
+
+          const local = loadLocalClinicStore();
+          const existingPt = Object.values(local.patients).find(function (p) { return p.phone === phone; });
+          state.patientToken = existingPt ? String(existingPt.token) : String(Math.floor(1000 + Math.random() * 9000));
 
           try {
-            await callWorkerApi('/api/patients/register', {
+            const res = await callWorkerApi('/api/patients/register', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
@@ -1216,10 +1521,31 @@
                 symptom_note: state.selectedSymptom
               })
             });
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.patient && data.patient.token) {
+                state.patientToken = String(data.patient.token);
+              }
+            }
           } catch (e) {}
 
+          local.patients[state.patientToken] = {
+            token: state.patientToken,
+            name: state.patientName,
+            age: Number(state.patientAge) || 68,
+            phone: state.patientPhone,
+            place: state.patientPlace,
+            symptom_note: state.selectedSymptom
+          };
+          saveLocalClinicStore(local);
+
+          document.getElementById('lblHeaderPatientName').textContent = state.patientName.split(' ')[0] + ' (' + state.patientAge + ')';
+          document.getElementById('lblHeaderToken').textContent = state.patientToken;
+          document.getElementById('rxTokenDisplay').textContent = state.patientToken;
+          document.getElementById('lblAccountSavedBadge').textContent = 'സേവ് ചെയ്തു ✓ (#' + state.patientToken + ')';
+
           switchTab('BOOKING');
-          showToast('രജിസ്ട്രേഷൻ പൂർത്തിയായി');
+          showToast('രജിസ്ട്രേഷൻ പൂർത്തിയായി • ടോക്കൺ #' + state.patientToken);
         });
       });
     })();

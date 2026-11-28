@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#0F172A">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>Financial Audit Console | Dr. Sivajith's Clinic</title>
+  <title>Financial &amp; Service Audit Console | Dr. Sivajith's Clinic</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -168,7 +168,7 @@
 <body>
 
   <!-- =================================================================== -->
-  <!-- SCREEN 1: HARDENED ADMIN AUDITOR MFA AUTHENTICATION                 -->
+  <!-- SCREEN 1: CLEAN ADMIN AUDITOR MFA SIGN-IN                           -->
   <!-- =================================================================== -->
   <section id="screenAdminLock" class="app-shell max-w-md mx-auto w-full bg-[#EAE4D7] text-slate-900">
 
@@ -180,7 +180,7 @@
             <span>Dr. Sivajith's Clinic</span>
           </div>
           <div class="text-[11px] font-semibold text-slate-300">
-            Financial Audit Console • Admin MFA
+            Financial &amp; Service Audit Console • Admin MFA
           </div>
         </div>
         <span id="lblAdminAttemptsBadge" class="px-2.5 py-1 bg-slate-900 border border-emerald-400 text-emerald-300 text-[10px] font-black shrink-0">
@@ -195,7 +195,7 @@
         <div class="border-b border-slate-200 pb-2 flex items-center justify-between">
           <div>
             <h1 class="text-sm font-black uppercase text-slate-900">Auditor Sign In</h1>
-            <p class="text-[11px] font-semibold text-slate-600">Inspect clinic revenue &amp; individual doctor payouts</p>
+            <p class="text-[11px] font-semibold text-slate-600">Audit all 4 services, live online counts, UPI ID &amp; payouts</p>
           </div>
           <button id="btnFillAdminDemoMfa" type="button" class="clickable-pill-amber px-2.5 py-1 text-[10px] font-black uppercase shrink-0">
             Auto-Fill ▸
@@ -240,45 +240,36 @@
   </section>
 
   <!-- =================================================================== -->
-  <!-- SCREEN 2: CLINIC FINANCIAL & EARNINGS AUDIT WORKSPACE               -->
+  <!-- SCREEN 2: REAL-TIME CLINIC AUDIT & UPI CONFIGURATION WORKSPACE      -->
   <!-- =================================================================== -->
   <div id="screenAdminWorkspace" class="hidden app-shell max-w-md mx-auto w-full">
 
-    <header class="bg-[#1E293B] text-white shrink-0 px-2.5 pt-1.5 pb-0 border-b-2 border-[#0F172A]">
-      <div class="flex items-center justify-between gap-1.5 pb-1 pl-14 sm:pl-0">
-        <div class="min-w-0 flex items-center gap-1.5">
-          <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-          <span class="text-xs sm:text-sm font-black tracking-tight text-white">Clinic Earnings Audit</span>
-          <span class="text-[9px] text-amber-300 font-black px-1.5 py-0.5 bg-slate-900 border border-slate-600 uppercase">ADMIN ONLY</span>
+    <header class="bg-[#1E293B] text-white shrink-0 px-2.5 pt-2 pb-0 border-b-2 border-[#0F172A]">
+      <div class="flex items-center justify-between gap-1.5 pb-1.5 pl-14 sm:pl-0">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+            <span class="text-xs sm:text-sm font-black tracking-tight text-white">Clinic Audit &amp; Live State</span>
+          </div>
+          <div class="text-[10px] text-slate-300 font-bold mt-0.5">
+            Consultants Online: <span id="lblAdmConsOnline" class="text-emerald-300">5</span> • Patients Online: <span id="lblAdmPtsOnline" class="text-amber-300">1</span>
+          </div>
         </div>
 
-        <button id="btnLockAdmin" type="button" class="clickable-pill-amber px-2.5 py-0.5 text-[10px] font-black uppercase shrink-0">
-          Lock Audit
-        </button>
-      </div>
-
-      <!-- Period Selector in Header Sub-bar -->
-      <div class="grid grid-cols-3 gap-1.5 pb-1.5 pt-0.5">
-        <button type="button" data-period="DAY" class="audit-period-btn clickable-tile clickable-tile-selected py-1 text-center text-[10px] font-black uppercase">
-          ◉ Today (Day)
-        </button>
-        <button type="button" data-period="WEEK" class="audit-period-btn clickable-tile py-1 text-center text-[10px] font-black uppercase">
-          ◯ This Week
-        </button>
-        <button type="button" data-period="MONTH" class="audit-period-btn clickable-tile py-1 text-center text-[10px] font-black uppercase">
-          ◯ This Month
+        <button id="btnLockAdmin" type="button" class="clickable-pill-amber px-2.5 py-1 text-[10px] font-black uppercase shrink-0">
+          Lock
         </button>
       </div>
 
       <nav aria-label="Audit Tabs" class="grid grid-cols-3 gap-1.5 text-center pt-0.5 border-t border-slate-700">
         <button id="tabAuditSummary" type="button" class="clickable-arch-tab clickable-arch-tab-active py-1.5 text-xs uppercase tracking-tight">
-          Overview
+          Services &amp; RZP
         </button>
         <button id="tabAuditDoctors" type="button" class="clickable-arch-tab py-1.5 text-xs uppercase tracking-tight">
-          4 Doctors
+          Staff Payouts
         </button>
         <button id="tabAuditUtr" type="button" class="clickable-arch-tab py-1.5 text-xs uppercase tracking-tight">
-          UTR Ledger
+          Razorpay Ledger
         </button>
       </nav>
     </header>
@@ -292,71 +283,73 @@
       </div>
 
       <!-- =============================================================== -->
-      <!-- TAB 1: CLINIC-WIDE FINANCIAL OVERVIEW & DEPT BREAKDOWN          -->
+      <!-- TAB 1: LIVE SERVICE BOOKINGS, ONLINE COUNTS & UPI ID CONFIG     -->
       <!-- =============================================================== -->
       <section id="viewAuditSummary" class="h-full flex flex-col justify-between gap-1.5 overflow-hidden">
 
-        <div class="static-sheet px-2.5 py-1 flex items-center justify-between shrink-0 bg-slate-900 text-white border-l-amber-400">
-          <h1 id="lblOverviewHeading" class="text-xs font-black uppercase tracking-wide text-white">Clinic Gross &amp; Payout Split (Day)</h1>
-          <span class="text-[10px] font-bold text-emerald-300">4 Consultants Active</span>
-        </div>
-
-        <!-- 2x2 High-Contrast Financial KPI Grid -->
+        <!-- 4 KPI Cards: Total Bookings, Gross Revenue, Staff Share, Clinic Fee -->
         <div class="grid grid-cols-2 grid-rows-2 gap-1.5 shrink-0">
-          <div class="static-sheet bg-white p-2.5 flex flex-col justify-between">
-            <span class="text-[10px] font-black text-slate-500 uppercase">Gross Collected</span>
-            <div id="kpiGrossTotal" class="text-2xl font-black text-slate-900">₹15,090</div>
-            <span class="text-[10px] font-bold text-slate-600">Doc Share + ₹20 Fee</span>
+          <div class="static-sheet bg-white p-2 flex flex-col justify-between">
+            <span class="text-[9px] font-black text-slate-500 uppercase">Total Bookings (All 4)</span>
+            <div id="kpiTotalBookings" class="text-xl font-black text-slate-900">0</div>
+            <span id="kpiOnlineNowSub" class="text-[10px] font-bold text-emerald-800">5 Staff • 1 Pt Online</span>
           </div>
 
-          <div class="static-sheet bg-white p-2.5 flex flex-col justify-between">
-            <span class="text-[10px] font-black text-slate-500 uppercase">Doctors Payout</span>
-            <div id="kpiDoctorsShare" class="text-2xl font-black text-emerald-900">₹14,150</div>
-            <span class="text-[10px] font-bold text-emerald-800">100% Consult Fee</span>
+          <div class="static-sheet bg-white p-2 flex flex-col justify-between">
+            <span class="text-[9px] font-black text-slate-500 uppercase">Gross Collected</span>
+            <div id="kpiGrossTotal" class="text-xl font-black text-slate-900">₹0</div>
+            <span class="text-[10px] font-bold text-slate-600">Razorpay Verified</span>
           </div>
 
-          <div class="static-sheet bg-white p-2.5 flex flex-col justify-between">
-            <span class="text-[10px] font-black text-slate-500 uppercase">Clinic Platform Fee</span>
-            <div id="kpiPlatformFee" class="text-2xl font-black text-amber-800">₹940</div>
-            <span id="kpiPlatformSub" class="text-[10px] font-bold text-slate-600">₹20 × 47 Consults</span>
+          <div class="static-sheet bg-white p-2 flex flex-col justify-between">
+            <span class="text-[9px] font-black text-slate-500 uppercase">Staff Share (Dr + Lab)</span>
+            <div id="kpiDoctorsShare" class="text-xl font-black text-emerald-900">₹0</div>
+            <span class="text-[10px] font-bold text-emerald-800">100% Base Fee</span>
           </div>
 
-          <div class="static-sheet bg-white p-2.5 flex flex-col justify-between">
-            <span class="text-[10px] font-black text-slate-500 uppercase">Total Consults &amp; Rx</span>
-            <div id="kpiTotalConsults" class="text-2xl font-black text-slate-900">47 / 42</div>
-            <span id="kpiModeSplitSub" class="text-[10px] font-bold text-slate-600">37 Online • 10 Home</span>
+          <div class="static-sheet bg-white p-2 flex flex-col justify-between">
+            <span class="text-[9px] font-black text-slate-500 uppercase">Clinic Platform Fee</span>
+            <div id="kpiPlatformFee" class="text-xl font-black text-amber-800">₹0</div>
+            <span id="kpiPlatformSub" class="text-[10px] font-bold text-slate-600">₹20 × 0 Bookings</span>
           </div>
         </div>
 
-        <!-- Department-wise Audit Breakdown -->
-        <div id="deptBreakdownList" class="flex-1 flex flex-col justify-between gap-1.5 my-auto min-h-0">
-          <!-- Rendered by JS -->
+        <!-- Per-Service Live Bookings & Online Breakdown (All 4 Booking Categories) -->
+        <div id="serviceBreakdownList" class="flex-1 flex flex-col justify-between gap-1 my-auto min-h-0">
+          <!-- Populated by JS -->
         </div>
 
-        <div class="static-sheet bg-slate-900 text-white px-2.5 py-1.5 shrink-0 flex items-center justify-between text-[11px] border-l-amber-400">
-          <span class="font-bold text-slate-300">Reconciliation Status:</span>
-          <span class="font-black text-emerald-300">100% UPI UTR Matched ✓</span>
+        <!-- Razorpay Payment Gateway & Webhook Status Box -->
+        <div class="static-sheet bg-white p-2 shrink-0 space-y-1">
+          <div class="flex items-center justify-between text-[10px] font-black uppercase text-slate-800">
+            <span>Razorpay Gateway &amp; Webhook</span>
+            <span id="lblAdminRzpMode" class="px-1.5 py-0.2 bg-blue-100 border border-blue-700 text-blue-950 font-black">SANDBOX DEMO</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 text-[10px] font-mono text-slate-700 bg-slate-100 px-2 py-1 border border-slate-300">
+            <span class="truncate">Webhook: /api/payments/webhook</span>
+            <button id="btnCopyWebhookPath" type="button" class="clickable-pill-outline px-2 py-0.2 text-[9px] font-sans font-black shrink-0">Copy URL</button>
+          </div>
         </div>
 
       </section>
 
       <!-- =============================================================== -->
-      <!-- TAB 2: INDIVIDUAL CONSULTANT EARNINGS & PAYOUT AUDIT            -->
+      <!-- TAB 2: INDIVIDUAL STAFF EARNINGS (4 DOCTORS + 1 LAB TECH)       -->
       <!-- =============================================================== -->
       <section id="viewAuditDoctors" class="hidden h-full flex flex-col justify-between gap-1.5 overflow-hidden">
 
         <div class="static-sheet px-2.5 py-1 flex items-center justify-between shrink-0 bg-slate-900 text-white border-l-amber-400">
-          <h2 class="text-xs font-black uppercase tracking-wide text-white">Per-Consultant Earnings Breakdown</h2>
-          <span id="lblDocAuditPeriod" class="text-[10px] font-bold text-amber-300">DAY AUDIT</span>
+          <h2 class="text-xs font-black uppercase tracking-wide text-white">Staff Earnings &amp; Online Status</h2>
+          <span class="text-[10px] font-bold text-amber-300">5 Staff Accounts</span>
         </div>
 
-        <div id="doctorAuditListContainer" class="flex-1 grid grid-rows-4 gap-1.5 my-auto min-h-0">
-          <!-- Populated by JS with all 4 doctors -->
+        <div id="doctorAuditListContainer" class="flex-1 grid grid-rows-5 gap-1 my-auto min-h-0">
+          <!-- Populated by JS with all 5 staff accounts -->
         </div>
 
         <div class="shrink-0">
           <button id="btnExportDoctorCsv" type="button" class="clickable-pill-cta w-full py-2.5 px-4 text-xs font-black uppercase flex items-center justify-between">
-            <span>Export Consultant Payout CSV</span>
+            <span>Export Staff Payout Audit CSV</span>
             <span class="px-2 py-0.5 rounded-full bg-white text-emerald-950 text-[10px]">▸</span>
           </button>
         </div>
@@ -368,11 +361,9 @@
       <!-- =============================================================== -->
       <section id="viewAuditUtr" class="hidden h-full flex flex-col justify-between gap-1.5 overflow-hidden">
 
-        <div class="grid grid-cols-4 gap-1 shrink-0">
-          <button type="button" data-dept="ALL" class="utr-filter-btn clickable-tile clickable-tile-selected py-1 text-[10px] font-black uppercase text-center">◉ All</button>
-          <button type="button" data-dept="GENERAL" class="utr-filter-btn clickable-tile py-1 text-[10px] font-black uppercase text-center">General</button>
-          <button type="button" data-dept="MEDICINE" class="utr-filter-btn clickable-tile py-1 text-[10px] font-black uppercase text-center">Medicine</button>
-          <button type="button" data-dept="SURGERY" class="utr-filter-btn clickable-tile py-1 text-[10px] font-black uppercase text-center">Surgery</button>
+        <div class="static-sheet px-2.5 py-1 flex items-center justify-between shrink-0 bg-slate-900 text-white border-l-amber-400">
+          <h2 class="text-xs font-black uppercase tracking-wide text-white">Verified Razorpay Payments Ledger</h2>
+          <span id="lblUtrCountHeader" class="text-[10px] font-bold text-emerald-300">0 Verified Payments</span>
         </div>
 
         <div id="utrLedgerListContainer" class="flex-1 grid grid-rows-4 gap-1.5 my-auto min-h-0">
@@ -381,7 +372,7 @@
 
         <div class="shrink-0">
           <button id="btnExportUtrCsv" type="button" class="clickable-pill-cta w-full py-2.5 px-4 text-xs font-black uppercase flex items-center justify-between">
-            <span>Download Full UTR Audit CSV</span>
+            <span>Download Razorpay Audit CSV</span>
             <span class="px-2 py-0.5 rounded-full bg-white text-emerald-950 text-[10px]">▸</span>
           </button>
         </div>
@@ -399,7 +390,7 @@
         return await fetch(base + endpoint, options || {});
       }
 
-      const D1_STORAGE_KEY = 'sivajith_d1_sqlite_tables_v1';
+      const SHARED_STORE_KEY = 'sivajith_realtime_clinic_store_v2';
       const ADMIN_LOCK_KEY = 'sivajith_admin_lockout_v1';
       const MAX_ATTEMPTS = 5;
       const LOCKOUT_MS = 15 * 60 * 1000;
@@ -410,68 +401,34 @@
         totp_seed: 918273
       };
 
+      const STAFF_META = [
+        { doctor_id: 'doc_sivajith', name_en: 'Dr. Sivajith', service_code: 'GENERAL_OP',   service_en: 'General Online OP',        base_fee: 250, platform_fee: 20 },
+        { doctor_id: 'doc_meera',    name_en: 'Dr. Meera',    service_code: 'MEDICINE_OP',  service_en: 'Medical Online OP',        base_fee: 350, platform_fee: 20 },
+        { doctor_id: 'doc_arun',     name_en: 'Dr. Arun',     service_code: 'SURGERY_OP',   service_en: 'Surgical Online OP',       base_fee: 350, platform_fee: 20 },
+        { doctor_id: 'doc_krishnan', name_en: 'Dr. Krishnan', service_code: 'HOME_GENERAL', service_en: 'General Dr Home Visit',    base_fee: 500, platform_fee: 20 },
+        { doctor_id: 'tech_aneesh',  name_en: 'Aneesh (Lab)', service_code: 'HOME_LAB',     service_en: 'Lab Tech Home Visit',      base_fee: 300, platform_fee: 20 }
+      ];
+
       const state = {
         unlocked: false,
         sessionToken: null,
         activeTab: 'SUMMARY',
-        period: 'DAY',
-        utrDeptFilter: 'ALL',
-        doctors: [
-          {
-            doctor_id: 'doc_sivajith',
-            name_en: 'Dr. Sivajith',
-            dept_code: 'GENERAL',
-            dept_en: 'General',
-            base_fee: 250,
-            platform_fee: 20,
-            is_online: 1,
-            DAY: { pts: 14, rx: 12, online: 11, home: 3 },
-            WEEK: { pts: 86, rx: 79, online: 70, home: 16 },
-            MONTH: { pts: 340, rx: 318, online: 280, home: 60 }
-          },
-          {
-            doctor_id: 'doc_krishnan',
-            name_en: 'Dr. Krishnan',
-            dept_code: 'GENERAL',
-            dept_en: 'General',
-            base_fee: 250,
-            platform_fee: 20,
-            is_online: 1,
-            DAY: { pts: 9, rx: 8, online: 8, home: 1 },
-            WEEK: { pts: 52, rx: 48, online: 45, home: 7 },
-            MONTH: { pts: 210, rx: 195, online: 180, home: 30 }
-          },
-          {
-            doctor_id: 'doc_meera',
-            name_en: 'Dr. Meera',
-            dept_code: 'MEDICINE',
-            dept_en: 'Medicine',
-            base_fee: 350,
-            platform_fee: 20,
-            is_online: 1,
-            DAY: { pts: 15, rx: 14, online: 12, home: 3 },
-            WEEK: { pts: 92, rx: 88, online: 76, home: 16 },
-            MONTH: { pts: 360, rx: 342, online: 300, home: 60 }
-          },
-          {
-            doctor_id: 'doc_arun',
-            name_en: 'Dr. Arun',
-            dept_code: 'SURGERY',
-            dept_en: 'Surgery',
-            base_fee: 350,
-            platform_fee: 20,
-            is_online: 1,
-            DAY: { pts: 9, rx: 8, online: 6, home: 3 },
-            WEEK: { pts: 54, rx: 50, online: 40, home: 14 },
-            MONTH: { pts: 215, rx: 201, online: 165, home: 50 }
-          }
-        ],
-        transactions: [
-          { call_id: 'CALL-9042', token: '9042', patient: 'Radhakrishnan (68)', dept: 'GENERAL', doc_name: 'Dr. Sivajith', utr: '4829', doc_fee: 250, plat_fee: 20, total: 270, mode: 'Online Video', time: '10:30 AM' },
-          { call_id: 'CALL-9104', token: '9046', patient: 'Saraswathi Amma (72)', dept: 'MEDICINE', doc_name: 'Dr. Meera', utr: '8832', doc_fee: 350, plat_fee: 20, total: 370, mode: 'Online Video', time: '10:45 AM' },
-          { call_id: 'CALL-9201', token: '9051', patient: 'Gopinathan Nair (64)', dept: 'SURGERY', doc_name: 'Dr. Arun', utr: '3319', doc_fee: 350, plat_fee: 20, total: 370, mode: 'Online Video', time: '11:00 AM' },
-          { call_id: 'CALL-9062', token: '9062', patient: 'Vasudevan Pillai (70)', dept: 'GENERAL', doc_name: 'Dr. Krishnan', utr: '7741', doc_fee: 250, plat_fee: 20, total: 270, mode: 'Home Visit', time: '11:15 AM' }
-        ]
+        pollTimer: null,
+        channel: null,
+        razorpayMode: 'SANDBOX_DEMO',
+        services: {
+          GENERAL_OP:   { title_en: '1. General Online OP',     base_fee: 250, platform_fee: 20, total_bookings: 0, consultants_online: 1, patients_online: 1 },
+          MEDICINE_OP:  { title_en: '2. Medical Online OP',     base_fee: 350, platform_fee: 20, total_bookings: 0, consultants_online: 1, patients_online: 0 },
+          SURGERY_OP:   { title_en: '3. Surgical Online OP',    base_fee: 350, platform_fee: 20, total_bookings: 0, consultants_online: 1, patients_online: 0 },
+          HOME_GENERAL: { title_en: '4A. General Home Visit',   base_fee: 500, platform_fee: 20, total_bookings: 0, consultants_online: 1, patients_online: 0 },
+          HOME_LAB:     { title_en: '4B. Lab Tech Home Visit',  base_fee: 300, platform_fee: 20, total_bookings: 0, consultants_online: 1, patients_online: 0 }
+        },
+        totals: {
+          total_bookings_all: 0,
+          total_consultants_online: 5,
+          total_patients_online: 1
+        },
+        bookings: []
       };
 
       function computeLiveTotp(seed) {
@@ -503,163 +460,189 @@
         setTimeout(function () { banner.classList.add('hidden'); }, 2200);
       }
 
-      function syncFromD1LocalMirror() {
+      async function syncAdminAuditData() {
+        if (!state.unlocked) return;
+
+        // 1. Try Cloudflare Worker API (/api/admin/audit)
         try {
-          const raw = localStorage.getItem(D1_STORAGE_KEY);
-          if (!raw) return;
-          const db = JSON.parse(raw);
-          if (db && Array.isArray(db.consultants)) {
-            db.consultants.forEach(function (c) {
-              const target = state.doctors.find(function (d) { return d.doctor_id === c.doctor_id; });
-              if (target) {
-                target.is_online = c.is_online;
-                if (typeof c.patients_seen_day === 'number') target.DAY.pts = c.patients_seen_day;
-                if (typeof c.rx_count_day === 'number') target.DAY.rx = c.rx_count_day;
-              }
-            });
-          }
-          if (db && Array.isArray(db.calls) && db.calls.length > 0) {
-            db.calls.forEach(function (cl) {
-              const exists = state.transactions.some(function (t) { return t.call_id === cl.call_id; });
-              if (!exists) {
-                const docObj = state.doctors.find(function (d) { return d.doctor_id === cl.doctor_id; }) || state.doctors[0];
-                state.transactions.unshift({
-                  call_id: cl.call_id,
-                  token: cl.patient_token,
-                  patient: cl.patient_name + ' (' + (cl.patient_age || 68) + ')',
-                  dept: cl.dept_code || 'GENERAL',
-                  doc_name: docObj.name_en,
-                  utr: cl.utr_code || '4829',
-                  doc_fee: docObj.base_fee,
-                  plat_fee: 20,
-                  total: docObj.base_fee + 20,
-                  mode: cl.consult_mode || 'Online Video',
-                  time: cl.created_at || 'Just Now'
-                });
-              }
-            });
+          const res = await callWorkerApi('/api/admin/audit', { headers: state.sessionToken ? { Authorization: 'Bearer ' + state.sessionToken } : {} });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.ok && data.state) {
+              state.razorpayMode = data.state.config.razorpay_mode || 'SANDBOX_DEMO';
+              state.services = data.state.services;
+              state.totals = data.state.totals;
+              state.bookings = data.bookings || [];
+              renderAllAuditViews();
+              return;
+            }
           }
         } catch (e) {}
-      }
 
-      function renderAuditSummary() {
-        syncFromD1LocalMirror();
-        const p = state.period;
-        document.getElementById('lblOverviewHeading').textContent = 'Clinic Gross & Payout Split (' + p + ')';
+        // 2. Fallback to synchronized local store
+        try {
+          const raw = localStorage.getItem(SHARED_STORE_KEY);
+          if (raw) {
+            const local = JSON.parse(raw);
+            if (local.config && local.config.razorpay_mode) state.razorpayMode = local.config.razorpay_mode;
+            if (local.services) state.services = local.services;
+            if (local.bookings) state.bookings = local.bookings;
 
-        let totalPts = 0;
-        let totalRx = 0;
-        let totalOnline = 0;
-        let totalHome = 0;
-        let totalDocShare = 0;
-        let totalPlatFee = 0;
-
-        const deptTotals = {
-          GENERAL: { label: 'General (2 Doctors • ₹250)', pts: 0, docRev: 0, platRev: 0 },
-          MEDICINE: { label: 'Medicine (Dr. Meera • ₹350)', pts: 0, docRev: 0, platRev: 0 },
-          SURGERY: { label: 'Surgery (Dr. Arun • ₹350)', pts: 0, docRev: 0, platRev: 0 }
-        };
-
-        state.doctors.forEach(function (d) {
-          const st = d[p] || d.DAY;
-          const docRev = st.pts * d.base_fee;
-          const platRev = st.pts * d.platform_fee;
-
-          totalPts += st.pts;
-          totalRx += st.rx;
-          totalOnline += st.online;
-          totalHome += st.home;
-          totalDocShare += docRev;
-          totalPlatFee += platRev;
-
-          if (deptTotals[d.dept_code]) {
-            deptTotals[d.dept_code].pts += st.pts;
-            deptTotals[d.dept_code].docRev += docRev;
-            deptTotals[d.dept_code].platRev += platRev;
+            let totBk = 0;
+            let totCons = 0;
+            Object.keys(state.services).forEach(function (k) {
+              totBk += Number(state.services[k].total_bookings || 0);
+              totCons += Number(state.services[k].consultants_online || 0);
+            });
+            state.totals.total_bookings_all = totBk;
+            state.totals.total_consultants_online = totCons;
+            state.totals.total_patients_online = 1 + state.bookings.filter(function (b) { return b.call_status === 'RINGING'; }).length;
           }
+        } catch (e) {}
+
+        renderAllAuditViews();
+      }
+
+      function renderAllAuditViews() {
+        document.getElementById('lblAdmConsOnline').textContent = String(state.totals.total_consultants_online);
+        document.getElementById('lblAdmPtsOnline').textContent = String(state.totals.total_patients_online);
+
+        let totalBookings = 0;
+        let totalStaffShare = 0;
+        let totalPlatformFee = 0;
+
+        STAFF_META.forEach(function (m) {
+          const svc = state.services[m.service_code] || { total_bookings: 0 };
+          const cnt = Number(svc.total_bookings || 0);
+          totalBookings += cnt;
+          totalStaffShare += cnt * m.base_fee;
+          totalPlatformFee += cnt * m.platform_fee;
         });
 
-        const gross = totalDocShare + totalPlatFee;
+        const gross = totalStaffShare + totalPlatformFee;
+        document.getElementById('kpiTotalBookings').textContent = String(totalBookings);
+        document.getElementById('kpiOnlineNowSub').textContent =
+          state.totals.total_consultants_online + ' Staff • ' + state.totals.total_patients_online + ' Pt Online';
         document.getElementById('kpiGrossTotal').textContent = '₹' + gross.toLocaleString('en-IN');
-        document.getElementById('kpiDoctorsShare').textContent = '₹' + totalDocShare.toLocaleString('en-IN');
-        document.getElementById('kpiPlatformFee').textContent = '₹' + totalPlatFee.toLocaleString('en-IN');
-        document.getElementById('kpiPlatformSub').textContent = '₹20 × ' + totalPts + ' Consults';
-        document.getElementById('kpiTotalConsults').textContent = totalPts + ' / ' + totalRx;
-        document.getElementById('kpiModeSplitSub').textContent = totalOnline + ' Online • ' + totalHome + ' Home';
+        document.getElementById('kpiDoctorsShare').textContent = '₹' + totalStaffShare.toLocaleString('en-IN');
+        document.getElementById('kpiPlatformFee').textContent = '₹' + totalPlatformFee.toLocaleString('en-IN');
+        document.getElementById('kpiPlatformSub').textContent = '₹20 × ' + totalBookings + ' Bookings';
 
-        const deptContainer = document.getElementById('deptBreakdownList');
-        deptContainer.innerHTML = '';
-        ['GENERAL', 'MEDICINE', 'SURGERY'].forEach(function (code) {
-          const dt = deptTotals[code];
-          const row = document.createElement('div');
-          row.className = 'static-sheet bg-white px-3 py-2 flex items-center justify-between';
-          row.innerHTML =
-            '<div>' +
-              '<div class="text-xs font-black text-slate-900">' + dt.label + '</div>' +
-              '<div class="text-[10px] font-bold text-slate-600">' + dt.pts + ' Consultations • Platform Fee: ₹' + dt.platRev.toLocaleString('en-IN') + '</div>' +
+        // Render 4 Booking Categories Breakdown (3 Online OPs + Combined Home Visits)
+        const sGen = state.services.GENERAL_OP || { total_bookings: 0, consultants_online: 1, patients_online: 0 };
+        const sMed = state.services.MEDICINE_OP || { total_bookings: 0, consultants_online: 1, patients_online: 0 };
+        const sSur = state.services.SURGERY_OP || { total_bookings: 0, consultants_online: 1, patients_online: 0 };
+        const sHGen = state.services.HOME_GENERAL || { total_bookings: 0, consultants_online: 1, patients_online: 0 };
+        const sHLab = state.services.HOME_LAB || { total_bookings: 0, consultants_online: 1, patients_online: 0 };
+
+        const summaryRows = [
+          {
+            title: '1. General Online OP (₹250)',
+            bookings: sGen.total_bookings,
+            consOnline: sGen.consultants_online,
+            ptsOnline: sGen.patients_online || 0,
+            rev: sGen.total_bookings * 250,
+            plat: sGen.total_bookings * 20
+          },
+          {
+            title: '2. Medical Online OP (₹350)',
+            bookings: sMed.total_bookings,
+            consOnline: sMed.consultants_online,
+            ptsOnline: sMed.patients_online || 0,
+            rev: sMed.total_bookings * 350,
+            plat: sMed.total_bookings * 20
+          },
+          {
+            title: '3. Surgical Online OP (₹350)',
+            bookings: sSur.total_bookings,
+            consOnline: sSur.consultants_online,
+            ptsOnline: sSur.patients_online || 0,
+            rev: sSur.total_bookings * 350,
+            plat: sSur.total_bookings * 20
+          },
+          {
+            title: '4. Home Visits: Dr (₹500) & Lab (₹300)',
+            bookings: (sHGen.total_bookings || 0) + (sHLab.total_bookings || 0),
+            consOnline: (sHGen.consultants_online || 0) + (sHLab.consultants_online || 0),
+            ptsOnline: (sHGen.patients_online || 0) + (sHLab.patients_online || 0),
+            rev: (sHGen.total_bookings || 0) * 500 + (sHLab.total_bookings || 0) * 300,
+            plat: ((sHGen.total_bookings || 0) + (sHLab.total_bookings || 0)) * 20
+          }
+        ];
+
+        const svcContainer = document.getElementById('serviceBreakdownList');
+        svcContainer.innerHTML = '';
+        summaryRows.forEach(function (r) {
+          const div = document.createElement('div');
+          div.className = 'static-sheet bg-white px-2.5 py-1.5 flex items-center justify-between';
+          div.innerHTML =
+            '<div class="min-w-0">' +
+              '<div class="text-xs font-black text-slate-900 truncate">' + r.title + '</div>' +
+              '<div class="text-[10px] font-bold text-slate-600">Bookings: <b class="text-slate-900">' + r.bookings + '</b> • Staff Online: ' + r.consOnline + ' • Pts: ' + r.ptsOnline + '</div>' +
             '</div>' +
-            '<div class="text-right">' +
-              '<div class="text-sm font-black text-emerald-900">₹' + dt.docRev.toLocaleString('en-IN') + '</div>' +
-              '<div class="text-[9px] font-bold text-slate-500 uppercase">Doctor Share</div>' +
+            '<div class="text-right shrink-0">' +
+              '<div class="text-xs font-black text-emerald-900">₹' + r.rev.toLocaleString('en-IN') + '</div>' +
+              '<div class="text-[9px] font-bold text-amber-800">+₹' + r.plat + ' Fee</div>' +
             '</div>';
-          deptContainer.appendChild(row);
+          svcContainer.appendChild(div);
         });
-      }
 
-      function renderDoctorAudit() {
-        syncFromD1LocalMirror();
-        const p = state.period;
-        document.getElementById('lblDocAuditPeriod').textContent = p + ' PAYOUT AUDIT';
-        const container = document.getElementById('doctorAuditListContainer');
-        container.innerHTML = '';
-
-        state.doctors.forEach(function (d) {
-          const st = d[p] || d.DAY;
-          const docShare = st.pts * d.base_fee;
-          const clinicFee = st.pts * d.platform_fee;
+        // Render Tab 2: All 5 Staff Accounts
+        const docContainer = document.getElementById('doctorAuditListContainer');
+        docContainer.innerHTML = '';
+        STAFF_META.forEach(function (m) {
+          const svc = state.services[m.service_code] || { total_bookings: 0, consultants_online: 1 };
+          const bkCount = Number(svc.total_bookings || 0);
+          const staffRev = bkCount * m.base_fee;
+          const platRev = bkCount * m.platform_fee;
+          const isOn = Boolean(svc.consultants_online);
 
           const card = document.createElement('div');
-          card.className = 'static-sheet bg-white px-3 py-2 flex flex-col justify-between';
+          card.className = 'static-sheet bg-white px-2.5 py-1.5 flex items-center justify-between';
           card.innerHTML =
-            '<div class="flex items-center justify-between gap-2">' +
-              '<div class="flex items-center gap-1.5 min-w-0">' +
-                '<span class="w-2 h-2 rounded-full ' + (d.is_online ? 'bg-emerald-500' : 'bg-slate-400') + ' shrink-0"></span>' +
-                '<span class="text-xs sm:text-sm font-black text-slate-900">' + d.name_en + '</span>' +
-                '<span class="text-[10px] font-bold px-1.5 py-0.2 bg-slate-900 text-amber-300">' + d.dept_en + ' (₹' + d.base_fee + ')</span>' +
+            '<div class="min-w-0">' +
+              '<div class="flex items-center gap-1.5">' +
+                '<span class="w-2 h-2 rounded-full ' + (isOn ? 'bg-emerald-500' : 'bg-slate-400') + ' shrink-0"></span>' +
+                '<span class="text-xs font-black text-slate-900">' + m.name_en + '</span>' +
+                '<span class="text-[9px] font-bold px-1.5 py-0.2 bg-slate-900 text-amber-300">' + m.service_en + '</span>' +
               '</div>' +
-              '<span class="text-sm font-black text-emerald-900 shrink-0">₹' + docShare.toLocaleString('en-IN') + '</span>' +
+              '<div class="text-[10px] font-bold text-slate-600 mt-0.5">Bookings: <b class="text-slate-900">' + bkCount + '</b> • Clinic ₹20 Fee: ₹' + platRev + '</div>' +
             '</div>' +
-            '<div class="flex items-center justify-between text-[11px] font-bold text-slate-600 pt-1 border-t border-slate-200">' +
-              '<span>Seen: <b class="text-slate-900">' + st.pts + '</b> (' + st.online + ' On / ' + st.home + ' Hm) • Rx: ' + st.rx + '</span>' +
-              '<span class="text-amber-900 font-black">Clinic ₹20 Fee: ₹' + clinicFee.toLocaleString('en-IN') + '</span>' +
+            '<div class="text-right shrink-0">' +
+              '<div class="text-xs sm:text-sm font-black text-emerald-900">₹' + staffRev.toLocaleString('en-IN') + '</div>' +
+              '<div class="text-[9px] font-bold ' + (isOn ? 'text-emerald-800' : 'text-slate-500') + '">' + (isOn ? 'ONLINE' : 'OFFLINE') + '</div>' +
             '</div>';
-          container.appendChild(card);
-        });
-      }
-
-      function renderUtrLedger() {
-        syncFromD1LocalMirror();
-        const container = document.getElementById('utrLedgerListContainer');
-        container.innerHTML = '';
-
-        const filtered = state.transactions.filter(function (t) {
-          return state.utrDeptFilter === 'ALL' || t.dept === state.utrDeptFilter;
+          docContainer.appendChild(card);
         });
 
-        filtered.slice(0, 4).forEach(function (t) {
-          const card = document.createElement('div');
-          card.className = 'static-sheet bg-white px-3 py-2 flex flex-col justify-between';
-          card.innerHTML =
-            '<div class="flex items-center justify-between gap-2">' +
-              '<div class="text-xs font-black text-slate-900">#' + t.token + ' • ' + t.patient + '</div>' +
-              '<span class="px-2 py-0.2 bg-emerald-100 border border-emerald-700 text-emerald-950 text-[10px] font-black">UTR ' + t.utr + ' • ₹' + t.total + '</span>' +
-            '</div>' +
-            '<div class="flex items-center justify-between text-[10px] font-bold text-slate-600 pt-1 border-t border-slate-200">' +
-              '<span>' + t.doc_name + ' (' + t.dept + ') • ' + t.mode + '</span>' +
-              '<span class="text-slate-900">Doc: ₹' + t.doc_fee + ' + Clinic: ₹' + t.plat_fee + '</span>' +
-            '</div>';
-          container.appendChild(card);
-        });
+        // Render Tab 3: Verified Razorpay Ledger
+        document.getElementById('lblUtrCountHeader').textContent = state.bookings.length + ' Verified Payments';
+        const utrContainer = document.getElementById('utrLedgerListContainer');
+        utrContainer.innerHTML = '';
+
+        if (state.bookings.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'static-sheet bg-white p-4 flex flex-col items-center justify-center text-center row-span-4';
+          empty.innerHTML =
+            '<div class="text-xs font-black uppercase text-slate-800">No Bookings Recorded Yet</div>' +
+            '<div class="text-[11px] font-semibold text-slate-600 mt-1">Every verified UPI payment and booking from index.html is logged here in real time with UTR, service, and payout split.</div>';
+          utrContainer.appendChild(empty);
+        } else {
+          state.bookings.slice(0, 4).forEach(function (b) {
+            const card = document.createElement('div');
+            card.className = 'static-sheet bg-white px-2.5 py-1.5 flex flex-col justify-between';
+            card.innerHTML =
+              '<div class="flex items-center justify-between gap-2">' +
+                '<div class="text-xs font-black text-slate-900 truncate">#' + b.patient_token + ' • ' + b.patient_name + ' (' + b.patient_age + ')</div>' +
+                '<span class="px-2 py-0.2 bg-emerald-100 border border-emerald-700 text-emerald-950 text-[10px] font-black shrink-0">RZP ' + (b.razorpay_payment_id || 'pay_rzp') + ' • ₹' + b.amount_paid + '</span>' +
+              '</div>' +
+              '<div class="flex items-center justify-between text-[10px] font-bold text-slate-600 pt-0.5 border-t border-slate-200">' +
+                '<span class="truncate">' + b.service_code + ' • Order: ' + (b.razorpay_order_id || b.booking_id) + '</span>' +
+                '<span class="text-slate-900 shrink-0">Staff: ₹' + b.doctor_fee + ' + ₹' + b.platform_fee + '</span>' +
+              '</div>';
+            utrContainer.appendChild(card);
+          });
+        }
       }
 
       function exportCsvReport(filename, rows) {
@@ -703,7 +686,15 @@
       }
 
       window.addEventListener('DOMContentLoaded', function () {
-        document.getElementById('inpAdminTotp').value = computeLiveTotp(ADMIN_CREDENTIALS.totp_seed);
+        const isLiveProd = window.location.protocol === 'https:' && window.location.hostname && !window.location.hostname.includes('localhost');
+        if (isLiveProd) {
+          document.getElementById('btnFillAdminDemoMfa').classList.add('hidden');
+          document.getElementById('inpAdminEmail').value = '';
+          document.getElementById('inpAdminPass').value = '';
+          document.getElementById('inpAdminTotp').value = '';
+        } else {
+          document.getElementById('inpAdminTotp').value = computeLiveTotp(ADMIN_CREDENTIALS.totp_seed);
+        }
 
         setInterval(function () {
           const secsLeft = 30 - (Math.floor(Date.now() / 1000) % 30);
@@ -711,11 +702,26 @@
           if (el) el.textContent = 'Rotates in ' + secsLeft + 's';
         }, 1000);
 
+        try {
+          state.channel = new BroadcastChannel('sivajith_clinic_channel');
+          state.channel.onmessage = function () {
+            if (state.unlocked) syncAdminAuditData();
+          };
+        } catch (e) {}
+
         document.getElementById('btnFillAdminDemoMfa').addEventListener('click', function () {
           saveLockState({ failed: 0, lockedUntil: 0 });
           document.getElementById('inpAdminEmail').value = ADMIN_CREDENTIALS.email;
           document.getElementById('inpAdminPass').value = ADMIN_CREDENTIALS.passphrase;
+          const isLiveProd = window.location.protocol === 'https:' && window.location.hostname && !window.location.hostname.includes('localhost');
+        if (isLiveProd) {
+          document.getElementById('btnFillAdminDemoMfa').classList.add('hidden');
+          document.getElementById('inpAdminEmail').value = '';
+          document.getElementById('inpAdminPass').value = '';
+          document.getElementById('inpAdminTotp').value = '';
+        } else {
           document.getElementById('inpAdminTotp').value = computeLiveTotp(ADMIN_CREDENTIALS.totp_seed);
+        }
           document.getElementById('lblAdminAttemptsBadge').textContent = '5 Tries Left';
           document.getElementById('lblAdminLockMsg').textContent = 'Loaded Chief Auditor MFA credentials & live 6-digit TOTP';
         });
@@ -730,7 +736,7 @@
         document.getElementById('btnUnlockAdmin').addEventListener('click', async function () {
           const st = getLockState();
           if (st.lockedUntil && st.lockedUntil > Date.now()) {
-            document.getElementById('lblAdminLockMsg').textContent = 'LOCKED: Wait 15 minutes or reset via Test MFA.';
+            document.getElementById('lblAdminLockMsg').textContent = 'LOCKED: Tap Auto-Fill to reset demo lockout.';
             return;
           }
 
@@ -746,7 +752,7 @@
             const rem = Math.max(0, MAX_ATTEMPTS - st.failed);
             document.getElementById('lblAdminAttemptsBadge').textContent = rem + ' Tries Left';
             document.getElementById('lblAdminLockMsg').textContent = 'Invalid Auditor MFA (' + rem + ' attempts remaining)';
-            document.getElementById('lblAdminLockMsg').className = 'text-[10px] font-black text-red-700 text-center';
+            document.getElementById('lblAdminLockMsg').className = 'text-[11px] font-black text-red-900 bg-red-50 border-l-4 border-red-700 px-2.5 py-1.5';
             return;
           }
 
@@ -770,9 +776,11 @@
             }
           } catch (e) {}
 
-          renderAuditSummary();
-          renderDoctorAudit();
-          renderUtrLedger();
+          await syncAdminAuditData();
+          document.getElementById('lblAdminRzpMode').textContent = (state.razorpayMode || 'SANDBOX_DEMO').replace('_', ' ');
+
+          if (state.pollTimer) clearInterval(state.pollTimer);
+          state.pollTimer = setInterval(syncAdminAuditData, 3000);
 
           document.getElementById('screenAdminLock').classList.add('hidden');
           document.getElementById('screenAdminWorkspace').classList.remove('hidden');
@@ -782,6 +790,7 @@
         document.getElementById('btnLockAdmin').addEventListener('click', function () {
           state.unlocked = false;
           state.sessionToken = null;
+          if (state.pollTimer) clearInterval(state.pollTimer);
           document.getElementById('screenAdminWorkspace').classList.add('hidden');
           document.getElementById('screenAdminLock').classList.remove('hidden');
         });
@@ -790,59 +799,40 @@
         document.getElementById('tabAuditDoctors').addEventListener('click', function () { switchTab('DOCTORS'); });
         document.getElementById('tabAuditUtr').addEventListener('click', function () { switchTab('UTR'); });
 
-        const periodLabels = { DAY: 'Today (Day)', WEEK: 'This Week', MONTH: 'This Month' };
-        document.querySelectorAll('.audit-period-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            state.period = btn.getAttribute('data-period') || 'DAY';
-            document.querySelectorAll('.audit-period-btn').forEach(function (b) {
-              const p = b.getAttribute('data-period');
-              const isSel = p === state.period;
-              b.classList.toggle('clickable-tile-selected', isSel);
-              b.textContent = (isSel ? '◉ ' : '◯ ') + periodLabels[p];
-            });
-            renderAuditSummary();
-            renderDoctorAudit();
-          });
-        });
-
-        document.querySelectorAll('.utr-filter-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            state.utrDeptFilter = btn.getAttribute('data-dept') || 'ALL';
-            document.querySelectorAll('.utr-filter-btn').forEach(function (b) {
-              const dp = b.getAttribute('data-dept');
-              const isSel = dp === state.utrDeptFilter;
-              b.classList.toggle('clickable-tile-selected', isSel);
-              b.textContent = (isSel ? '◉ ' : '') + (dp === 'ALL' ? 'All' : dp.charAt(0) + dp.slice(1).toLowerCase());
-            });
-            renderUtrLedger();
-          });
+        // Copy Razorpay Webhook URL for Razorpay Dashboard Setup
+        document.getElementById('btnCopyWebhookPath').addEventListener('click', function () {
+          const fullUrl = window.location.origin + '/api/payments/webhook';
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(fullUrl);
+            }
+          } catch (e) {}
+          showToast('Copied Webhook URL: ' + fullUrl);
         });
 
         document.getElementById('btnExportDoctorCsv').addEventListener('click', function () {
-          const p = state.period;
-          const rows = [['Doctor ID', 'Consultant Name', 'Department', 'Period', 'Patients Seen', 'Online Visits', 'Home Visits', 'Prescriptions', 'Doctor Payout (INR)', 'Clinic Platform Fee (INR)', 'Gross Collected (INR)']];
-          state.doctors.forEach(function (d) {
-            const st = d[p] || d.DAY;
-            const docShare = st.pts * d.base_fee;
-            const platShare = st.pts * d.platform_fee;
-            rows.push([d.doctor_id, d.name_en, d.dept_code, p, st.pts, st.online, st.home, st.rx, docShare, platShare, docShare + platShare]);
+          const rows = [['Staff ID', 'Name', 'Service', 'Online Status', 'Total Bookings', 'Staff Payout (INR)', 'Clinic Platform Fee (INR)', 'Gross Collected (INR)']];
+          STAFF_META.forEach(function (m) {
+            const svc = state.services[m.service_code] || { total_bookings: 0, consultants_online: 1 };
+            const cnt = Number(svc.total_bookings || 0);
+            const docShare = cnt * m.base_fee;
+            const platShare = cnt * m.platform_fee;
+            rows.push([m.doctor_id, m.name_en, m.service_en, svc.consultants_online ? 'ONLINE' : 'OFFLINE', cnt, docShare, platShare, docShare + platShare]);
           });
-          exportCsvReport('clinic_consultant_payout_audit_' + p.toLowerCase() + '.csv', rows);
+          exportCsvReport('clinic_staff_payout_audit.csv', rows);
         });
 
         document.getElementById('btnExportUtrCsv').addEventListener('click', function () {
-          const rows = [['Call ID', 'Patient Token', 'Patient Name', 'Department', 'Consultant', 'Mode', 'UTR Code', 'Doctor Share (INR)', 'Clinic Fee (INR)', 'Total Paid (INR)']];
-          state.transactions.forEach(function (t) {
-            rows.push([t.call_id, t.token, t.patient, t.dept, t.doc_name, t.mode, t.utr, t.doc_fee, t.plat_fee, t.total]);
+          const rows = [['Booking ID', 'Patient Token', 'Patient Name', 'Service', 'Slot', 'Gateway', 'Razorpay Order ID', 'Razorpay Payment ID', 'Staff Fee (INR)', 'Clinic Fee (INR)', 'Total Paid (INR)']];
+          state.bookings.forEach(function (b) {
+            rows.push([b.booking_id, b.patient_token, b.patient_name, b.service_code, b.slot_time, 'RAZORPAY', b.razorpay_order_id || '', b.razorpay_payment_id || '', b.doctor_fee, b.platform_fee, b.amount_paid]);
           });
-          exportCsvReport('clinic_utr_transactions_audit.csv', rows);
+          exportCsvReport('clinic_razorpay_payments_audit.csv', rows);
         });
 
         window.addEventListener('storage', function (ev) {
-          if (ev.key === D1_STORAGE_KEY && state.unlocked) {
-            renderAuditSummary();
-            renderDoctorAudit();
-            renderUtrLedger();
+          if (ev.key === SHARED_STORE_KEY && state.unlocked) {
+            syncAdminAuditData();
           }
         });
       });

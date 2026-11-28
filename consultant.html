@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0F172A">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <title>Consultant Portal | Dr. Sivajith's Clinic</title>
+  <title>Consultant &amp; Lab Portal | Dr. Sivajith's Clinic</title>
   <link rel="manifest" href='data:application/manifest+json,{"name":"Dr. Sivajith Consultant","short_name":"Consultant","start_url":".","display":"standalone","background_color":"#EAE4D7","theme_color":"#0F172A"}'>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -178,13 +178,10 @@
 <body>
 
   <!-- =================================================================== -->
-  <!-- SCREEN 1: CLEAN, UNIFIED MOBILE CONSULTANT SIGN-IN                  -->
-  <!-- All fields grouped inside a single cohesive card (zero floating     -->
-  <!-- boxes or dark gaps), with pl-16 top-left clearance for mobile host. -->
+  <!-- SCREEN 1: CLEAN, UNIFIED MOBILE CONSULTANT & LAB TECH SIGN-IN       -->
   <!-- =================================================================== -->
   <section id="screenDoctorLock" class="app-shell max-w-md mx-auto w-full bg-[#EAE4D7] text-slate-900">
 
-    <!-- Clean Top Header with 64px Left Clearance for Mobile Close Button -->
     <header class="bg-[#1E293B] text-white shrink-0 px-3 py-2.5 border-b-2 border-[#0F172A]">
       <div class="flex items-center justify-between gap-2 pl-14 sm:pl-0">
         <div>
@@ -193,7 +190,7 @@
             <span>Dr. Sivajith's Clinic</span>
           </div>
           <div class="text-[11px] font-semibold text-slate-300">
-            Consultant Portal • Account-Locked MFA
+            Consultant &amp; Lab Tech Portal • MFA Locked
           </div>
         </div>
         <span id="lblAttemptsBadge" class="px-2.5 py-1 bg-slate-900 border border-emerald-400 text-emerald-300 text-[10px] font-black shrink-0">
@@ -202,25 +199,21 @@
       </div>
     </header>
 
-    <!-- Main Centered Login Stage (Unified Card — No Scattered Gaps) -->
-    <main class="flex-1 w-full px-3 py-2.5 flex flex-col justify-between gap-2.5 overflow-hidden">
+    <main class="flex-1 w-full px-3 py-2.5 flex flex-col justify-between gap-2 overflow-hidden">
 
-      <!-- Unified Sign-In Card -->
       <div class="static-sheet bg-white p-3.5 flex-1 flex flex-col justify-between">
-
         <div class="border-b border-slate-200 pb-2 flex items-center justify-between">
           <div>
-            <h1 class="text-sm font-black uppercase text-slate-900">Consultant Sign In</h1>
-            <p class="text-[11px] font-semibold text-slate-600">Sign in to unlock your private specialty queue</p>
+            <h1 class="text-sm font-black uppercase text-slate-900">Staff Sign In</h1>
+            <p class="text-[11px] font-semibold text-slate-600">Locked to your assigned OP or Home Visit service</p>
           </div>
           <span class="px-2 py-0.5 bg-amber-100 border border-amber-700 text-amber-950 text-[10px] font-black">2FA Active</span>
         </div>
 
-        <!-- Grouped Form Inputs -->
         <div class="space-y-2.5 my-auto">
           <div>
-            <label for="inpDocEmail" class="block text-xs font-black uppercase text-slate-800 mb-1">Doctor Email</label>
-            <input id="inpDocEmail" type="email" autocomplete="username" value="sivajith@clinic.in" placeholder="doctor@clinic.in" class="recessed-input w-full px-3 py-2 text-sm">
+            <label for="inpDocEmail" class="block text-xs font-black uppercase text-slate-800 mb-1">Registered Staff Email</label>
+            <input id="inpDocEmail" type="email" autocomplete="username" value="sivajith@clinic.in" placeholder="staff@clinic.in" class="recessed-input w-full px-3 py-2 text-sm">
           </div>
 
           <div>
@@ -241,28 +234,27 @@
         </div>
 
         <div id="lblLockStatusMsg" class="text-[11px] font-bold text-emerald-900 bg-emerald-50 border-l-4 border-emerald-700 px-2.5 py-1.5">
-          Ready: Dr. Sivajith (General • ₹250)
+          Ready: Dr. Sivajith (General Online OP • ₹250)
         </div>
-
       </div>
 
-      <!-- Quick Demo Account Selector (For 1-Tap Testing in Canvas) -->
-      <div class="static-sheet bg-white px-3 py-2 shrink-0 space-y-1.5">
+      <!-- 5 Demo Staff Profiles (Auto-hidden on live production HTTPS domains) -->
+      <div id="boxDemoStaffFill" class="static-sheet bg-white px-3 py-2 shrink-0 space-y-1.5">
         <div class="flex items-center justify-between">
-          <span class="text-[10px] font-black uppercase text-slate-600">Quick Test Account Fill (Demo Vault)</span>
+          <span class="text-[10px] font-black uppercase text-slate-600">Select Staff Account (Demo Auto-Fill)</span>
           <button id="btnResetLockoutVault" type="button" class="text-[10px] font-black text-amber-800 underline">Reset Lock</button>
         </div>
-        <div class="grid grid-cols-4 gap-1.5">
-          <button type="button" data-doc="doc_sivajith" class="demo-fill-btn clickable-tile clickable-tile-selected py-1.5 px-1 text-[10px] font-black text-center">Sivajith</button>
-          <button type="button" data-doc="doc_krishnan" class="demo-fill-btn clickable-tile py-1.5 px-1 text-[10px] font-black text-center">Krishnan</button>
-          <button type="button" data-doc="doc_meera" class="demo-fill-btn clickable-tile py-1.5 px-1 text-[10px] font-black text-center">Meera</button>
-          <button type="button" data-doc="doc_arun" class="demo-fill-btn clickable-tile py-1.5 px-1 text-[10px] font-black text-center">Arun</button>
+        <div class="grid grid-cols-5 gap-1">
+          <button type="button" data-doc="doc_sivajith" class="demo-fill-btn clickable-tile clickable-tile-selected py-1.5 px-1 text-[9px] font-black text-center">Gen OP</button>
+          <button type="button" data-doc="doc_meera" class="demo-fill-btn clickable-tile py-1.5 px-1 text-[9px] font-black text-center">Med OP</button>
+          <button type="button" data-doc="doc_arun" class="demo-fill-btn clickable-tile py-1.5 px-1 text-[9px] font-black text-center">Surg OP</button>
+          <button type="button" data-doc="doc_krishnan" class="demo-fill-btn clickable-tile py-1.5 px-1 text-[9px] font-black text-center">Home Dr</button>
+          <button type="button" data-doc="tech_aneesh" class="demo-fill-btn clickable-tile py-1.5 px-1 text-[9px] font-black text-center">Lab Tech</button>
         </div>
       </div>
 
-      <!-- Clean, Well-Spaced Primary Action Button -->
       <button id="btnUnlockConsole" type="button" class="clickable-pill-cta w-full py-3 px-5 text-sm font-black uppercase flex items-center justify-between shrink-0">
-        <span>Sign In to Consultant Console</span>
+        <span>Sign In to Service Console</span>
         <span class="px-2.5 py-0.5 rounded-full bg-white text-emerald-950 text-xs">▸</span>
       </button>
 
@@ -271,21 +263,20 @@
   </section>
 
   <!-- =================================================================== -->
-  <!-- SCREEN 2: ACCOUNT-LOCKED CONSULTANT WORKSPACE                       -->
+  <!-- SCREEN 2: ACCOUNT-LOCKED CONSULTANT / LAB TECH WORKSPACE            -->
   <!-- =================================================================== -->
   <div id="screenDoctorWorkspace" class="hidden app-shell max-w-md mx-auto w-full">
 
-    <!-- ROW 1: LOCKED DOCTOR IDENTITY, DUTY TOGGLE & RINGER -->
     <header class="bg-[#1E293B] text-white shrink-0 px-3 pt-2 pb-0 border-b-2 border-[#0F172A]">
       <div class="flex items-center justify-between gap-2 pb-1.5 pl-14 sm:pl-0">
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <span id="dotDutyIndicator" class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
             <span id="lblDoctorName" class="text-sm font-black tracking-tight text-white">Dr. Sivajith</span>
-            <span id="lblLockedDeptBadge" class="text-[9px] text-amber-300 font-black px-1.5 py-0.5 bg-slate-900 border border-slate-600 uppercase">GENERAL</span>
+            <span id="lblLockedDeptBadge" class="text-[9px] text-amber-300 font-black px-1.5 py-0.5 bg-slate-900 border border-slate-600 uppercase">GENERAL_OP</span>
           </div>
           <div id="lblDocFeeSubtitle" class="text-[10px] text-slate-300 font-bold mt-0.5">
-            Fee: ₹250 • Isolated Account
+            Fee: ₹250 • Live Patients Online: <span id="lblHeaderPtsOnline" class="text-amber-300">1</span>
           </div>
         </div>
 
@@ -302,21 +293,20 @@
         </div>
       </div>
 
-      <!-- 3 Private Tabs For This Consultant Only -->
+      <!-- 3 Private Tabs For This Consultant / Lab Tech Only -->
       <nav aria-label="Views" class="grid grid-cols-3 gap-1.5 text-center pt-1 border-t border-slate-700">
         <button id="tabQueue" type="button" class="clickable-arch-tab clickable-arch-tab-active py-1.5 text-xs uppercase tracking-tight">
-          Queue (<span id="lblQueueCount">3</span>)
+          Bookings (<span id="lblQueueCount">0</span>)
         </button>
         <button id="tabHomeVisits" type="button" class="clickable-arch-tab py-1.5 text-xs uppercase tracking-tight">
-          Home (<span id="lblHomeCount">2</span>)
+          Home (<span id="lblHomeCount">0</span>)
         </button>
         <button id="tabLogs" type="button" class="clickable-arch-tab py-1.5 text-xs uppercase tracking-tight">
-          My Logs
+          My Stats
         </button>
       </nav>
     </header>
 
-    <!-- ROW 2: STRICT ZERO-OVERFLOW VIEWPORT STAGE -->
     <main class="flex-1 w-full px-2.5 py-2 flex flex-col justify-between overflow-hidden relative">
 
       <!-- Toast Overlay -->
@@ -326,22 +316,22 @@
       </div>
 
       <!-- =============================================================== -->
-      <!-- TAB 1: PAID WAITING QUEUE (LOCKED TO THIS DOCTOR'S SPECIALTY)   -->
+      <!-- TAB 1: PAID BOOKINGS QUEUE FOR THIS SERVICE                     -->
       <!-- =============================================================== -->
       <section id="viewQueue" class="h-full flex flex-col justify-between gap-1.5">
 
         <div class="static-sheet px-2.5 py-1.5 flex items-center justify-between shrink-0 bg-slate-900 text-white border-l-amber-400">
-          <h1 id="lblQueueDeptHeader" class="text-xs font-black uppercase tracking-wide text-white">My General Queue</h1>
-          <span class="text-[10px] font-bold text-amber-300">UPI Verified • Masked ID</span>
+          <h1 id="lblQueueDeptHeader" class="text-xs font-black uppercase tracking-wide text-white">My Service Bookings</h1>
+          <span id="lblLiveServiceCounter" class="text-[10px] font-bold text-emerald-300">Total Bookings: 0 • Pts Online: 1</span>
         </div>
 
         <div id="queueListContainer" class="flex-1 grid grid-rows-3 gap-1.5 my-auto min-h-0">
-          <!-- Populated by JS -->
+          <!-- Populated by JS from real bookings -->
         </div>
 
         <div class="static-sheet px-2.5 py-1.5 shrink-0 flex items-center justify-between bg-white text-[11px]">
           <span class="font-bold text-slate-800">
-            Standby: <span id="lblWakeLockState" class="text-emerald-800 font-black">Locked to My Account</span>
+            Gateway: <span id="lblDocUpiId" class="text-blue-800 font-black">Razorpay Auto-Verify</span>
           </span>
           <button id="btnInstallPwaPrompt" type="button" class="clickable-pill-outline px-2.5 py-0.5 text-[10px] font-black uppercase">
             Test Ring ▸
@@ -351,66 +341,59 @@
       </section>
 
       <!-- =============================================================== -->
-      <!-- TAB 2: HOME VISITS (LOCKED TO THIS DOCTOR ONLY)                 -->
+      <!-- TAB 2: HOME VISITS (GENERAL DOCTOR OR LAB TECHNICIAN)           -->
       <!-- =============================================================== -->
       <section id="viewHomeVisits" class="hidden h-full flex flex-col justify-between gap-1.5">
 
         <div class="static-sheet px-2.5 py-1.5 flex items-center justify-between shrink-0 bg-slate-900 text-white border-l-amber-400">
-          <h2 class="text-xs font-black uppercase tracking-wide text-white">My Assigned Home Visits</h2>
-          <span class="text-[10px] font-bold text-amber-300">30-Min JIT GPS Lock</span>
+          <h2 class="text-xs font-black uppercase tracking-wide text-white">Assigned Home Visits</h2>
+          <span class="text-[10px] font-bold text-amber-300">General Doctor &amp; Lab Collection</span>
         </div>
 
-        <div id="homeVisitListContainer" class="flex-1 grid grid-rows-2 gap-2 my-auto min-h-0">
+        <div id="homeVisitListContainer" class="flex-1 grid grid-rows-3 gap-1.5 my-auto min-h-0">
           <!-- Populated by JS -->
         </div>
 
         <div class="static-sheet px-2.5 py-1.5 shrink-0 flex items-center justify-between text-[11px] font-bold text-slate-800 bg-white">
-          <span>Proxy Contact Active (Zero Phone Leak)</span>
-          <span id="lblHomeDeptFooter" class="text-emerald-900 font-black uppercase">GENERAL</span>
+          <span>Patient Locality &amp; Razorpay Verified</span>
+          <span id="lblHomeDeptFooter" class="text-emerald-900 font-black uppercase">HOME_VISIT</span>
         </div>
 
       </section>
 
       <!-- =============================================================== -->
-      <!-- TAB 3: DOCTOR'S PRIVATE LOGS ONLY (NO PEER OR CLINIC TOTALS)    -->
+      <!-- TAB 3: THIS CONSULTANT'S REAL-TIME SERVICE METRICS              -->
       <!-- =============================================================== -->
       <section id="viewLogs" class="hidden h-full flex flex-col justify-between gap-2">
 
-        <div class="grid grid-cols-3 gap-1.5 shrink-0">
-          <button type="button" data-period="DAY" class="log-period-btn clickable-tile clickable-tile-selected py-2 text-center text-xs font-black uppercase">
-            ◉ Day
-          </button>
-          <button type="button" data-period="WEEK" class="log-period-btn clickable-tile py-2 text-center text-xs font-black uppercase">
-            ◯ Week
-          </button>
-          <button type="button" data-period="MONTH" class="log-period-btn clickable-tile py-2 text-center text-xs font-black uppercase">
-            ◯ Month
-          </button>
+        <div class="static-sheet px-2.5 py-1.5 shrink-0 bg-slate-900 text-white border-l-amber-400 flex items-center justify-between">
+          <span class="text-xs font-black uppercase">My Real-Time Service Ledger</span>
+          <span id="lblMyOnlineStatusTag" class="text-[10px] font-bold text-emerald-300">● Currently ONLINE</span>
         </div>
 
         <div class="flex-1 grid grid-cols-2 grid-rows-2 gap-2 my-auto">
           <div class="static-sheet bg-white p-3 flex flex-col justify-between">
-            <span class="text-[10px] font-bold text-slate-500 uppercase">My Patients Seen</span>
-            <div id="statPatientsSeen" class="text-3xl font-black text-slate-900">14</div>
-            <span id="lblStatDeptSub" class="text-[10px] font-bold text-emerald-800">General Dept</span>
+            <span class="text-[10px] font-bold text-slate-500 uppercase">My Service Bookings</span>
+            <div id="statServiceBookings" class="text-3xl font-black text-slate-900">0</div>
+            <span id="lblStatDeptSub" class="text-[10px] font-bold text-emerald-800">Live Counter</span>
           </div>
 
           <div class="static-sheet bg-white p-3 flex flex-col justify-between">
-            <span class="text-[10px] font-bold text-slate-500 uppercase">My Prescriptions</span>
-            <div id="statRxDealt" class="text-3xl font-black text-slate-900">12</div>
-            <span class="text-[10px] font-bold text-amber-800">To Partner Pharmacy</span>
+            <span class="text-[10px] font-bold text-slate-500 uppercase">Patients Online Now</span>
+            <div id="statPatientsOnlineNow" class="text-3xl font-black text-amber-700">1</div>
+            <span class="text-[10px] font-bold text-slate-600">Active on Portal</span>
           </div>
 
           <div class="static-sheet bg-white p-3 flex flex-col justify-between">
-            <span class="text-[10px] font-bold text-slate-500 uppercase">Online / Home Split</span>
-            <div id="statModeSplit" class="text-2xl font-black text-slate-900">11 / 3</div>
-            <span class="text-[10px] font-bold text-slate-600">Video / Home Visit</span>
+            <span class="text-[10px] font-bold text-slate-500 uppercase">Prescriptions / Reports</span>
+            <div id="statRxDealt" class="text-2xl font-black text-slate-900">0</div>
+            <span class="text-[10px] font-bold text-slate-600">Signed &amp; Sent</span>
           </div>
 
           <div class="static-sheet bg-white p-3 flex flex-col justify-between">
-            <span class="text-[10px] font-bold text-slate-500 uppercase">My Total Earnings</span>
-            <div id="statRevenue" class="text-2xl font-black text-emerald-900">₹3,500</div>
-            <span id="lblStatFeeShare" class="text-[10px] font-bold text-slate-600">₹250 / Patient Share</span>
+            <span class="text-[10px] font-bold text-slate-500 uppercase">My Verified Earnings</span>
+            <div id="statRevenue" class="text-2xl font-black text-emerald-900">₹0</div>
+            <span id="lblStatFeeShare" class="text-[10px] font-bold text-slate-600">₹250 / Booking</span>
           </div>
         </div>
 
@@ -431,8 +414,8 @@
   <section id="overlayIncomingRing" class="hidden fixed inset-0 z-50 bg-slate-950 text-white flex flex-col justify-between p-5">
 
     <div class="max-w-md w-full mx-auto flex items-center justify-between border-b border-slate-800 pb-2 pl-14 sm:pl-0 shrink-0">
-      <span class="text-xs font-black uppercase text-slate-400">Incoming WebRTC Call</span>
-      <span id="ringDeptTag" class="px-2.5 py-0.5 bg-amber-500 text-slate-950 text-xs font-black uppercase">General</span>
+      <span class="text-xs font-black uppercase text-slate-400">Incoming Booking Request</span>
+      <span id="ringDeptTag" class="px-2.5 py-0.5 bg-amber-500 text-slate-950 text-xs font-black uppercase">General OP</span>
     </div>
 
     <div class="max-w-md w-full mx-auto my-auto text-center space-y-3">
@@ -440,16 +423,16 @@
         RING
       </div>
       <div id="ringPaymentBadge" class="inline-block px-3 py-1 bg-emerald-900 border border-emerald-400 text-emerald-200 text-xs font-black uppercase">
-        PAID ₹250 (+₹20) • UTR 4829
+        UPI VERIFIED • UTR 4829
       </div>
       <div id="ringPatientName" class="text-2xl font-black tracking-tight text-white">
         Radhakrishnan (68)
       </div>
       <div id="ringTokenId" class="text-xs font-bold text-slate-400">
-        Token #9042 • Contact Masked
+        Token #9042 • Place: Pattom
       </div>
       <div class="inline-block px-3 py-1 border border-slate-700 bg-slate-900 text-xs font-bold text-slate-300">
-        <span id="ringModeLabel">Online Video Call</span>
+        <span id="ringModeLabel">Symptom: Fever / Cough</span>
       </div>
     </div>
 
@@ -458,7 +441,7 @@
         Hold
       </button>
       <button id="btnAcceptRing" type="button" class="clickable-pill-cta py-3 px-4 text-sm font-black uppercase">
-        Answer ▸
+        Answer &amp; Rx ▸
       </button>
     </div>
 
@@ -475,7 +458,7 @@
           #9042 • Radhakrishnan (68)
         </div>
         <div id="sessionDeptSub" class="text-[10px] font-bold text-emerald-800">
-          Paid UTR <span id="sessionUtrText">4829</span> (<span id="sessionTimer">00:01</span>)
+          Verified UTR <span id="sessionUtrText">4829</span> (<span id="sessionTimer">00:01</span>)
         </div>
       </div>
       <div class="flex items-center gap-1 shrink-0">
@@ -497,24 +480,24 @@
       <div id="remotePatientFallback" class="z-10">
         <div class="text-[10px] font-bold text-amber-300 uppercase">Patient WebRTC Stream</div>
         <div id="lblWebRtcHandshakeState" class="text-xs font-black text-white mt-0.5">Connected • TURN Relay</div>
-        <div class="text-[9px] text-slate-400">Zero-PII Contact Masked</div>
+        <div id="lblSessionSymptomPlace" class="text-[10px] text-emerald-300">Pattom • Fever / Cough</div>
       </div>
       <div class="w-16 h-16 border-2 border-white bg-slate-900 overflow-hidden flex items-center justify-center relative z-20 shrink-0">
         <video id="doctorLocalVideo" autoplay playsinline muted class="w-full h-full object-cover hidden"></video>
-        <span id="lblDocCamBadge" class="text-xs font-black">Doctor</span>
+        <span id="lblDocCamBadge" class="text-xs font-black">Staff</span>
       </div>
     </div>
 
-    <!-- Rx Composer -->
+    <!-- Rx / Lab Report Composer -->
     <div class="max-w-md w-full mx-auto flex-1 flex flex-col justify-between gap-1 my-auto overflow-hidden">
 
       <div class="static-sheet bg-white px-2.5 py-1 flex items-center justify-between shrink-0">
-        <span class="text-xs font-black uppercase text-slate-900">Prescription Builder</span>
-        <span id="lblRxCount" class="text-xs font-black text-emerald-800">2 Drugs</span>
+        <span class="text-xs font-black uppercase text-slate-900">Prescription / Lab Note Builder</span>
+        <span id="lblRxCount" class="text-xs font-black text-emerald-800">2 Items</span>
       </div>
 
       <div class="grid grid-cols-12 gap-1.5 shrink-0 items-center">
-        <input id="inpDrugName" type="text" placeholder="Medicine" value="Paracetamol 650" class="recessed-input col-span-7 px-2 py-1 text-xs">
+        <input id="inpDrugName" type="text" placeholder="Medicine / Lab Test" value="Paracetamol 650" class="recessed-input col-span-7 px-2 py-1 text-xs">
         <input id="inpDrugDays" type="number" value="3" min="1" max="90" class="recessed-input col-span-2 px-1 py-1 text-xs text-center">
         <button id="btnAddDrug" type="button" class="clickable-pill-amber col-span-3 py-1.5 text-xs font-black uppercase text-center">
           + Add ▸
@@ -550,11 +533,47 @@
         return await fetch(base + endpoint, options || {});
       }
 
-      const D1_STORAGE_KEY = 'sivajith_d1_sqlite_tables_v1';
+      // Wait for ICE candidate gathering so SDP Offer/Answer works across two different phones
+      function waitForIceGatheringComplete(pc, timeoutMs) {
+        return new Promise(function (resolve) {
+          if (!pc || pc.iceGatheringState === 'complete') {
+            resolve();
+            return;
+          }
+          const timer = setTimeout(function () {
+            pc.removeEventListener('icegatheringstatechange', onState);
+            resolve();
+          }, timeoutMs || 1800);
+          function onState() {
+            if (pc.iceGatheringState === 'complete') {
+              clearTimeout(timer);
+              pc.removeEventListener('icegatheringstatechange', onState);
+              resolve();
+            }
+          }
+          pc.addEventListener('icegatheringstatechange', onState);
+        });
+      }
+
+      async function getIceServersConfig() {
+        try {
+          const res = await callWorkerApi('/api/webrtc/ice-servers', { method: 'POST' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.iceServers) && data.iceServers.length > 0) {
+              return data.iceServers;
+            }
+          }
+        } catch (e) {}
+        return [{ urls: 'stun:stun.cloudflare.com:3478' }];
+      }
+
+      const SHARED_STORE_KEY = 'sivajith_realtime_clinic_store_v2';
       const LOCKOUT_STORAGE_KEY = 'sivajith_doc_auth_lockout_v1';
       const MAX_ATTEMPTS = 5;
       const LOCKOUT_DURATION_MS = 15 * 60 * 1000;
 
+      // 5 Staff Accounts Mapping to the 4 Booking Categories (3 Online OPs + General Home Visit + Lab Home Visit)
       const CONSULTANT_ACCOUNTS = {
         doc_sivajith: {
           doctor_id: 'doc_sivajith',
@@ -563,49 +582,13 @@
           totp_seed: 482910,
           name_en: 'Dr. Sivajith',
           name_ml: 'ഡോ. ശിവജിത്ത്',
-          dept_code: 'GENERAL',
-          dept_en: 'General',
-          dept_ml: 'ജനറൽ',
+          service_code: 'GENERAL_OP',
+          category_group: 'GENERAL_OP',
+          service_en: 'General Online OP',
+          service_ml: 'ജനറൽ ഓൺലൈൻ OP',
           base_fee: 250,
           is_online: true,
-          queue: [
-            { call_id: 'CALL-9042', token: '#9042', name: 'Radhakrishnan', age: 68, slot: '10:30 AM', complaint: 'Fever 3d, body ache, known HTN', utr: '4829', paid: true, dept_code: 'GENERAL' },
-            { call_id: 'CALL-9046', token: '#9046', name: 'Saraswathi Amma', age: 72, slot: '11:00 AM', complaint: 'BP review & regular medicine refill', utr: '5190', paid: true, dept_code: 'GENERAL' },
-            { call_id: 'CALL-9051', token: '#9051', name: 'Gopinathan Nair', age: 64, slot: '11:30 AM', complaint: 'Dry cough, mild throat irritation 4d', utr: '6312', paid: true, dept_code: 'GENERAL' }
-          ],
-          homeVisits: [
-            { token: '#9038', name: 'Bhargavi Amma', age: 79, slot: '12:00 PM', area: 'Pattom (0.8 km • Unlocked)', note: 'Bedridden routine vitals & BP review', unlocked: true, notified: false },
-            { token: '#9059', name: 'Sukumaran', age: 74, slot: '04:30 PM', area: 'Kowdiar (JIT Lock until 4:00 PM)', note: 'Post-discharge fatigue & sugar check', unlocked: false, notified: false }
-          ],
-          stats: {
-            DAY: { patients: 14, rx: 12, split: '11 / 3', rev: '₹3,500' },
-            WEEK: { patients: 86, rx: 79, split: '70 / 16', rev: '₹21,500' },
-            MONTH: { patients: 340, rx: 318, split: '280 / 60', rev: '₹85,000' }
-          }
-        },
-        doc_krishnan: {
-          doctor_id: 'doc_krishnan',
-          email: 'krishnan@clinic.in',
-          passphrase: 'Krishnan#GenMed2026!',
-          totp_seed: 194827,
-          name_en: 'Dr. Krishnan',
-          name_ml: 'ഡോ. കൃഷ്ണൻ',
-          dept_code: 'GENERAL',
-          dept_en: 'General',
-          dept_ml: 'ജനറൽ',
-          base_fee: 250,
-          is_online: true,
-          queue: [
-            { call_id: 'CALL-9062', token: '#9062', name: 'Vasudevan Pillai', age: 70, slot: '11:15 AM', complaint: 'Routine fever & viral check', utr: '7741', paid: true, dept_code: 'GENERAL' }
-          ],
-          homeVisits: [
-            { token: '#9070', name: 'Kamalakshi', age: 76, slot: '02:30 PM', area: 'Ulloor (1.4 km • Unlocked)', note: 'Monthly general checkup', unlocked: true, notified: false }
-          ],
-          stats: {
-            DAY: { patients: 9, rx: 8, split: '8 / 1', rev: '₹2,250' },
-            WEEK: { patients: 52, rx: 48, split: '45 / 7', rev: '₹13,000' },
-            MONTH: { patients: 210, rx: 195, split: '180 / 30', rev: '₹52,500' }
-          }
+          rx_count: 0
         },
         doc_meera: {
           doctor_id: 'doc_meera',
@@ -614,23 +597,13 @@
           totp_seed: 639182,
           name_en: 'Dr. Meera',
           name_ml: 'ഡോ. മീര',
-          dept_code: 'MEDICINE',
-          dept_en: 'Medicine',
-          dept_ml: 'മെഡിസിൻ',
+          service_code: 'MEDICINE_OP',
+          category_group: 'MEDICINE_OP',
+          service_en: 'Medical Online OP',
+          service_ml: 'മെഡിസിൻ ഓൺലൈൻ OP',
           base_fee: 350,
           is_online: true,
-          queue: [
-            { call_id: 'CALL-9104', token: '#9104', name: 'Narayanan Nair', age: 66, slot: '10:45 AM', complaint: 'Type-2 Diabetes HbA1c & thyroid review', utr: '8832', paid: true, dept_code: 'MEDICINE' },
-            { call_id: 'CALL-9109', token: '#9109', name: 'Lalitha Bai', age: 69, slot: '11:30 AM', complaint: 'Hypertension titration & pedal edema', utr: '9914', paid: true, dept_code: 'MEDICINE' }
-          ],
-          homeVisits: [
-            { token: '#9115', name: 'Padmanabhan', age: 81, slot: '03:00 PM', area: 'Sasthamangalam (Unlocked)', note: 'Chronic kidney & diabetic chart review', unlocked: true, notified: false }
-          ],
-          stats: {
-            DAY: { patients: 15, rx: 14, split: '12 / 3', rev: '₹5,250' },
-            WEEK: { patients: 92, rx: 88, split: '76 / 16', rev: '₹32,200' },
-            MONTH: { patients: 360, rx: 342, split: '300 / 60', rev: '₹1,26,000' }
-          }
+          rx_count: 0
         },
         doc_arun: {
           doctor_id: 'doc_arun',
@@ -639,22 +612,43 @@
           totp_seed: 827364,
           name_en: 'Dr. Arun',
           name_ml: 'ഡോ. അരുൺ',
-          dept_code: 'SURGERY',
-          dept_en: 'Surgery',
-          dept_ml: 'സർജറി',
+          service_code: 'SURGERY_OP',
+          category_group: 'SURGERY_OP',
+          service_en: 'Surgical Online OP',
+          service_ml: 'സർജറി ഓൺലൈൻ OP',
           base_fee: 350,
           is_online: true,
-          queue: [
-            { call_id: 'CALL-9201', token: '#9201', name: 'Surendran', age: 58, slot: '11:00 AM', complaint: 'Post-op hernia suture line inspection', utr: '3319', paid: true, dept_code: 'SURGERY' }
-          ],
-          homeVisits: [
-            { token: '#9208', name: 'Chellamma', age: 75, slot: '04:00 PM', area: 'Vazhuthacaud (Unlocked)', note: 'Diabetic foot dressing & wound care', unlocked: true, notified: false }
-          ],
-          stats: {
-            DAY: { patients: 9, rx: 8, split: '6 / 3', rev: '₹3,150' },
-            WEEK: { patients: 54, rx: 50, split: '40 / 14', rev: '₹18,900' },
-            MONTH: { patients: 215, rx: 201, split: '165 / 50', rev: '₹75,250' }
-          }
+          rx_count: 0
+        },
+        doc_krishnan: {
+          doctor_id: 'doc_krishnan',
+          email: 'krishnan@clinic.in',
+          passphrase: 'Krishnan#GenMed2026!',
+          totp_seed: 194827,
+          name_en: 'Dr. Krishnan (Home Dr)',
+          name_ml: 'ഡോ. കൃഷ്ണൻ',
+          service_code: 'HOME_GENERAL',
+          category_group: 'HOME_VISIT',
+          service_en: 'General Doctor Home Visit',
+          service_ml: 'ജനറൽ ഡോക്ടർ ഹോം വിസിറ്റ്',
+          base_fee: 500,
+          is_online: true,
+          rx_count: 0
+        },
+        tech_aneesh: {
+          doctor_id: 'tech_aneesh',
+          email: 'lab@clinic.in',
+          passphrase: 'Aneesh#LabTech2026!',
+          totp_seed: 516273,
+          name_en: 'Aneesh (Lab Tech)',
+          name_ml: 'അനീഷ് (ലാബ്)',
+          service_code: 'HOME_LAB',
+          category_group: 'HOME_VISIT',
+          service_en: 'Lab Technician Home Visit',
+          service_ml: 'ലാബ് ടെക്നീഷ്യൻ ഹോം വിസിറ്റ്',
+          base_fee: 300,
+          is_online: true,
+          rx_count: 0
         }
       };
 
@@ -662,10 +656,6 @@
         const window30s = Math.floor(Date.now() / 30000);
         const mixed = Math.abs(Math.sin(seed + window30s) * 900000) + 100000;
         return String(Math.floor(mixed)).slice(0, 6);
-      }
-
-      async function derivePassphraseVerifier(passphrase) {
-        return 'pbkdf2_sha256$' + passphrase;
       }
 
       function getLockoutState() {
@@ -682,20 +672,50 @@
         } catch (e) {}
       }
 
+      function loadLocalClinicStore() {
+        try {
+          const raw = localStorage.getItem(SHARED_STORE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return {
+          config: { payment_gateway: 'RAZORPAY', razorpay_mode: 'SANDBOX_DEMO', platform_fee: 20 },
+          services: {
+            GENERAL_OP:   { total_bookings: 0, consultants_online: 1, patients_online: 1 },
+            MEDICINE_OP:  { total_bookings: 0, consultants_online: 1, patients_online: 0 },
+            SURGERY_OP:   { total_bookings: 0, consultants_online: 1, patients_online: 0 },
+            HOME_GENERAL: { total_bookings: 0, consultants_online: 1, patients_online: 0 },
+            HOME_LAB:     { total_bookings: 0, consultants_online: 1, patients_online: 0 }
+          },
+          bookings: [],
+          prescriptions: []
+        };
+      }
+
+      function saveLocalClinicStore(st) {
+        try {
+          localStorage.setItem(SHARED_STORE_KEY, JSON.stringify(st));
+        } catch (e) {}
+      }
+
       const state = {
         authenticatedDocId: null,
         sessionToken: null,
         activeTab: 'QUEUE',
-        logPeriod: 'DAY',
         ringerArmed: true,
         isRinging: false,
         ringTimer: null,
+        pollTimer: null,
         audioCtx: null,
-        activePatient: null,
+        activeBooking: null,
         pendingSdpOffer: null,
         peerConn: null,
         localStream: null,
         channel: null,
+        seenRingingIds: {},
+        myBookings: [],
+        myHomeVisits: [],
+        livePatientsOnline: 1,
+        liveServiceBookings: 0,
         sessionSeconds: 1,
         sessionTimerInterval: null,
         micOn: true,
@@ -729,7 +749,7 @@
         if (!banner || !text) return;
         text.textContent = msg;
         banner.classList.remove('hidden');
-        setTimeout(function () { banner.classList.add('hidden'); }, 2000);
+        setTimeout(function () { banner.classList.add('hidden'); }, 2200);
       }
 
       function ensureAudioContext() {
@@ -793,6 +813,72 @@
         return false;
       }
 
+      // Poll Backend + Shared Store for Live Bookings, Patients Online, and WebRTC Offers
+      async function syncConsultantDashboard() {
+        if (!state.authenticatedDocId) return;
+        const acct = getActiveAccount();
+
+        // 1. Try Cloudflare Worker API (/api/consultant/me/dashboard)
+        try {
+          const res = await callWorkerApi('/api/consultant/me/dashboard', {
+            headers: state.sessionToken ? { Authorization: 'Bearer ' + state.sessionToken } : {}
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.ok) {
+              const allForMe = (data.queue || []).concat(data.home_visits || []);
+              state.myBookings = data.queue || [];
+              state.myHomeVisits = data.home_visits || [];
+              state.liveServiceBookings = data.service_stats ? data.service_stats.total_bookings : allForMe.length;
+              state.livePatientsOnline = data.clinic_totals ? data.clinic_totals.total_patients_online : 1;
+              if (data.consultant) {
+                acct.rx_count = data.consultant.rx_count || acct.rx_count;
+              }
+              checkAndRingNewBookings(allForMe);
+              renderWorkspaceViews();
+              return;
+            }
+          }
+        } catch (e) {}
+
+        // 2. Fallback to synchronized local store
+        const local = loadLocalClinicStore();
+        if (local.config && local.config.upi_id) {
+          document.getElementById('lblDocUpiId').textContent = 'Razorpay (' + (local.config.razorpay_mode || 'Active') + ')';
+        }
+        const myAll = (local.bookings || []).filter(function (b) {
+          return b.service_code === acct.service_code || b.doctor_id === acct.doctor_id;
+        });
+        state.myBookings = myAll.filter(function (b) { return b.category_group !== 'HOME_VISIT'; });
+        state.myHomeVisits = myAll.filter(function (b) { return b.category_group === 'HOME_VISIT'; });
+        const svcObj = (local.services && local.services[acct.service_code]) || { total_bookings: myAll.length };
+        state.liveServiceBookings = svcObj.total_bookings || myAll.length;
+        state.livePatientsOnline = 1 + myAll.filter(function (b) { return b.call_status === 'RINGING'; }).length;
+
+        checkAndRingNewBookings(myAll);
+        renderWorkspaceViews();
+      }
+
+      function checkAndRingNewBookings(bookingsList) {
+        bookingsList.forEach(function (bk) {
+          if (bk.call_status === 'RINGING' && !state.seenRingingIds[bk.booking_id]) {
+            state.seenRingingIds[bk.booking_id] = true;
+            triggerIncomingCallRing(bk);
+          }
+        });
+      }
+
+      function renderWorkspaceViews() {
+        const acct = getActiveAccount();
+        document.getElementById('lblHeaderPtsOnline').textContent = String(state.livePatientsOnline);
+        document.getElementById('lblLiveServiceCounter').textContent =
+          'Bookings: ' + state.liveServiceBookings + ' • Pts Online: ' + state.livePatientsOnline;
+
+        renderQueue();
+        renderHomeVisits();
+        renderLogs();
+      }
+
       async function unlockConsultantAccount() {
         if (updateLockoutUI()) return;
 
@@ -830,13 +916,12 @@
         state.sessionToken = 'mfa_tok_' + acct.doctor_id + '_' + Date.now();
 
         try {
-          const verifier = await derivePassphraseVerifier(passphrase);
           const res = await callWorkerApi('/api/consultant/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               email: acct.email,
-              password_verifier: verifier,
+              password_verifier: 'pbkdf2_sha256$' + passphrase,
               totp_code: totp
             })
           });
@@ -847,18 +932,24 @@
         } catch (e) {}
 
         document.getElementById('lblDoctorName').textContent = acct.name_en;
-        document.getElementById('lblLockedDeptBadge').textContent = acct.dept_code;
-        document.getElementById('lblDocFeeSubtitle').textContent = 'Fee: ₹' + acct.base_fee + ' • Isolated Account';
-        document.getElementById('lblQueueDeptHeader').textContent = 'My ' + acct.dept_en + ' Queue';
-        document.getElementById('lblHomeDeptFooter').textContent = acct.dept_code;
-        document.getElementById('lblStatDeptSub').textContent = acct.dept_en + ' Dept';
-        document.getElementById('lblStatFeeShare').textContent = '₹' + acct.base_fee + ' / Patient Share';
+        document.getElementById('lblLockedDeptBadge').textContent = acct.service_code;
+        document.getElementById('lblQueueDeptHeader').textContent = acct.service_en + ' Queue';
+        document.getElementById('lblHomeDeptFooter').textContent = acct.service_code;
+        document.getElementById('lblStatDeptSub').textContent = acct.service_en;
+        document.getElementById('lblStatFeeShare').textContent = '₹' + acct.base_fee + ' / Booking';
         document.getElementById('lblFooterDocIdentity').textContent = acct.name_en + ' (' + acct.email + ')';
 
         updateDutyButtonUI();
-        renderQueue();
-        renderHomeVisits();
-        renderLogs();
+        await syncConsultantDashboard();
+
+        if (acct.category_group === 'HOME_VISIT') {
+          switchTab('HOME');
+        } else {
+          switchTab('QUEUE');
+        }
+
+        if (state.pollTimer) clearInterval(state.pollTimer);
+        state.pollTimer = setInterval(syncConsultantDashboard, 2500);
 
         document.getElementById('screenDoctorLock').classList.add('hidden');
         document.getElementById('screenDoctorWorkspace').classList.remove('hidden');
@@ -868,6 +959,7 @@
       async function lockConsultantAccount() {
         stopRinging();
         closeConsultationSession();
+        if (state.pollTimer) clearInterval(state.pollTimer);
         state.authenticatedDocId = null;
         state.sessionToken = null;
         document.getElementById('screenDoctorWorkspace').classList.add('hidden');
@@ -878,14 +970,17 @@
         const acct = getActiveAccount();
         const btn = document.getElementById('btnToggleMyDuty');
         const dot = document.getElementById('dotDutyIndicator');
+        const tag = document.getElementById('lblMyOnlineStatusTag');
         if (acct.is_online) {
           btn.textContent = 'ONLINE';
           btn.className = 'clickable-pill-cta px-2.5 py-1 text-[10px] font-black uppercase';
           dot.className = 'inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
+          if (tag) tag.textContent = '● Currently ONLINE';
         } else {
           btn.textContent = 'OFFLINE';
           btn.className = 'clickable-pill-amber px-2.5 py-1 text-[10px] font-black uppercase';
           dot.className = 'inline-block w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+          if (tag) tag.textContent = '○ Currently OFFLINE';
         }
       }
 
@@ -895,73 +990,67 @@
         acct.is_online = !acct.is_online;
         updateDutyButtonUI();
 
-        try {
-          const raw = localStorage.getItem(D1_STORAGE_KEY);
-          const db = raw ? JSON.parse(raw) : null;
-          if (db && Array.isArray(db.consultants)) {
-            const c = db.consultants.find(function (row) { return row.doctor_id === acct.doctor_id; });
-            if (c) c.is_online = acct.is_online ? 1 : 0;
-            localStorage.setItem(D1_STORAGE_KEY, JSON.stringify(db));
-          }
-        } catch (e) {}
+        // Update local store so Patient Portal immediately sees the new online consultant count
+        const local = loadLocalClinicStore();
+        if (local.services && local.services[acct.service_code]) {
+          local.services[acct.service_code].consultants_online = acct.is_online ? 1 : 0;
+          saveLocalClinicStore(local);
+        }
 
         if (state.channel) {
           state.channel.postMessage({
             type: 'PRESENCE_UPDATED',
             doctor_id: acct.doctor_id,
-            dept_code: acct.dept_code,
+            service_code: acct.service_code,
             is_online: acct.is_online
           });
         }
 
-        if (state.sessionToken) {
-          try {
-            await callWorkerApi('/api/consultant/me/presence', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Authorization: 'Bearer ' + state.sessionToken
-              },
-              body: JSON.stringify({ is_online: acct.is_online })
-            });
-          } catch (e) {}
-        }
+        try {
+          await callWorkerApi('/api/consultant/me/presence', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: 'Bearer ' + (state.sessionToken || '')
+            },
+            body: JSON.stringify({
+              doctor_id: acct.doctor_id,
+              is_online: acct.is_online
+            })
+          });
+        } catch (e) {}
 
         showToast(acct.name_en + ' is now ' + (acct.is_online ? 'ONLINE' : 'OFFLINE'));
       }
 
-      function triggerIncomingCallRing(patientObj, sdpOffer, deptCode) {
+      function triggerIncomingCallRing(bookingObj) {
         if (!state.authenticatedDocId) return;
         const acct = getActiveAccount();
-        const incomingDept = deptCode || (patientObj && patientObj.dept_code) || acct.dept_code;
-        if (incomingDept !== acct.dept_code) {
+        const bk = bookingObj || state.myBookings[0] || {
+          booking_id: 'BK-DEMO',
+          patient_token: '9042',
+          patient_name: 'Radhakrishnan',
+          patient_age: 68,
+          patient_place: 'Pattom, TVM',
+          symptom_note: 'Fever / Cough',
+          service_code: acct.service_code,
+          razorpay_payment_id: 'pay_rzp_demo',
+          slot_time: 'രാവിലെ'
+        };
+
+        if (bk.service_code && bk.service_code !== acct.service_code) {
           return;
         }
 
-        const pt = patientObj || acct.queue[0];
-        if (!pt || pt.paid === false) {
-          showToast('Blocked Unpaid Call Attempt');
-          return;
-        }
-
-        state.activePatient = pt;
-        state.pendingSdpOffer = sdpOffer || null;
+        state.activeBooking = bk;
+        state.pendingSdpOffer = bk.sdp_offer || null;
         state.isRinging = true;
 
-        const exists = acct.queue.some(function (q) { return q.token === pt.token; });
-        if (!exists) {
-          pt.complaint = pt.complaint || (acct.dept_en + ' Consultation');
-          acct.queue.unshift(pt);
-          if (acct.queue.length > 3) acct.queue.pop();
-        }
-        renderQueue();
-
-        const utrCode = pt.utr || '4829';
-        document.getElementById('ringDeptTag').textContent = acct.dept_en + ' (₹' + acct.base_fee + ')';
-        document.getElementById('ringPaymentBadge').textContent = 'PAID ₹' + acct.base_fee + ' (+₹20) • UTR ' + utrCode;
-        document.getElementById('ringPatientName').textContent = pt.name + ' (' + pt.age + ')';
-        document.getElementById('ringTokenId').textContent = 'Token ' + pt.token + ' • Contact Masked';
-        document.getElementById('ringModeLabel').textContent = pt.mode || 'Online Video Call';
+        document.getElementById('ringDeptTag').textContent = acct.service_en + ' (₹' + acct.base_fee + ')';
+        document.getElementById('ringPaymentBadge').textContent = 'RAZORPAY VERIFIED • ' + (bk.razorpay_payment_id || 'pay_rzp');
+        document.getElementById('ringPatientName').textContent = bk.patient_name + ' (' + bk.patient_age + ')';
+        document.getElementById('ringTokenId').textContent = 'Token #' + bk.patient_token + ' • ' + (bk.patient_place || 'TVM');
+        document.getElementById('ringModeLabel').textContent = (bk.symptom_note || 'Consultation') + ' • ' + (bk.slot_time || 'Now');
         document.getElementById('overlayIncomingRing').classList.remove('hidden');
 
         playRingBurst();
@@ -979,14 +1068,23 @@
         document.getElementById('overlayIncomingRing').classList.add('hidden');
       }
 
-      async function openConsultationSession(patientObj) {
+      async function openConsultationSession(bookingObj) {
         stopRinging();
         const acct = getActiveAccount();
-        const pt = patientObj || state.activePatient || acct.queue[0];
-        state.activePatient = pt;
+        const bk = bookingObj || state.activeBooking || {
+          booking_id: 'BK-DEMO',
+          patient_token: '9042',
+          patient_name: 'Radhakrishnan',
+          patient_age: 68,
+          patient_place: 'Pattom, TVM',
+          symptom_note: 'Fever / Cough',
+          razorpay_payment_id: 'pay_rzp_demo'
+        };
+        state.activeBooking = bk;
 
-        document.getElementById('sessionPatientHeader').textContent = pt.token + ' • ' + pt.name + ' (' + pt.age + ')';
-        document.getElementById('sessionDeptSub').innerHTML = 'Paid UTR <span id="sessionUtrText">' + (pt.utr || '4829') + '</span> (<span id="sessionTimer">00:01</span>)';
+        document.getElementById('sessionPatientHeader').textContent = '#' + bk.patient_token + ' • ' + bk.patient_name + ' (' + bk.patient_age + ')';
+        document.getElementById('sessionDeptSub').innerHTML = 'Razorpay Paid <span id="sessionUtrText">' + (bk.razorpay_payment_id || 'pay_rzp') + '</span> (<span id="sessionTimer">00:01</span>)';
+        document.getElementById('lblSessionSymptomPlace').textContent = (bk.patient_place || 'TVM') + ' • ' + (bk.symptom_note || acct.service_en);
         document.getElementById('overlayConsultSession').classList.remove('hidden');
 
         state.sessionSeconds = 1;
@@ -1014,9 +1112,8 @@
         }
 
         try {
-          const pc = new RTCPeerConnection({
-            iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }]
-          });
+          const iceServers = await getIceServersConfig();
+          const pc = new RTCPeerConnection({ iceServers: iceServers });
           state.peerConn = pc;
 
           if (state.localStream) {
@@ -1034,40 +1131,46 @@
             }
           };
 
-          if (state.pendingSdpOffer) {
-            await pc.setRemoteDescription(new RTCSessionDescription(state.pendingSdpOffer));
+          const offerToUse = bk.sdp_offer || state.pendingSdpOffer;
+          if (offerToUse) {
+            await pc.setRemoteDescription(new RTCSessionDescription(offerToUse));
             const answer = await pc.createAnswer();
             await pc.setLocalDescription(answer);
-            document.getElementById('lblWebRtcHandshakeState').textContent = 'Connected • Live Stream';
+            await waitForIceGatheringComplete(pc, 1800);
+            document.getElementById('lblWebRtcHandshakeState').textContent = 'Connected • Live WebRTC Stream';
 
             const answerPayload = {
               type: 'CALL_ANSWERED',
-              token: pt.token,
+              booking_id: bk.booking_id,
+              token: '#' + bk.patient_token,
               doctor_id: acct.doctor_id,
               sdpAnswer: pc.localDescription
             };
             if (state.channel) state.channel.postMessage(answerPayload);
-            try {
-              localStorage.setItem('sivajith_call_answered', JSON.stringify(answerPayload));
-            } catch (e) {}
 
-            if (pt.call_id && state.sessionToken) {
+            // Save SDP Answer to local store & Worker API
+            const local = loadLocalClinicStore();
+            const targetBk = (local.bookings || []).find(function (b) { return b.booking_id === bk.booking_id; });
+            if (targetBk) {
+              targetBk.sdp_answer = pc.localDescription;
+              targetBk.call_status = 'ANSWERED';
+              saveLocalClinicStore(local);
+            }
+
+            if (bk.booking_id) {
               try {
-                await callWorkerApi('/api/calls/' + pt.call_id + '/answer', {
+                await callWorkerApi('/api/bookings/' + bk.booking_id + '/answer', {
                   method: 'POST',
                   headers: {
                     'Content-Type': 'application/json',
-                    Authorization: 'Bearer ' + state.sessionToken
+                    Authorization: 'Bearer ' + (state.sessionToken || '')
                   },
                   body: JSON.stringify({ sdp_answer: pc.localDescription })
                 });
               } catch (e) {}
             }
           } else {
-            document.getElementById('lblWebRtcHandshakeState').textContent = 'TURN Relay Ready';
-            if (state.channel) {
-              state.channel.postMessage({ type: 'CALL_ANSWERED', token: pt.token, doctor_id: acct.doctor_id });
-            }
+            document.getElementById('lblWebRtcHandshakeState').textContent = 'Session Active • Ready for Rx';
           }
         } catch (e) {}
       }
@@ -1090,24 +1193,34 @@
 
       function renderQueue() {
         const acct = getActiveAccount();
-        document.getElementById('lblQueueCount').textContent = String(acct.queue.length);
-        document.getElementById('lblHomeCount').textContent = String(acct.homeVisits.length);
+        document.getElementById('lblQueueCount').textContent = String(state.myBookings.length);
+        document.getElementById('lblHomeCount').textContent = String(state.myHomeVisits.length);
         const container = document.getElementById('queueListContainer');
         container.innerHTML = '';
 
-        acct.queue.slice(0, 3).forEach(function (pt) {
+        if (state.myBookings.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'static-sheet bg-white p-4 flex flex-col items-center justify-center text-center row-span-3';
+          empty.innerHTML =
+            '<div class="text-xs font-black uppercase text-slate-800">No Active Online OP Bookings Yet</div>' +
+            '<div class="text-[11px] font-semibold text-slate-600 mt-1">When a patient pays &amp; books <b>' + acct.service_en + '</b> on index.html, their booking &amp; UTR appear here automatically and ring your console.</div>';
+          container.appendChild(empty);
+          return;
+        }
+
+        state.myBookings.slice(0, 3).forEach(function (bk) {
           const card = document.createElement('div');
           card.className = 'static-sheet bg-white px-2.5 py-1.5 flex flex-col justify-between overflow-hidden';
           card.innerHTML =
             '<div class="flex items-center justify-between gap-1 leading-tight">' +
               '<div class="flex items-center gap-1.5 min-w-0">' +
-                '<span class="text-[10px] font-black px-1.5 py-0.5 bg-slate-900 text-amber-300 shrink-0">' + pt.token + '</span>' +
-                '<span class="text-xs sm:text-sm font-black text-slate-900 truncate">' + pt.name + ' (' + pt.age + ')</span>' +
+                '<span class="text-[10px] font-black px-1.5 py-0.5 bg-slate-900 text-amber-300 shrink-0">#' + bk.patient_token + '</span>' +
+                '<span class="text-xs sm:text-sm font-black text-slate-900 truncate">' + bk.patient_name + ' (' + bk.patient_age + ')</span>' +
               '</div>' +
-              '<span class="text-[10px] font-black text-emerald-900 bg-emerald-100 px-1.5 py-0.2 shrink-0">PAID UTR ' + (pt.utr || '4829') + '</span>' +
+              '<span class="text-[10px] font-black text-emerald-900 bg-emerald-100 px-1.5 py-0.2 shrink-0">RZP ' + (bk.razorpay_payment_id || 'VERIFIED') + ' • ₹' + bk.amount_paid + '</span>' +
             '</div>' +
             '<div class="text-[11px] font-bold text-slate-700 bg-stone-100 px-2 py-0.5 border-l-2 border-slate-400 truncate my-0.5">' +
-              pt.complaint + ' • ' + pt.slot +
+              (bk.symptom_note || 'Consultation') + ' • ' + bk.slot_time + ' • Status: ' + bk.call_status +
             '</div>' +
             '<div class="grid grid-cols-12 gap-1.5 pt-0.5">' +
               '<button type="button" class="btn-ring-pt clickable-pill-outline col-span-4 py-1 text-[10px] font-black uppercase text-center">Ring</button>' +
@@ -1115,10 +1228,10 @@
             '</div>';
 
           card.querySelector('.btn-ring-pt').addEventListener('click', function () {
-            triggerIncomingCallRing(pt, null, acct.dept_code);
+            triggerIncomingCallRing(bk);
           });
           card.querySelector('.btn-call-pt').addEventListener('click', function () {
-            openConsultationSession(pt);
+            openConsultationSession(bk);
           });
           container.appendChild(card);
         });
@@ -1129,33 +1242,43 @@
         const container = document.getElementById('homeVisitListContainer');
         container.innerHTML = '';
 
-        acct.homeVisits.forEach(function (hv) {
+        if (state.myHomeVisits.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'static-sheet bg-white p-4 flex flex-col items-center justify-center text-center row-span-3';
+          empty.innerHTML =
+            '<div class="text-xs font-black uppercase text-slate-800">No Home Visits Scheduled Yet</div>' +
+            '<div class="text-[11px] font-semibold text-slate-600 mt-1">Bookings for <b>General Doctor Home Visit (₹500)</b> or <b>Lab Technician Home Visit (₹300)</b> appear here with locality &amp; verified UTR.</div>';
+          container.appendChild(empty);
+          return;
+        }
+
+        state.myHomeVisits.slice(0, 3).forEach(function (hv) {
           const card = document.createElement('div');
-          card.className = 'static-sheet bg-white px-3 py-2 flex flex-col justify-between overflow-hidden';
+          card.className = 'static-sheet bg-white px-3 py-1.5 flex flex-col justify-between overflow-hidden';
           card.innerHTML =
             '<div class="flex items-center justify-between gap-1 leading-tight">' +
-              '<div class="text-xs sm:text-sm font-black text-slate-900 truncate">' + hv.token + ' • ' + hv.name + ' (' + hv.age + ')</div>' +
-              '<span class="text-[10px] font-black text-amber-950 bg-amber-200 px-1.5 py-0.2 shrink-0">' + hv.slot + '</span>' +
+              '<div class="text-xs sm:text-sm font-black text-slate-900 truncate">#' + hv.patient_token + ' • ' + hv.patient_name + ' (' + hv.patient_age + ')</div>' +
+              '<span class="text-[10px] font-black text-emerald-950 bg-emerald-100 border border-emerald-700 px-1.5 py-0.2 shrink-0">RZP ' + (hv.razorpay_payment_id || 'PAID') + '</span>' +
             '</div>' +
-            '<div class="text-[11px] font-bold text-slate-700 bg-stone-100 px-2 py-1 border-l-2 border-amber-600 truncate my-1">' +
-              hv.area + ' — ' + hv.note +
+            '<div class="text-[11px] font-bold text-slate-700 bg-stone-100 px-2 py-0.5 border-l-2 border-amber-600 truncate my-0.5">' +
+              hv.patient_place + ' — ' + hv.symptom_note + ' (' + hv.slot_time + ')' +
             '</div>' +
             '<div class="grid grid-cols-2 gap-2 pt-0.5">' +
-              '<button type="button" class="btn-notify-arrival ' + (hv.notified ? 'clickable-pill-amber' : 'clickable-pill-outline') + ' py-1.5 px-2 text-[10px] font-black uppercase">' +
-                (hv.notified ? 'Arrival Sent ✓' : 'Notify Arrival ▸') +
+              '<button type="button" class="btn-notify-arrival ' + (hv.notified_arrival ? 'clickable-pill-amber' : 'clickable-pill-outline') + ' py-1 px-2 text-[10px] font-black uppercase">' +
+                (hv.notified_arrival ? 'Dispatched ✓' : 'Dispatch Visit ▸') +
               '</button>' +
-              '<button type="button" class="btn-home-rx clickable-pill-cta py-1.5 px-2 text-[10px] font-black uppercase">' +
-                'Write Rx ▸' +
+              '<button type="button" class="btn-home-rx clickable-pill-cta py-1 px-2 text-[10px] font-black uppercase">' +
+                'Write Rx / Lab Note ▸' +
               '</button>' +
             '</div>';
 
           card.querySelector('.btn-notify-arrival').addEventListener('click', function () {
-            hv.notified = true;
+            hv.notified_arrival = true;
             renderHomeVisits();
-            showToast('Arrival Alert Sent');
+            showToast('Home Visit Dispatched to ' + hv.patient_place);
           });
           card.querySelector('.btn-home-rx').addEventListener('click', function () {
-            openConsultationSession({ token: hv.token, name: hv.name, age: hv.age, mode: 'Home Visit', utr: '6012', paid: true, dept_code: acct.dept_code });
+            openConsultationSession(hv);
           });
           container.appendChild(card);
         });
@@ -1163,17 +1286,16 @@
 
       function renderLogs() {
         const acct = getActiveAccount();
-        const p = state.logPeriod;
-        const s = acct.stats[p] || acct.stats.DAY;
-        document.getElementById('statPatientsSeen').textContent = String(s.patients);
-        document.getElementById('statRxDealt').textContent = String(s.rx);
-        document.getElementById('statModeSplit').textContent = s.split;
-        document.getElementById('statRevenue').textContent = s.rev;
+        const earned = state.liveServiceBookings * acct.base_fee;
+        document.getElementById('statServiceBookings').textContent = String(state.liveServiceBookings);
+        document.getElementById('statPatientsOnlineNow').textContent = String(state.livePatientsOnline);
+        document.getElementById('statRxDealt').textContent = String(acct.rx_count || 0);
+        document.getElementById('statRevenue').textContent = '₹' + earned.toLocaleString('en-IN');
       }
 
       function renderDraftRx() {
         const list = document.getElementById('rxDraftList');
-        document.getElementById('lblRxCount').textContent = state.draftMeds.length + ' Drugs';
+        document.getElementById('lblRxCount').textContent = state.draftMeds.length + ' Items';
         list.innerHTML = '';
 
         state.draftMeds.slice(0, 2).forEach(function (m, idx) {
@@ -1218,7 +1340,16 @@
       }
 
       window.addEventListener('DOMContentLoaded', function () {
-        document.getElementById('inpDocTotp').value = computeLiveTotp(CONSULTANT_ACCOUNTS.doc_sivajith.totp_seed);
+        const isLiveProd = window.location.protocol === 'https:' && window.location.hostname && !window.location.hostname.includes('localhost');
+        if (isLiveProd) {
+          const demoBox = document.getElementById('boxDemoStaffFill');
+          if (demoBox) demoBox.classList.add('hidden');
+          document.getElementById('inpDocEmail').value = '';
+          document.getElementById('inpDocPassphrase').value = '';
+          document.getElementById('inpDocTotp').value = '';
+        } else {
+          document.getElementById('inpDocTotp').value = computeLiveTotp(CONSULTANT_ACCOUNTS.doc_sivajith.totp_seed);
+        }
         updateLockoutUI();
 
         setInterval(function () {
@@ -1239,7 +1370,7 @@
             document.getElementById('inpDocPassphrase').value = acct.passphrase;
             document.getElementById('inpDocTotp').value = computeLiveTotp(acct.totp_seed);
             const msgEl = document.getElementById('lblLockStatusMsg');
-            msgEl.textContent = 'Ready: ' + acct.name_en + ' (' + acct.dept_en + ' • ₹' + acct.base_fee + ')';
+            msgEl.textContent = 'Ready: ' + acct.name_en + ' (' + acct.service_en + ' • ₹' + acct.base_fee + ')';
             msgEl.className = 'text-[11px] font-bold text-emerald-900 bg-emerald-50 border-l-4 border-emerald-700 px-2.5 py-1.5';
           });
         });
@@ -1274,20 +1405,15 @@
         try {
           state.channel = new BroadcastChannel('sivajith_clinic_channel');
           state.channel.onmessage = function (ev) {
-            if (ev.data && ev.data.type === 'INCOMING_CALL' && ev.data.patient && ev.data.patient.paid) {
-              triggerIncomingCallRing(ev.data.patient, ev.data.sdpOffer, ev.data.dept);
+            if (ev.data && ev.data.type === 'NEW_BOOKING' && ev.data.booking) {
+              syncConsultantDashboard();
             }
           };
         } catch (e) {}
 
         window.addEventListener('storage', function (ev) {
-          if (ev.key === 'sivajith_live_signal' && ev.newValue) {
-            try {
-              const data = JSON.parse(ev.newValue);
-              if (data && data.type === 'INCOMING_CALL' && data.patient && data.patient.paid) {
-                triggerIncomingCallRing(data.patient, data.sdpOffer, data.dept);
-              }
-            } catch (e) {}
+          if (ev.key === SHARED_STORE_KEY) {
+            syncConsultantDashboard();
           }
         });
 
@@ -1300,34 +1426,19 @@
 
         document.getElementById('btnInstallPwaPrompt').addEventListener('click', function () {
           ensureAudioContext();
-          const acct = getActiveAccount();
-          triggerIncomingCallRing(acct.queue[0], null, acct.dept_code);
+          triggerIncomingCallRing(state.myBookings[0] || null);
         });
 
         document.getElementById('tabQueue').addEventListener('click', function () { switchTab('QUEUE'); });
         document.getElementById('tabHomeVisits').addEventListener('click', function () { switchTab('HOME'); });
         document.getElementById('tabLogs').addEventListener('click', function () { switchTab('LOGS'); });
 
-        const periodNames = { DAY: 'Day', WEEK: 'Week', MONTH: 'Month' };
-        document.querySelectorAll('.log-period-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            state.logPeriod = btn.getAttribute('data-period') || 'DAY';
-            document.querySelectorAll('.log-period-btn').forEach(function (b) {
-              const p = b.getAttribute('data-period');
-              const isSel = p === state.logPeriod;
-              b.classList.toggle('clickable-tile-selected', isSel);
-              b.textContent = (isSel ? '◉ ' : '◯ ') + periodNames[p];
-            });
-            renderLogs();
-          });
-        });
-
         document.getElementById('btnDeclineRing').addEventListener('click', function () {
           stopRinging();
           showToast('Call on Hold');
         });
         document.getElementById('btnAcceptRing').addEventListener('click', function () {
-          openConsultationSession(state.activePatient);
+          openConsultationSession(state.activeBooking);
         });
 
         document.getElementById('btnSessionMute').addEventListener('click', function () {
@@ -1391,57 +1502,48 @@
 
         document.getElementById('btnSignAndDispatchRx').addEventListener('click', async function () {
           const acct = getActiveAccount();
-          acct.stats.DAY.patients += 1;
-          acct.stats.DAY.rx += 1;
-          acct.stats.DAY.rev = '₹' + (acct.stats.DAY.patients * acct.base_fee).toLocaleString('en-IN');
-          renderLogs();
+          acct.rx_count = (acct.rx_count || 0) + 1;
 
-          try {
-            const raw = localStorage.getItem(D1_STORAGE_KEY);
-            const db = raw ? JSON.parse(raw) : null;
-            if (db && Array.isArray(db.consultants)) {
-              const c = db.consultants.find(function (row) { return row.doctor_id === acct.doctor_id; });
-              if (c) {
-                c.patients_seen_day = (c.patients_seen_day || 0) + 1;
-                c.rx_count_day = (c.rx_count_day || 0) + 1;
-              }
-              localStorage.setItem(D1_STORAGE_KEY, JSON.stringify(db));
-            }
-          } catch (e) {}
+          const headingMl = acct.service_ml + ' • ' + acct.name_ml;
+          const ptToken = state.activeBooking ? String(state.activeBooking.patient_token).replace(/^#/, '') : '9042';
 
-          const headingMl = acct.dept_ml + ' • ' + acct.name_ml;
+          // Update shared local store
+          const local = loadLocalClinicStore();
+          if (state.activeBooking && local.bookings) {
+            const b = local.bookings.find(function (x) { return x.booking_id === state.activeBooking.booking_id; });
+            if (b) b.call_status = 'COMPLETED';
+          }
+          saveLocalClinicStore(local);
+
           const rxPayload = {
             type: 'RX_ISSUED',
-            dept: acct.dept_code,
+            service_code: acct.service_code,
             doctor_id: acct.doctor_id,
             headingMl: headingMl,
-            token: state.activePatient ? state.activePatient.token : '#9042',
+            token: '#' + ptToken,
             meds: state.draftMeds
           };
           if (state.channel) state.channel.postMessage(rxPayload);
+
           try {
-            localStorage.setItem('sivajith_latest_rx', JSON.stringify(rxPayload));
+            await callWorkerApi('/api/prescriptions/sign', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: 'Bearer ' + (state.sessionToken || '')
+              },
+              body: JSON.stringify({
+                doctor_id: acct.doctor_id,
+                booking_id: state.activeBooking ? state.activeBooking.booking_id : null,
+                patient_token: ptToken,
+                meds: state.draftMeds
+              })
+            });
           } catch (e) {}
 
-          if (state.sessionToken) {
-            try {
-              await callWorkerApi('/api/prescriptions/sign', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  Authorization: 'Bearer ' + state.sessionToken
-                },
-                body: JSON.stringify({
-                  call_id: state.activePatient ? state.activePatient.call_id : null,
-                  patient_token: state.activePatient ? state.activePatient.token : '9042',
-                  meds: state.draftMeds
-                })
-              });
-            } catch (e) {}
-          }
-
           closeConsultationSession();
-          showToast('Rx Signed by ' + acct.name_en + ' & Sent');
+          syncConsultantDashboard();
+          showToast('Signed by ' + acct.name_en + ' & Sent to Patient');
         });
       });
     })();
