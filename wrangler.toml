@@ -7,9 +7,7 @@ keep_vars = true
 directory = "./"
 binding = "ASSETS"
 
-# Optional: If you want Wrangler to bind D1 automatically from config instead of the Dashboard UI,
-# uncomment the 3 lines below and paste your D1 database_id from Cloudflare Dashboard -> D1:
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "sivajith-clinic-db"
-# database_id = "PASTE_YOUR_D1_UUID_HERE"
+[[d1_databases]]
+binding = "DB"
+database_name = "sivajith-clinic-db"
+database_id = "6fa86a12-0e96-4738-ab10-ba19167ccbf7"
